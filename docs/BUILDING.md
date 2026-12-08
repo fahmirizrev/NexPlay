@@ -14,13 +14,7 @@ Android Studio is recommended but not required for command-line builds.
 
 ## Repository Root
 
-Run project commands from the NexPlay repository root.
-
-Windows example:
-
-```text
-C:\laragon\www\nexplay
-```
+Run project commands from the root of your NexPlay checkout, the directory containing `README.md` and `nexplay_kotlin/`. In PowerShell, use `git rev-parse --show-toplevel` to identify the root of your current Git checkout.
 
 ## Standard Verification
 

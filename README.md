@@ -198,9 +198,7 @@ Issues and focused contributions are welcome. Before submitting a change:
 3. run the checks appropriate to the change;
 4. validate affected runtime behavior on Android when applicable.
 
-Use [GitHub Issues](https://github.com/fahmirizrev/NexPlay/issues) for reproducible
-bugs and focused proposals. Project-specific engineering rules are in
-[AGENTS.md](AGENTS.md).
+Use [GitHub Issues](https://github.com/fahmirizrev/NexPlay/issues) for reproducible bugs and focused proposals. Start with the [agent entry point](AGENTS.md) and follow the [NexPlay engineering guide](GUIDE.md).
 
 ## License
 
