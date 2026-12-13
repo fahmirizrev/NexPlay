@@ -4,7 +4,7 @@
 
 ## Required reading
 
-- Read current Tools AGENTS.md, README.md, WORKFLOW.md and WINDOWS_GUIDE.md when applicable.
+- Follow the canonical reanchor and context-loading contract in [Tools AGENTS.md](https://github.com/fahmirizrev/Tools/blob/main/AGENTS.md).
 - Read [README.md](README.md), [GUIDE.md](GUIDE.md) and [CURRENT_HANDOFF.md](CURRENT_HANDOFF.md).
 - Read [document 00](docs/00_NEXPLAY_DOCUMENTATION_GUIDE.md) and numbered documents 01–06 in full before dependent work.
 - Read [historical contracts](docs/history/README.md) when required for baseline comparison or while replacement acceptance is pending.

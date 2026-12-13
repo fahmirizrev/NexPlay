@@ -26,7 +26,7 @@ Existing architecture and technical contracts remain authoritative until their r
 
 ## Sources of truth
 
-For NexPlay product intent, use the latest explicit USER instruction within scope, confirmed project decisions, active project documentation, current conversation context, and historical development material, in that order. Apply Tools for interpreting USER instructions and authorizations.
+Resolve NexPlay product intent and USER authorization according to Tools WORKFLOW §2. Preserve accepted project decisions outside the changed scope; active project documentation defines its owned product contracts.
 
 For implementation facts, use the current repository and source, current terminal/build/test evidence, current runtime evidence, current screenshots and reports, active documentation assumptions, and historical development material, in that order. Match the evidence to the claim. Effective build and runtime behavior require direct evidence for the specific configuration or scenario. `CURRENT_HANDOFF.md` records publication-safe current continuation. Local notes never override repository or source evidence.
 
