@@ -15,7 +15,7 @@ Candidate technical contract for 2.0. Existing implementation and released behav
 | TS-DATA-03 | Child Lock | SharedPreferences `nexplay_child_lock_preferences`; existing encoded pattern preserved |
 | TS-REL-01 | Historical metadata | versionName 1.0.0, versionCode 1; future MAJOR.MINOR convention |
 
-Version catalog `nexplay_kotlin/gradle/libs.versions.toml`, application Gradle file and wrapper remain source authority for effective declared versions. Common NexDroid development environment compatibility is TBD; inspect actual tools and device before adoption. No installation or dependency change is implied.
+Version catalog `nexplay_kotlin/gradle/libs.versions.toml`, application Gradle file and wrapper remain source authority for effective declared versions. The shared NexDroid environment is accepted as the primary development target. Actual NexPlay toolchain, build, deployment and runtime compatibility remain pending direct verification. No installation, SDK migration or dependency change is implied.
 
 ## 2. Technical requirements and verification
 
@@ -28,6 +28,8 @@ Version catalog `nexplay_kotlin/gradle/libs.versions.toml`, application Gradle f
 | TS-SVC-01 | Preserve background playback and system adapter behavior. | Device notification, lock screen and service lifecycle scenarios. |
 | TS-PRIV-01 | Maintain truthful disclosure of data handling. | Inspect manifest, merged manifest when available and backup policy. |
 | TS-VER-01 | Run proportionate automated and runtime checks; distinguish technical and USER acceptance. | Record exact revision, artifact, test results and devices. |
+| TS-ENV-01 | Use canonical NexDroid for normal development and emulator-supported runtime verification. | Verify AVD identity, online transport, boot completion, image identity and ABI. |
+| TS-ENV-02 | Preserve shared host configuration, installed applications and persistent guest data. | Target-specific deployment and persistence checks; no unauthorized host or guest changes. |
 | TS-REL-02 | Preserve signing identity, increment versionCode and verify exact signed artifact. | Release gate below. |
 | TS-REL-03 | Keep `main` active; preserve superseded public releases through historical branches at verified release-tag commits. | Compare exact branch and peeled tag commit IDs; verify remote refs after authorized publication. |
 
@@ -53,9 +55,48 @@ You need:
 - Android SDK;
 - Android build tools required by the project;
 - Git;
-- ADB for physical-device installation and runtime testing.
+- ADB for explicitly targeted NexDroid deployment, runtime testing and applicable physical-device verification.
 
 Android Studio is recommended but not required for command-line builds.
+
+### Development Environment
+
+The accepted development environment is the shared [NexDroid](https://github.com/fahmirizrev/NexDroid/tree/35579cfae4f77bfeaafc635338337bcb9f70f0a9) Google Play guest. This replaces the previous physical-device-first development workflow. NexDroid owns environment configuration and startup policy; NexPlay owns its application source, build artifacts, deployment and verification.
+
+| Parameter | Accepted environment |
+| --- | --- |
+| Canonical AVD | `NexDroid` |
+| Android | Android 16 / API 36 |
+| System image | Official Google Play x86_64 |
+| ABI | x86_64 |
+| Display | 640 x 1387 at 261 dpi |
+| Configured RAM | 2048 MB |
+| Historically observed effective RAM | 2560 MB |
+| Virtual CPU | 4 cores |
+| Configured data partition | 6 GiB |
+| Hardware acceleration | WHPX |
+| Graphics | Host GPU |
+| Global launcher | `nexdroid` |
+| Startup policy | Cold Boot |
+| Persistent userdata | Preserved |
+| Secondary AVD | `NexDroid-AOSP`; excluded from normal NexPlay targeting |
+
+Configuration values describe the accepted NexDroid reference, not a fresh host inspection. Follow the canonical NexDroid documentation for environment operations and verify effective values when relevant. Run the two AVDs sequentially on the current host. Do not restore Quick Boot, remove residual snapshots, wipe guest data or modify shared environment settings without separate authorization.
+
+Reuse the existing compatible Windows SDK and tooling. Verify the actual JDK, Gradle wrapper, Android SDK, build tools, emulator and ADB before dependent operations. Preserve NexPlay's declared minimum, target and compile SDK configuration unless a separately accepted compatibility investigation justifies a change. The API 36 development guest does not establish API 23 or API 37 runtime compatibility.
+
+### Verification Targets
+
+| Verification | Target |
+| --- | --- |
+| Build, unit tests and Android lint | Windows HOST |
+| Interactive development and UI/UX | NexDroid |
+| Instrumentation and supported regression scenarios | NexDroid |
+| Media playback and MediaSession | NexDroid where supported; physical device for hardware-specific behavior |
+| Older Android compatibility | Appropriate supported Android devices |
+| Signed release verification | Representative physical devices under the release contract |
+
+Use controlled local audio and video fixtures for media-library, queue, playlist and playback verification. Preserve existing user media, unrelated application data and Android settings. Emulator verification does not substitute for untested physical-device behavior, hardware codecs, audio routing, Bluetooth, headset controls or supported-version compatibility.
 
 ### Repository Root
 
@@ -101,24 +142,17 @@ nexplay_kotlin/app/build/outputs/apk/debug/app-debug.apk
 
 ### Connected Device
 
-Check available Android devices:
+Start or reuse canonical NexDroid using the existing `nexdroid` launcher. Close the emulator normally when finished. Do not create a project-specific AVD.
 
-```powershell
-adb devices
-```
+Resolve the exact current online ADB transport using `adb devices -l` and verify the AVD identity with `adb -t <transport-id> emu avd name`. Require one unique online canonical NexDroid target, boot completion, API 36, x86_64 support and the Google Play Store system package. Reject missing, offline, ambiguous or mismatched targets.
 
-Install the current debug APK:
+Use the explicitly verified transport for every installation, launch, instrumentation run, log query and device-specific operation. Recheck identity before consequential actions. Never assume a fixed emulator serial or use unqualified ADB deployment commands.
 
-```powershell
-adb install -r nexplay_kotlin\app\build\outputs\apk\debug\app-debug.apk
-```
+Before installing an authorized APK, inspect its application identity, version metadata, ABI compatibility and signing compatibility with any installed NexPlay instance. Use a data-preserving update where compatible. Do not automatically uninstall, clear data, override version downgrades or replace a differently signed installation.
 
-Launch NexPlay:
+Launch `com.nexplay.app` on the verified target. Record the exact artifact SHA-256, target identity and observed result. Use Tools-compliant self-contained operational commands with explicit native exit-code handling.
 
-```powershell
-adb shell am force-stop com.nexplay.app
-adb shell monkey -p com.nexplay.app -c android.intent.category.LAUNCHER 1
-```
+The NexDroid Windows APK Installer may be used for authorized standalone APK deployment under its documented contract. NexPlay-specific debug deployment and instrumentation procedures remain subject to current source and runtime inspection.
 
 ### Release Builds
 

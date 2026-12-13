@@ -64,7 +64,9 @@ Select checks proportionate to the change and add release-specific checks when r
 }
 ```
 
-Changes affecting runtime behavior require validation on an appropriate physical Android device. Report `IMPLEMENTED`, `VERIFIED`, `RUNTIME_VALIDATED`, `CONCERN`, `KNOWN_LIMITATION`, `OUT_OF_SCOPE`, and `BLOCKED` distinctly, as applicable. A fix, full verification, production readiness, and absence of regression each require supporting evidence.
+Use the shared [NexDroid](https://github.com/fahmirizrev/NexDroid) environment as the primary development and interactive verification target. NexDroid owns host infrastructure, AVD configuration and startup policy; NexPlay owns application source, builds, deployment and verification. Follow the [development environment contract](docs/06_NEXPLAY_TECHNICAL_SPECIFICATION.md#development-environment) and resolve the exact online ADB transport before every device-specific operation.
+
+Validate changes affecting runtime behavior on NexDroid when the scenario is supported by the emulator. Retain representative physical-device verification for release acceptance, hardware-specific behavior and Android versions not covered by NexDroid. Report `IMPLEMENTED`, `VERIFIED`, `RUNTIME_VALIDATED`, `CONCERN`, `KNOWN_LIMITATION`, `OUT_OF_SCOPE`, and `BLOCKED` distinctly, as applicable. A fix, full verification, production readiness, and absence of regression each require supporting evidence.
 
 ## Documentation and repository policy
 
