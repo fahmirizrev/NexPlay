@@ -20,6 +20,7 @@ nexplay_kotlin/local.properties
 /patches/
 /patches/output/
 /prompt/
+/temp/
 
 # Release signing secrets
 *.jks

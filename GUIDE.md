@@ -12,36 +12,27 @@ DISCUSS → INSPECT → PATCH → USER VALIDATE → CLOSEOUT
 
 Use the required reading and reanchor rules in [AGENTS.md](AGENTS.md). The USER controls scope, change authorization, acceptance, and publication. Technical verification and USER acceptance are separate decisions. If an authority is unavailable, report the missing evidence and block only the actions that depend on it.
 
+## Modernization direction
+
+NexPlay follows the architectural modernization scope in [document 02](docs/02_NEXPLAY_PRODUCT_SCOPE.md) and the current milestone sequence in [CURRENT_HANDOFF.md](CURRENT_HANDOFF.md).
+
+Development is documentation-first and specification-driven. Establish accepted product requirements, architecture boundaries, technical contracts, and verification criteria before dependent implementation.
+
+Use responsibility-based modular architecture. Prefer cohesive components, explicit ownership, low coupling, and minimal necessary abstraction. Do not introduce additional modules, services, runtimes, dependencies, or technology stacks without a demonstrated engineering need and applicable USER authorization.
+
+Preserve accepted product behavior throughout incremental modernization. File decomposition must follow meaningful responsibility boundaries rather than arbitrary file-size or line-count targets.
+
+Existing architecture and technical contracts remain authoritative until their replacements are explicitly accepted. The current handoff records continuation; it does not replace specifications or authorize implementation.
+
 ## Sources of truth
 
 For NexPlay product intent, use the latest explicit USER instruction within scope, confirmed project decisions, active project documentation, current conversation context, and historical development material, in that order. Apply Tools for interpreting USER instructions and authorizations.
 
-For implementation facts, use the current repository and source, current terminal/build/test evidence, current runtime evidence, current screenshots and reports, active documentation assumptions, and historical development material, in that order. Match the evidence to the claim. Effective build and runtime behavior require direct evidence for the specific configuration or scenario. `notes/CURRENT_HANDOFF.md` records local continuation when present. Local notes never override repository or source evidence.
+For implementation facts, use the current repository and source, current terminal/build/test evidence, current runtime evidence, current screenshots and reports, active documentation assumptions, and historical development material, in that order. Match the evidence to the claim. Effective build and runtime behavior require direct evidence for the specific configuration or scenario. `CURRENT_HANDOFF.md` records publication-safe current continuation. Local notes never override repository or source evidence.
 
 ## Architecture and ownership
 
-Preserve the [architecture contract](docs/ARCHITECTURE.md).
-
-```text
-Android MediaStore
-    → MediaScanner
-    → MediaLibraryRepository
-    → Folders / Search / PlayHub / Playlist
-    → QueueEngine
-    → QueuePlaybackCoordinator
-    → PlaybackEngine
-    → Single Media3 ExoPlayer
-    → Audio Player / Video Player / MediaSession
-```
-
-- `MediaLibraryRepository` owns canonical media-library access. Media scanners query and map MediaStore data.
-- `QueueEngine` owns authoritative queue state and policy, including mutation, current index, playback context, shuffle, and repeat.
-- `QueuePlaybackCoordinator` owns the queue/playback integration boundary.
-- `PlaybackEngine` owns the single ExoPlayer runtime and transport. MediaSession adapts the same runtime for system controls.
-- `PlaylistRepository` owns playlist persistence. Preferences/DataStore owns application preferences.
-- Jetpack Compose owns presentation and user interaction.
-
-Keep one production `QueueEngine`, one `PlaybackEngine`, and one ExoPlayer. Do not introduce hidden playback state or duplicate persistence ownership.
+Preserve the single queue, playback and ExoPlayer ownership contract. The numbered [architecture specification](docs/05_NEXPLAY_ARCHITECTURE.md) owns component responsibilities and target boundaries; the previous [architecture contract](docs/history/ARCHITECTURE.md) remains the protected comparison baseline until replacement acceptance. Do not create hidden state owners.
 
 ## Engineering and evidence
 
@@ -56,7 +47,7 @@ Use Tools' manual FIND/REPLACE format when a manual source patch is requested. E
 
 ## Verification
 
-Select checks proportionate to the change and add release-specific checks when release configuration or artifacts are involved. These are the standard NexPlay commands from the verified repository root. See the [build contract](docs/BUILDING.md) and [release contract](docs/RELEASE.md) for the corresponding gates.
+Select checks proportionate to the change and add release-specific checks when release configuration or artifacts are involved. These are the standard NexPlay commands from the verified repository root. See the [technical specification](docs/06_NEXPLAY_TECHNICAL_SPECIFICATION.md) for the corresponding gates.
 
 ```powershell
 & {
@@ -77,13 +68,17 @@ Changes affecting runtime behavior require validation on an appropriate physical
 
 ## Documentation and repository policy
 
-- Write active and public documentation in English. Public product docs describe the current native Android app. Reserve planned behavior and historical development context for their appropriate local records.
-- Use this one NexPlay repository for active source, public documentation, and public releases. The public file scope includes `nexplay_kotlin/`, `AGENTS.md`, `GUIDE.md`, `README.md`, `CHANGELOG.md`, `LICENSE`, and `docs/`.
-- Keep `notes/`, `patches/`, `patches/output/`, and `prompt/` ignored and local-only. Local development context may use Indonesian. Keep historical notes, ChatGPT snapshots, handoffs, and temporary implementation context under `notes/`. Never commit local-only evidence, secrets, or signing material.
+- Write active and public documentation in English. Public product docs describe the current native Android app. Mark proposed behavior and unresolved decisions explicitly. Preserve public historical records under `docs/history/`; keep private evidence local.
+- Use this one NexPlay repository for active source, public documentation, and public releases. The public file scope includes `nexplay_kotlin/`, `AGENTS.md`, `GUIDE.md`, `README.md`, `CURRENT_HANDOFF.md`, `LICENSE`, and `docs/`.
+- Keep `notes/`, `patches/`, `patches/output/`, `prompt/`, and `temp/` ignored and local-only. Local development context may use Indonesian. Keep historical private notes, ChatGPT snapshots, prior local handoffs, and temporary implementation context under `notes/`. Never commit local-only evidence, secrets, or signing material.
 - Before an authorized commit, verify the relevant change, run `git diff --check`, inspect `git status`, stage only relevant files, confirm local-only evidence is excluded, and inspect the staged file list. Do not use `git add .` for controlled NexPlay closeout.
+
+## Branching policy
+
+Use mainline development with historical branches. `main` is the sole active development branch; preserve each superseded public release on a historical branch named after its actual published version, without the `v` prefix. Create the historical branch from the exact verified release-tag commit before proceeding with the next version. Historical branches are archival references, not parallel development branches. Follow the [branching and versioning contract](docs/06_NEXPLAY_TECHNICAL_SPECIFICATION.md#2-verify-versioning) for technical rules and verification. Branch creation, commit, push and release publication remain separately authorized operations under Tools.
 
 ## Release and maintenance
 
-Follow the [release contract](docs/RELEASE.md). Freeze the accepted candidate before release work. Verify identity, versioning, stable production signing, the actual signed artifact, installation, persistence, supported-device runtime behavior, documentation, and repository hygiene. Update [CHANGELOG.md](CHANGELOG.md) with factual release history. Tag only after release acceptance and with publication authorization. Keep unrelated features out of release cutover and stabilization.
+Follow the [release contract](docs/06_NEXPLAY_TECHNICAL_SPECIFICATION.md#release-contract). Freeze the accepted candidate before release work. Verify identity, versioning, stable production signing, the actual signed artifact, installation, persistence, supported-device runtime behavior, documentation, and repository hygiene. Update [release history](docs/history/CHANGELOG.md) with factual release history. Tag only after release acceptance and with publication authorization. Keep unrelated features out of release cutover and stabilization.
 
-Use GitHub Issues, changelog entries, release notes, and the current local handoff for normal maintenance. Create a root roadmap only for a real multi-step product cycle. Keep temporary task progress out of this guide and the agent entry point.
+Use GitHub Issues, changelog entries, release notes, and the root current handoff for normal maintenance. Keep the milestone sequence in the root handoff; preserve the original roadmap in historical records. Keep temporary task progress out of this guide and the agent entry point.

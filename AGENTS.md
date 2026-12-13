@@ -1,20 +1,16 @@
-# NexPlay agent entry point
+# AGENTS — NexPlay
 
-[Tools](https://github.com/fahmirizrev/Tools) is the universal USER–AI workflow authority. [GUIDE.md](GUIDE.md) is the NexPlay engineering authority. The USER sets scope, accepts results, and authorizes publication.
+[Tools](https://github.com/fahmirizrev/Tools) is the universal USER–AI workflow authority. [GUIDE.md](GUIDE.md) governs NexPlay execution. The USER controls scope, acceptance and publication.
 
-| Reference | Role |
-| --- | --- |
-| [README.md](README.md) | Public product and repository overview |
-| [Architecture](docs/ARCHITECTURE.md) | Architecture and ownership contract |
-| [Building](docs/BUILDING.md) | Build and verification contract |
-| [Privacy](docs/PRIVACY.md) | Documented privacy model |
-| [Release](docs/RELEASE.md) | Release acceptance and distribution contract |
-| [CHANGELOG.md](CHANGELOG.md) | Factual public release history |
-| `notes/CURRENT_HANDOFF.md` | Local continuation state, when present |
+## Required reading
 
-| USER instruction | Canonical source and required reading |
-| --- | --- |
-| `Baca Tools` / `Read Tools` | `fahmirizrev/Tools`. Read its `AGENTS.md`, `README.md`, and `WORKFLOW.md` in full. Also read `WINDOWS_GUIDE.md` for Windows HOST work or related PowerShell commands. |
-| `Baca Guide` / `Read Guide` | The active `fahmirizrev/NexPlay` checkout. Read `AGENTS.md`, `GUIDE.md`, `README.md`, relevant active docs, and the current handoff if present. |
+- Read current Tools AGENTS.md, README.md, WORKFLOW.md and WINDOWS_GUIDE.md when applicable.
+- Read [README.md](README.md), [GUIDE.md](GUIDE.md) and [CURRENT_HANDOFF.md](CURRENT_HANDOFF.md).
+- Read [document 00](docs/00_NEXPLAY_DOCUMENTATION_GUIDE.md) and numbered documents 01–06 in full before dependent work.
+- Read [historical contracts](docs/history/README.md) when required for baseline comparison or while replacement acceptance is pending.
 
-Use a verifiable checkout or GitHub access and record the revision or working-tree state inspected. Use the connector when the USER specifically requests it. Complete the applicable readings before implementation or review. Read historical notes only when they supply relevant evidence.
+`Baca Tools` refers to the canonical Tools repository; `Baca Guide` refers to the active NexPlay checkout. Use verifiable access and record revision or working-tree state. Use the connector if explicitly requested. Report missing sources and block dependent actions rather than assuming facts.
+
+## Execution contract
+
+Follow DISCUSS → INSPECT → PATCH → USER VALIDATE → CLOSEOUT. Resolve actual source, accepted requirements, protected baseline and verification criteria before changes. Proposed or TBD contracts do not authorize implementation. Commands run from the repository root; application code remains under `nexplay_kotlin/`. Preserve single playback ownership and existing product behavior. Keep private local evidence under ignored directories. Commit, push and release require separate authorization.

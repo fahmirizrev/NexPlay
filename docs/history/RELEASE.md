@@ -32,9 +32,19 @@ Confirm the release candidate uses the intended:
 - minimum, target, and compile SDK configuration;
 - release notes and changelog entry.
 
-Every public release must increment Android version metadata as appropriate.
-The version in the built artifact, Git tag, changelog, and GitHub Release must
-agree.
+NexPlay uses MAJOR.MINOR versioning for future public releases.
+
+- MAJOR increments for a significant product or architectural generation and resets MINOR to zero.
+- MINOR increments for subsequent feature releases, bug fixes, improvements, optimizations, and maintenance within the same generation.
+- Android versionName follows the public MAJOR.MINOR version.
+- Android versionCode is an independent integer that must increase with every subsequent public release.
+- Git release tags use the vMAJOR.MINOR format.
+
+The original product generation is referred to as NexPlay 1.0. Its historical published version 1.0.0, versionCode 1, Git tag v1.0.0, release artifacts, and changelog entry remain unchanged.
+
+NexPlay 2.0 is the next planned public release. Its final release metadata must be assigned and verified during the authorized release milestone.
+
+The version in the built artifact, Git tag, changelog, and GitHub Release must agree.
 
 ## 3. Configure Signing Safely
 

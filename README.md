@@ -34,7 +34,7 @@
   &nbsp;·&nbsp;
   <a href="https://github.com/fahmirizrev/NexPlay/issues">Report an Issue</a>
   &nbsp;·&nbsp;
-  <a href="docs/BUILDING.md">Build from Source</a>
+  <a href="docs/06_NEXPLAY_TECHNICAL_SPECIFICATION.md#build-and-device-contract">Build from Source</a>
 </p>
 
 ---
@@ -76,7 +76,7 @@ NexPlay keeps local playback direct: your device, your library, one player.
 
 ## Download
 
-### NexPlay 1.0.0
+### NexPlay 1.0 (published as 1.0.0)
 
 The current public baseline supports **Android 6.0 / API 23 and newer**.
 
@@ -149,7 +149,7 @@ MediaStore → Media Library → QueueEngine → QueuePlaybackCoordinator
            → PlaybackEngine → Single ExoPlayer → App UI + MediaSession
 ```
 
-Read the [architecture guide](docs/ARCHITECTURE.md) for component boundaries and
+Read the [architecture guide](docs/05_NEXPLAY_ARCHITECTURE.md) for component boundaries and
 ownership rules.
 
 ## Privacy
@@ -159,7 +159,7 @@ media discovery and playback do not require network access, a NexPlay account,
 or a cloud-hosted library. Playlists and application preferences are stored
 locally.
 
-Read the full [privacy model](docs/PRIVACY.md).
+Read the full [privacy model](docs/06_NEXPLAY_TECHNICAL_SPECIFICATION.md#privacy-contract).
 
 ## Build from Source
 
@@ -177,16 +177,21 @@ The debug APK is written to:
 nexplay_kotlin/app/build/outputs/apk/debug/app-debug.apk
 ```
 
-See [Building NexPlay](docs/BUILDING.md) for setup, testing, device installation,
+See [Building NexPlay](docs/06_NEXPLAY_TECHNICAL_SPECIFICATION.md#build-and-device-contract) for setup, testing, device installation,
 and signed-release instructions.
 
 ## Documentation
 
-- [Architecture](docs/ARCHITECTURE.md) — media, queue, playback, persistence, and UI ownership
-- [Building](docs/BUILDING.md) — local verification, APK builds, and device commands
-- [Privacy](docs/PRIVACY.md) — local data, media permissions, and network behavior
-- [Release Process](docs/RELEASE.md) — signing, verification, and publication discipline
-- [Changelog](CHANGELOG.md) — factual public release history
+The numbered specifications describe the protected baseline and proposed modernization; they do not announce a new released version.
+
+- [Documentation Guide](docs/00_NEXPLAY_DOCUMENTATION_GUIDE.md) — ownership and specification status
+- [Product Identity](docs/01_NEXPLAY_PRODUCT_IDENTITY.md) and [Scope](docs/02_NEXPLAY_PRODUCT_SCOPE.md)
+- [Functional Requirements](docs/03_NEXPLAY_FUNCTIONAL_REQUIREMENTS.md) and [UI/UX](docs/04_NEXPLAY_UI_UX.md)
+- [Architecture](docs/05_NEXPLAY_ARCHITECTURE.md) — media, queue, playback, persistence, and UI ownership
+- [Building](docs/06_NEXPLAY_TECHNICAL_SPECIFICATION.md#build-and-device-contract) — local verification, APK builds, and device commands
+- [Privacy](docs/06_NEXPLAY_TECHNICAL_SPECIFICATION.md#privacy-contract) — local data, media permissions, and network behavior
+- [Release Process](docs/06_NEXPLAY_TECHNICAL_SPECIFICATION.md#release-contract) — signing, verification, and publication discipline
+- [Changelog](docs/history/CHANGELOG.md) — factual public release history
 - [License](LICENSE) — GPL-3.0-only terms
 
 ## Contributing
