@@ -413,8 +413,7 @@ Audit the current tracked tree and relevant Git history for:
 - licensing and attribution issues;
 - unexpected or unrelated files in the release commit.
 
-Confirm `notes/`, `patches/`, `patches/output/`, `prompt/`, and `temp/` remain local-only
-and untracked. A security or privacy concern blocks publication until resolved.
+Confirm `notes/` (including `notes/USERNOTES.txt` and `notes/history/`) and `temp/` remain local-only and untracked. A security or privacy concern blocks publication until resolved.
 
 ### 9. Commit, Tag, and Publish
 

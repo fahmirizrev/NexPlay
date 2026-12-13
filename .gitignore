@@ -17,9 +17,6 @@ nexplay_kotlin/local.properties
 
 # Local engineering workspace
 /notes/
-/patches/
-/patches/output/
-/prompt/
 /temp/
 
 # Release signing secrets

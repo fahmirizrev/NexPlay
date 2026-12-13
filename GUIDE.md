@@ -39,7 +39,7 @@ Preserve the single queue, playback and ExoPlayer ownership contract. The number
 - Inspect current repository evidence before changing source. Preserve unrelated user changes and prefer the smallest change that correctly solves the task.
 - Obtain approval before adding dependencies or replacing architecture or state management. Perform large refactors only when explicitly requested.
 - Keep media, queue, playback, persistence, and UI ownership explicit. Do not silently change unrelated UI, UX, routing, persistence, or behavior. Record unrelated findings as concerns for separate decisions.
-- If implementation evidence is insufficient, perform one scoped discovery from the relevant entry point through direct callers, consumers, boundaries, tests, and configuration. Store local discovery evidence under `patches/output/`. Keep temporary findings out of permanent project rules.
+- If implementation evidence is insufficient, perform one scoped discovery from the relevant entry point through direct callers, consumers, boundaries, tests, and configuration. Use Tools for evidence transport; keep project-local temporary evidence under `temp/`. Keep temporary findings out of permanent project rules.
 
 ### Manual patches
 
@@ -70,7 +70,7 @@ Changes affecting runtime behavior require validation on an appropriate physical
 
 - Write active and public documentation in English. Public product docs describe the current native Android app. Mark proposed behavior and unresolved decisions explicitly. Preserve public historical records under `docs/history/`; keep private evidence local.
 - Use this one NexPlay repository for active source, public documentation, and public releases. The public file scope includes `nexplay_kotlin/`, `AGENTS.md`, `GUIDE.md`, `README.md`, `CURRENT_HANDOFF.md`, `LICENSE`, and `docs/`.
-- Keep `notes/`, `patches/`, `patches/output/`, `prompt/`, and `temp/` ignored and local-only. Local development context may use Indonesian. Keep historical private notes, ChatGPT snapshots, prior local handoffs, and temporary implementation context under `notes/`. Never commit local-only evidence, secrets, or signing material.
+- Keep `notes/` and `temp/` ignored and local-only. `notes/USERNOTES.txt` is the USER-owned active development notebook; preserve its contents unless the USER authorizes changes. Keep historical private notes, ChatGPT snapshots and prior local handoffs under `notes/history/`. Use `temp/` for temporary project-local evidence and implementation artifacts. Do not recreate the retired `patches/` and `prompt/` workspaces. Local development context may use Indonesian. Never commit local-only evidence, secrets, or signing material.
 - Before an authorized commit, verify the relevant change, run `git diff --check`, inspect `git status`, stage only relevant files, confirm local-only evidence is excluded, and inspect the staged file list. Do not use `git add .` for controlled NexPlay closeout.
 
 ## Branching policy
