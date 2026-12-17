@@ -7,7 +7,7 @@ Candidate technical contract for 2.0. Existing implementation and released behav
 | ID | Item | Current configuration |
 | --- | --- | --- |
 | TS-PLAT-01 | Android identity | namespace/applicationId `com.nexplay.app`; minSdk 23, target/compile SDK 37 |
-| TS-TOOL-01 | Build | Gradle 9.5.0, AGP 9.3.2, daemon toolchain 25, Java compatibility 11 |
+| TS-TOOL-01 | Build | Gradle 9.5.0, AGP 9.3.2, daemon toolchain 21, Java compatibility 11 |
 | TS-TOOL-02 | Kotlin tooling | Kotlin Compose 2.2.10, KSP 2.3.11, Compose BOM 2026.02.01 |
 | TS-PLAY-01 | Playback | Media3 1.11.0; one ExoPlayer and canonical queue |
 | TS-DATA-01 | Playlist | Room 2.8.4, database `nexplay.db`, schema 1, exportSchema false |
@@ -15,7 +15,7 @@ Candidate technical contract for 2.0. Existing implementation and released behav
 | TS-DATA-03 | Child Lock | SharedPreferences `nexplay_child_lock_preferences`; existing encoded pattern preserved |
 | TS-REL-01 | Historical metadata | versionName 1.0.0, versionCode 1; future MAJOR.MINOR convention |
 
-Version catalog `nexplay_kotlin/gradle/libs.versions.toml`, application Gradle file and wrapper remain source authority for effective declared versions. The shared NexDroid environment is accepted as the primary development target. Actual NexPlay toolchain, build, deployment and runtime compatibility remain pending direct verification. No installation, SDK migration or dependency change is implied.
+Version catalog `nexplay_kotlin/gradle/libs.versions.toml`, application Gradle file and wrapper remain source authority for effective declared versions. The shared NexDroid environment is accepted as the primary development target. The 2026-12-18 scoped toolchain alignment and debug builds passed on Windows and Ubuntu, with Ubuntu install/launch/persistence accepted. Full application and release compatibility still require separate verification.
 
 ## 2. Technical requirements and verification
 
@@ -61,7 +61,7 @@ Android Studio is recommended but not required for command-line builds.
 
 ### Development Environment
 
-The accepted development environment is the shared [NexDroid](https://github.com/fahmirizrev/NexDroid/tree/35579cfae4f77bfeaafc635338337bcb9f70f0a9) Google Play guest. This replaces the previous physical-device-first development workflow. NexDroid owns environment configuration and startup policy; NexPlay owns its application source, build artifacts, deployment and verification.
+The accepted development environment is the shared [NexDroid](https://github.com/fahmirizrev/NexDroid) Google Play guest. This replaces the previous physical-device-first development workflow. NexDroid owns environment configuration and startup policy; NexPlay owns its application source, build artifacts, deployment and verification.
 
 | Parameter | Accepted environment |
 | --- | --- |
@@ -74,22 +74,22 @@ The accepted development environment is the shared [NexDroid](https://github.com
 | Historically observed effective RAM | 2560 MB |
 | Virtual CPU | 4 cores |
 | Configured data partition | 6 GiB |
-| Hardware acceleration | WHPX |
+| Hardware acceleration | WHPX (Windows), KVM (Ubuntu) |
 | Graphics | Host GPU |
 | Global launcher | `nexdroid` |
 | Startup policy | Cold Boot |
 | Persistent userdata | Preserved |
-| Secondary AVD | `NexDroid-AOSP`; excluded from normal NexPlay targeting |
+| Historical AOSP guest | Excluded from reconstruction and normal NexPlay targeting |
 
-Configuration values describe the accepted NexDroid reference, not a fresh host inspection. Follow the canonical NexDroid documentation for environment operations and verify effective values when relevant. Run the two AVDs sequentially on the current host. Do not restore Quick Boot, remove residual snapshots, wipe guest data or modify shared environment settings without separate authorization.
+Configuration values describe the accepted NexDroid reference, not a fresh host inspection. Follow the canonical NexDroid documentation for environment operations and verify effective values when relevant. Use the canonical OS-local guest; concurrent operation is not validated. Do not restore Quick Boot, remove residual snapshots, wipe guest data or modify shared environment settings without separate authorization.
 
-Reuse the existing compatible Windows SDK and tooling. Verify the actual JDK, Gradle wrapper, Android SDK, build tools, emulator and ADB before dependent operations. Preserve NexPlay's declared minimum, target and compile SDK configuration unless a separately accepted compatibility investigation justifies a change. The API 36 development guest does not establish API 23 or API 37 runtime compatibility.
+Reuse the native Windows or Ubuntu SDK and tooling, with shared platforms, Play image and Gradle distribution archive. On Ubuntu use the native build workspace through `nexdroid build nexplay` and the resulting APK with `nexdroid install`; do not build into Windows generated directories on shared storage. Verify the actual JDK, Gradle wrapper, Android SDK, build tools, emulator and ADB before dependent operations. Preserve NexPlay's declared minimum, target and compile SDK configuration unless a separately accepted compatibility investigation justifies a change. The API 36 development guest does not establish API 23 or API 37 runtime compatibility.
 
 ### Verification Targets
 
 | Verification | Target |
 | --- | --- |
-| Build, unit tests and Android lint | Windows HOST |
+| Build, unit tests and Android lint | Native Windows or Ubuntu workspace |
 | Interactive development and UI/UX | NexDroid |
 | Instrumentation and supported regression scenarios | NexDroid |
 | Media playback and MediaSession | NexDroid where supported; physical device for hardware-specific behavior |
