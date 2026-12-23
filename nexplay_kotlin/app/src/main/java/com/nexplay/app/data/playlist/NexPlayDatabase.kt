@@ -11,7 +11,7 @@ import androidx.room.RoomDatabase
         PlaylistItemEntity::class,
     ],
     version = 1,
-    exportSchema = false,
+    exportSchema = true,
 )
 abstract class NexPlayDatabase :
     RoomDatabase() {

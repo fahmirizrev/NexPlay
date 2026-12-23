@@ -30,6 +30,13 @@ val releaseSigningAvailable =
         releaseKeyAlias.isPresent &&
         releaseKeyPassword.isPresent
 
+ksp {
+    arg(
+        "room.schemaLocation",
+        "$projectDir/schemas",
+    )
+}
+
 android {
     namespace = "com.nexplay.app"
     compileSdk {
