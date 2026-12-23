@@ -61,6 +61,8 @@ import com.nexplay.app.ui.folders.FoldersScreen
 import com.nexplay.app.ui.folders.FolderDetailSelectionActionBarHeight
 import com.nexplay.app.ui.playhub.PlayHubQueueScreen
 import com.nexplay.app.ui.playhub.PlayHubScreen
+import com.nexplay.app.ui.audioplayer.AudioMiniPlayer
+import com.nexplay.app.ui.audioplayer.AudioPlayerScreen
 
 
 internal enum class NexPlayRootTab {
