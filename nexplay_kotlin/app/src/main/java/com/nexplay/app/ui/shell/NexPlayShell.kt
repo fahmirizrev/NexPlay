@@ -136,7 +136,7 @@ internal fun NexPlayShell(
 
     val rootProgress =
         dockDragX?.let { drag ->
-            (rootTarget + drag / 600f)
+            (rootTarget + drag / 300f)
                 .coerceIn(0f, 2f)
         } ?: rootProgressAnimated
 
