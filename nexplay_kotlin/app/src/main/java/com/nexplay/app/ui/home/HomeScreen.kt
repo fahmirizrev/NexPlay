@@ -1,6 +1,7 @@
 package com.nexplay.app.ui.home
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -29,6 +30,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -91,100 +93,95 @@ internal fun HomeScreen(
             },
         )
 
-        LazyColumn(
-            modifier = Modifier.fillMaxSize(),
-            contentPadding =
-                PaddingValues(
-                    bottom =
-                        NexPlaySpacing.contentPaddingBottom,
-                ),
+        Column(
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .padding(
+                        bottom = 88.dp,
+                    ),
             verticalArrangement =
                 Arrangement.spacedBy(
                     NexPlaySpacing.sectionGap,
                 ),
         ) {
-            item {
-                val featuredItems =
-                    (
-                        recentPlayed + videos + audios
-                        ).distinctBy { it.id }
+            val featuredItems =
+                (
+                    recentPlayed + videos + audios
+                    ).distinctBy { it.id }
 
-                if (featuredItems.isNotEmpty()) {
-                    var featuredIndex by remember {
-                        mutableIntStateOf(0)
-                    }
+            if (featuredItems.isNotEmpty()) {
+                var featuredIndex by remember {
+                    mutableIntStateOf(0)
+                }
 
-                    LaunchedEffect(
-                        featuredItems.size,
-                    ) {
-                        if (featuredItems.size > 1) {
-                            while (true) {
-                                kotlinx.coroutines.delay(
-                                    5_000L,
-                                )
-                                featuredIndex =
-                                    (
-                                        featuredIndex + 1
-                                        ) % featuredItems.size
-                            }
+                LaunchedEffect(
+                    featuredItems.size,
+                ) {
+                    if (featuredItems.size > 1) {
+                        while (true) {
+                            kotlinx.coroutines.delay(
+                                if (
+                                    featuredItems[
+                                        featuredIndex %
+                                            featuredItems.size
+                                    ] is VideoItem
+                                ) {
+                                    12_000L
+                                } else {
+                                    5_000L
+                                },
+                            )
+                            featuredIndex =
+                                (
+                                    featuredIndex + 1
+                                    ) % featuredItems.size
                         }
                     }
-
-                    val featured =
-                        featuredItems[
-                            featuredIndex %
-                                featuredItems.size
-                        ]
-
-                    Crossfade(
-                        targetState = featured,
-                        label = "home-banner",
-                    ) { current ->
-                        HomeBanner(
-                            item = current,
-                            queue =
-                                when (current) {
-                                    is AudioItem -> audios
-                                    is VideoItem -> videos
-                                },
-                            onPlayAudio = onPlayAudio,
-                            onPlayVideo = onPlayVideo,
-                        )
-                    }
                 }
-            }
 
-            if (recentPlayed.isNotEmpty()) {
-                item {
-                    HomeCarousel(
-                        title = "Recent Played",
-                        items = recentPlayed,
+                val featured =
+                    featuredItems[
+                        featuredIndex %
+                            featuredItems.size
+                    ]
+
+                Crossfade(
+                    targetState = featured,
+                    label = "home-banner",
+                    modifier = Modifier.weight(1f),
+                ) { current ->
+                    HomeBanner(
+                        item = current,
+                        queue =
+                            when (current) {
+                                is AudioItem -> audios
+                                is VideoItem -> videos
+                            },
                         onPlayAudio = onPlayAudio,
                         onPlayVideo = onPlayVideo,
+                        modifier =
+                            Modifier.fillMaxSize(),
                     )
                 }
             }
 
             if (videos.isNotEmpty()) {
-                item {
-                    HomeCarousel(
-                        title = "Videos",
-                        items = videos,
-                        onPlayAudio = onPlayAudio,
-                        onPlayVideo = onPlayVideo,
-                    )
-                }
+                HomeCarousel(
+                    title = "Videos",
+                    items = videos,
+                    onPlayAudio = onPlayAudio,
+                    onPlayVideo = onPlayVideo,
+                )
             }
 
             if (audios.isNotEmpty()) {
-                item {
-                    HomeCarousel(
-                        title = "Audio",
-                        items = audios,
-                        onPlayAudio = onPlayAudio,
-                        onPlayVideo = onPlayVideo,
-                    )
-                }
+                HomeCarousel(
+                    title = "Audio",
+                    items = audios,
+                    onPlayAudio = onPlayAudio,
+                    onPlayVideo = onPlayVideo,
+                )
             }
         }
     }
@@ -275,7 +272,7 @@ private fun HomeMediaCard(
     Column(
         modifier =
             Modifier
-                .width(150.dp)
+                .width(112.dp)
                 .clip(RoundedCornerShape(16.dp))
                 .background(
                     MaterialTheme.colorScheme.surfaceVariant
@@ -287,7 +284,7 @@ private fun HomeMediaCard(
         Box {
             MediaVisualBox(
                 item = item,
-                size = 130.dp,
+                size = 92.dp,
                 cornerRadius = 12.dp,
                 fallback = {
                     Icon(
@@ -362,6 +359,7 @@ private fun HomeMediaCard(
 @Composable
 private fun HomeBanner(
     item: MediaItem,
+    modifier: Modifier = Modifier,
     queue: List<MediaItem>,
     onPlayAudio: (
         AudioItem,
@@ -374,13 +372,11 @@ private fun HomeBanner(
 ) {
     Box(
         modifier =
-            Modifier
-                .fillMaxWidth()
+            modifier
                 .padding(
                     horizontal =
                         NexPlaySpacing.screenPaddingX,
                 )
-                .height(300.dp)
                 .clip(RoundedCornerShape(24.dp))
                 .background(
                     MaterialTheme.colorScheme.surfaceVariant
@@ -416,6 +412,13 @@ private fun HomeBanner(
             )
         }
 
+        if (item is VideoItem) {
+            BannerVideoPreview(
+                item = item,
+                modifier = Modifier.fillMaxSize(),
+            )
+        }
+
         Box(
             modifier =
                 Modifier
@@ -432,49 +435,15 @@ private fun HomeBanner(
                     ),
         )
 
-        Column(
+        Row(
             modifier =
                 Modifier
                     .align(Alignment.BottomStart)
+                    .fillMaxWidth()
                     .padding(20.dp),
+            verticalAlignment =
+                Alignment.CenterVertically,
         ) {
-            Text(
-                text =
-                    item.title
-                        .takeIf { it.isNotBlank() }
-                        ?: item.displayName,
-                style =
-                    MaterialTheme.typography.headlineMedium,
-                color =
-                    MaterialTheme.colorScheme.onBackground,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
-
-            Text(
-                text =
-                    when (item) {
-                        is AudioItem ->
-                            item.artist
-                                ?.takeIf { it.isNotBlank() }
-                                ?: item.folder?.name
-                                ?: "Audio"
-
-                        is VideoItem ->
-                            item.folder?.name ?: "Video"
-                    },
-                style =
-                    MaterialTheme.typography.bodyMedium,
-                color =
-                    MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-
-            Spacer(
-                modifier = Modifier.height(12.dp),
-            )
-
             Box(
                 modifier =
                     Modifier
@@ -494,6 +463,112 @@ private fun HomeBanner(
                     color = Color.White,
                 )
             }
+
+            Spacer(
+                modifier = Modifier.width(16.dp),
+            )
+
+            Column(
+                modifier = Modifier.weight(1f),
+            ) {
+                Text(
+                    text =
+                        item.title
+                            .takeIf { it.isNotBlank() }
+                            ?: item.displayName,
+                    style =
+                        MaterialTheme.typography.titleLarge,
+                    color =
+                        MaterialTheme.colorScheme.onBackground,
+                    maxLines = 1,
+                    modifier =
+                        Modifier.basicMarquee(),
+                )
+
+                Text(
+                    text =
+                        when (item) {
+                            is AudioItem ->
+                                item.artist
+                                    ?.takeIf { it.isNotBlank() }
+                                    ?: item.folder?.name
+                                    ?: "Audio"
+
+                            is VideoItem ->
+                                item.folder?.name ?: "Video"
+                        },
+                    style =
+                        MaterialTheme.typography.bodyMedium,
+                    color =
+                        MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
         }
     }
+}
+
+@Composable
+private fun BannerVideoPreview(
+    item: VideoItem,
+    modifier: Modifier = Modifier,
+) {
+    val context =
+        androidx.compose.ui.platform.LocalContext.current
+
+    var started by remember(item.id) {
+        mutableStateOf(false)
+    }
+
+    LaunchedEffect(item.id) {
+        kotlinx.coroutines.delay(800L)
+        started = true
+    }
+
+    if (!started) {
+        return
+    }
+
+    val player =
+        remember(item.id) {
+            androidx.media3.exoplayer.ExoPlayer
+                .Builder(context)
+                .build()
+                .apply {
+                    volume = 0f
+                    repeatMode =
+                        androidx.media3.common.Player
+                            .REPEAT_MODE_ONE
+                    setMediaItem(
+                        androidx.media3.common.MediaItem
+                            .fromUri(item.uri),
+                    )
+                    prepare()
+                    seekTo(
+                        ((item.durationMs ?: 0L) / 3L)
+                            .coerceAtLeast(0L),
+                    )
+                    playWhenReady = true
+                }
+        }
+
+    androidx.compose.runtime.DisposableEffect(player) {
+        onDispose {
+            player.release()
+        }
+    }
+
+    androidx.compose.ui.viewinterop.AndroidView(
+        factory = { ctx ->
+            androidx.media3.ui.PlayerView(ctx).apply {
+                useController = false
+                resizeMode =
+                    androidx.media3.ui.AspectRatioFrameLayout
+                        .RESIZE_MODE_ZOOM
+                this.player = player
+            }
+        },
+        modifier = modifier,
+    )
 }
