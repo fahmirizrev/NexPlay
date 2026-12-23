@@ -29,6 +29,10 @@ data class MediaLibraryState(
 class MediaLibraryRepository internal constructor(
     private val scanAudio: () -> AudioMediaScanResult,
     private val scanVideo: () -> VideoMediaScanResult,
+    private val loadSnapshot: () -> List<MediaItem> =
+        { emptyList() },
+    private val saveSnapshot: (List<MediaItem>) -> Unit =
+        {},
 ) {
     constructor(context: Context) : this(
         scanAudio = {
@@ -37,9 +41,34 @@ class MediaLibraryRepository internal constructor(
         scanVideo = {
             VideoMediaScanner(context).scan()
         },
+        loadSnapshot = {
+            MediaLibrarySnapshotStore(
+                context.applicationContext,
+            ).load()
+        },
+        saveSnapshot = { items ->
+            MediaLibrarySnapshotStore(
+                context.applicationContext,
+            ).save(items)
+        },
     )
 
-    private val _state = MutableStateFlow(MediaLibraryState())
+    private val _state =
+        MutableStateFlow(
+            loadSnapshot().let { snapshot ->
+                if (snapshot.isEmpty()) {
+                    MediaLibraryState()
+                } else {
+                    MediaLibraryState(
+                        items = snapshot,
+                        audioStatus =
+                            MediaLibrarySourceStatus.READY,
+                        videoStatus =
+                            MediaLibrarySourceStatus.READY,
+                    )
+                }
+            },
+        )
 
     val state: StateFlow<MediaLibraryState> = _state.asStateFlow()
 
@@ -169,6 +198,8 @@ class MediaLibraryRepository internal constructor(
             )
 
         _state.value = nextState
+
+        saveSnapshot(nextState.items)
 
         return nextState
     }

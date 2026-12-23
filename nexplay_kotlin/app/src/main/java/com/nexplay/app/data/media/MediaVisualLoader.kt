@@ -20,6 +20,9 @@ import kotlinx.coroutines.withContext
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
+import java.io.File
+import java.io.FileOutputStream
+import java.security.MessageDigest
 
 internal object MediaVisualLoader {
     private const val CacheSizeKilobytes =
@@ -29,7 +32,10 @@ internal object MediaVisualLoader {
         256
 
     private const val MaxConcurrentLoads =
-        2
+        4
+
+    private const val MaxDiskCacheBytes =
+        64L * 1024L * 1024L
 
     private const val MinTargetPixelSize =
         40
@@ -145,15 +151,27 @@ internal object MediaVisualLoader {
                 withContext(
                     Dispatchers.IO,
                 ) {
-                    loadBitmap(
+                    loadFromDiskCache(
                         context =
                             applicationContext,
-                        item = item,
-                        targetPixelSize =
-                            normalizedTarget,
-                        highQualityAudioArtwork =
-                            highQualityAudioArtwork,
+                        cacheKey = cacheKey,
                     )
+                        ?: loadBitmap(
+                            context =
+                                applicationContext,
+                            item = item,
+                            targetPixelSize =
+                                normalizedTarget,
+                            highQualityAudioArtwork =
+                                highQualityAudioArtwork,
+                        )?.also { loaded ->
+                            saveToDiskCache(
+                                context =
+                                    applicationContext,
+                                cacheKey = cacheKey,
+                                bitmap = loaded,
+                            )
+                        }
                 }
 
             if (bitmap == null) {
@@ -800,6 +818,126 @@ internal object MediaVisualLoader {
                     ?: 0L,
             )
         }
+    }
+
+    private fun diskCacheFile(
+        context: Context,
+        cacheKey: String,
+    ): File {
+        val digest =
+            MessageDigest
+                .getInstance("SHA-256")
+                .digest(
+                    cacheKey.toByteArray(
+                        Charsets.UTF_8,
+                    ),
+                )
+                .joinToString("") { byte ->
+                    "%02x".format(byte)
+                }
+
+        val directory =
+            File(
+                context.cacheDir,
+                "media-visuals",
+            )
+
+        if (!directory.exists()) {
+            directory.mkdirs()
+        }
+
+        return File(
+            directory,
+            "$digest.jpg",
+        )
+    }
+
+    private fun loadFromDiskCache(
+        context: Context,
+        cacheKey: String,
+    ): Bitmap? {
+        val file =
+            diskCacheFile(
+                context = context,
+                cacheKey = cacheKey,
+            )
+
+        if (!file.isFile || file.length() == 0L) {
+            return null
+        }
+
+        return try {
+            file.setLastModified(
+                System.currentTimeMillis(),
+            )
+            BitmapFactory.decodeFile(
+                file.absolutePath,
+            )
+        } catch (error: RuntimeException) {
+            file.delete()
+            null
+        }
+    }
+
+    private fun saveToDiskCache(
+        context: Context,
+        cacheKey: String,
+        bitmap: Bitmap,
+    ) {
+        try {
+            val file =
+                diskCacheFile(
+                    context = context,
+                    cacheKey = cacheKey,
+                )
+
+            FileOutputStream(file).use { output ->
+                bitmap.compress(
+                    Bitmap.CompressFormat.JPEG,
+                    85,
+                    output,
+                )
+            }
+
+            pruneDiskCache(
+                directory = file.parentFile,
+            )
+        } catch (error: RuntimeException) {
+            // Disk cache is best-effort.
+        } catch (error: java.io.IOException) {
+            // Disk cache is best-effort.
+        }
+    }
+
+    private fun pruneDiskCache(
+        directory: File?,
+    ) {
+        val files =
+            directory
+                ?.listFiles()
+                ?.filter { it.isFile }
+                ?: return
+
+        var totalBytes =
+            files.sumOf { it.length() }
+
+        if (totalBytes <= MaxDiskCacheBytes) {
+            return
+        }
+
+        files
+            .sortedBy { it.lastModified() }
+            .forEach { file ->
+                if (totalBytes <= MaxDiskCacheBytes) {
+                    return
+                }
+
+                val length = file.length()
+
+                if (file.delete()) {
+                    totalBytes -= length
+                }
+            }
     }
 
     private fun isFailed(

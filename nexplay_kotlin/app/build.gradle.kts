@@ -71,6 +71,10 @@ android {
     }
 
     buildTypes {
+        debug {
+            applicationIdSuffix = ".debug"
+        }
+
         release {
             if (releaseSigningAvailable) {
                 signingConfig =
