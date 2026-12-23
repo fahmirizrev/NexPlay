@@ -51,6 +51,7 @@ internal fun NexPlayShell(
         NexPlayPreferencesRepository,
     queueState: QueueState,
     playbackState: PlaybackState,
+    recentPlayed: List<MediaItem>,
     videoPlayer: Player,
     themeMode: NexPlayThemeMode,
     onThemeModeSelected:
@@ -107,10 +108,10 @@ internal fun NexPlayShell(
 
     val rootProgress by animateFloatAsState(
         targetValue =
-            if (rootTab == NexPlayRootTab.FOLDERS) {
-                0f
-            } else {
-                1f
+            when (rootTab) {
+                NexPlayRootTab.HOME -> 0f
+                NexPlayRootTab.FOLDERS -> 1f
+                NexPlayRootTab.PLAYHUB -> 2f
             },
         animationSpec =
             tween(
@@ -228,6 +229,9 @@ internal fun NexPlayShell(
                     onTogglePlayerPlayPause,
                 onPrevious = onPlayerPrevious,
                 onNext = onPlayerNext,
+                recentPlayed = recentPlayed,
+                onPlayAudio = onPlayAudio,
+                onPlayVideo = onPlayVideo,
             )
         }
 
@@ -349,6 +353,11 @@ internal fun NexPlayShell(
 
             visible = isBottomBarVisible,
             currentTab = rootTab,
+            onHomeSelected = {
+                onSelectRootTab(
+                    NexPlayRootTab.HOME,
+                )
+            },
             onFoldersSelected = {
                 onSelectRootTab(
                     NexPlayRootTab.FOLDERS,

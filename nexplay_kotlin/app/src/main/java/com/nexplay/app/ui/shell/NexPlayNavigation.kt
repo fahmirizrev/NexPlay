@@ -3,6 +3,7 @@ package com.nexplay.app.ui.shell
 import androidx.compose.ui.unit.dp
 
 internal enum class NexPlayRootTab {
+    HOME,
     FOLDERS,
     PLAYHUB,
 }

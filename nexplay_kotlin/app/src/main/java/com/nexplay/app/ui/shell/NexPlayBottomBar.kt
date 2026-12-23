@@ -34,11 +34,14 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.nexplay.app.ui.components.NexPlaySpacing
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.outlined.Home
 
 @Composable
 internal fun NexPlayBottomBarLayer(
     visible: Boolean,
     currentTab: NexPlayRootTab,
+    onHomeSelected: () -> Unit,
     onFoldersSelected: () -> Unit,
     onPlayhubSelected: () -> Unit,
     modifier: Modifier = Modifier,
@@ -65,6 +68,7 @@ internal fun NexPlayBottomBarLayer(
     ) {
         NexPlayBottomBar(
             currentTab = currentTab,
+            onHomeSelected = onHomeSelected,
             onFoldersSelected = onFoldersSelected,
             onPlayhubSelected = onPlayhubSelected,
         )
@@ -74,6 +78,7 @@ internal fun NexPlayBottomBarLayer(
 @Composable
 internal fun NexPlayBottomBar(
     currentTab: NexPlayRootTab,
+    onHomeSelected: () -> Unit,
     onFoldersSelected: () -> Unit,
     onPlayhubSelected: () -> Unit,
 ) {
@@ -110,6 +115,17 @@ internal fun NexPlayBottomBar(
                     .fillMaxSize()
                     .selectableGroup(),
             ) {
+                NexPlayBottomBarItem(
+                    label = "Home",
+                    icon = Icons.Outlined.Home,
+                    selectedIcon = Icons.Filled.Home,
+                    selected =
+                        currentTab ==
+                                NexPlayRootTab.HOME,
+                    modifier = Modifier.weight(1f),
+                    onClick = onHomeSelected,
+                )
+
                 NexPlayBottomBarItem(
                     label = "Folders",
                     icon = Icons.Outlined.Folder,

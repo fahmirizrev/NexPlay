@@ -33,6 +33,7 @@ import com.nexplay.app.ui.videoplayer.VideoPlayerScreen
 import com.nexplay.app.ui.audioplayer.AudioPlayerScreen
 import com.nexplay.app.ui.folders.FolderDetailScreen
 import com.nexplay.app.ui.folders.FoldersScreen
+import com.nexplay.app.ui.home.HomeScreen
 import com.nexplay.app.ui.playhub.PlayHubQueueScreen
 import com.nexplay.app.ui.playhub.PlayHubScreen
 import com.nexplay.app.ui.playlist.PlaylistDetailScreen
@@ -60,6 +61,15 @@ internal fun NexPlayRootLayer(
     onTogglePlayPause: () -> Unit,
     onPrevious: () -> Unit,
     onNext: () -> Unit,
+    recentPlayed: List<MediaItem>,
+    onPlayAudio: (
+        AudioItem,
+        List<MediaItem>,
+    ) -> Unit,
+    onPlayVideo: (
+        VideoItem,
+        List<MediaItem>,
+    ) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Box(
@@ -73,6 +83,24 @@ internal fun NexPlayRootLayer(
                 .graphicsLayer {
                     translationX =
                         -size.width * rootProgress
+                },
+        ) {
+            HomeScreen(
+                repository = mediaLibraryRepository,
+                recentPlayed = recentPlayed,
+                onOpenSearch = onOpenSearch,
+                onPlayAudio = onPlayAudio,
+                onPlayVideo = onPlayVideo,
+            )
+        }
+
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .graphicsLayer {
+                    translationX =
+                        size.width *
+                                (1f - rootProgress)
                 },
         ) {
             FoldersScreen(
@@ -93,7 +121,7 @@ internal fun NexPlayRootLayer(
                 .graphicsLayer {
                     translationX =
                         size.width *
-                                (1f - rootProgress)
+                                (2f - rootProgress)
                 },
         ) {
             PlayHubScreen(

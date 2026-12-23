@@ -176,6 +176,28 @@ internal fun NexPlayApp(
     val hasPlaybackRuntime =
         playbackState.currentMedia != null
 
+    var recentPlayed by remember {
+        mutableStateOf<List<MediaItem>>(
+            emptyList(),
+        )
+    }
+
+    LaunchedEffect(
+        queueState.currentItem?.id,
+    ) {
+        val current =
+            queueState.currentItem
+                ?: return@LaunchedEffect
+
+        recentPlayed =
+            (
+                listOf(current) +
+                    recentPlayed.filter {
+                        it.id != current.id
+                    }
+                ).take(20)
+    }
+
     LaunchedEffect(
         hasPlaybackRuntime,
     ) {
@@ -199,7 +221,7 @@ internal fun NexPlayApp(
     }
 
     var rootTab by remember {
-        mutableStateOf(NexPlayRootTab.FOLDERS)
+        mutableStateOf(NexPlayRootTab.HOME)
     }
     var nestedLayer by remember {
         mutableStateOf<NexPlayNestedLayer?>(null)
@@ -423,8 +445,8 @@ internal fun NexPlayApp(
                 resetExitPrompt()
             }
 
-            rootTab == NexPlayRootTab.PLAYHUB -> {
-                rootTab = NexPlayRootTab.FOLDERS
+            rootTab != NexPlayRootTab.HOME -> {
+                rootTab = NexPlayRootTab.HOME
                 resetExitPrompt()
             }
 
@@ -489,6 +511,7 @@ internal fun NexPlayApp(
                     preferencesRepository,
                 queueState = queueState,
                 playbackState = playbackState,
+                recentPlayed = recentPlayed,
                 videoPlayer =
                     playbackCoordinator
                         .videoViewDelegate,
