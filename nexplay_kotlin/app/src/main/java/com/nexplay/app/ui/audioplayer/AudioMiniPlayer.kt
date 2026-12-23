@@ -1,5 +1,8 @@
 package com.nexplay.app.ui.audioplayer
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.clickable
@@ -24,8 +27,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
@@ -39,6 +45,7 @@ import com.nexplay.app.playback.PlaybackState
 import com.nexplay.app.playback.PlaybackStatus
 import com.nexplay.app.ui.components.MediaVisualBox
 import kotlin.math.abs
+import kotlinx.coroutines.launch
 
 @Composable
 internal fun AudioMiniPlayer(
@@ -48,6 +55,7 @@ internal fun AudioMiniPlayer(
     onTogglePlayPause: () -> Unit,
     onStop: () -> Unit,
     modifier: Modifier = Modifier,
+    bare: Boolean = false,
 ) {
     val item =
         queueState.currentItem
@@ -75,9 +83,26 @@ internal fun AudioMiniPlayer(
             72.dp.toPx()
         }
 
+    val dragOffsetX =
+        remember {
+            Animatable(0f)
+        }
+
+    val coroutineScope =
+        rememberCoroutineScope()
+
     Surface(
         modifier =
             modifier
+                .graphicsLayer {
+                    translationX =
+                        dragOffsetX.value
+                    alpha =
+                        1f -
+                            (dragOffsetX.value /
+                                (dismissThresholdPx * 3f))
+                                .coerceIn(0f, 0.6f)
+                }
                 .fillMaxWidth()
                 .height(
                     64.dp,
@@ -99,6 +124,17 @@ internal fun AudioMiniPlayer(
                         onDragCancel = {
                             dragDistanceX = 0f
                             dragDistanceY = 0f
+                            coroutineScope.launch {
+                                dragOffsetX.animateTo(
+                                    0f,
+                                    spring(
+                                        dampingRatio =
+                                            Spring.DampingRatioMediumBouncy,
+                                        stiffness =
+                                            Spring.StiffnessMedium,
+                                    ),
+                                )
+                            }
                         },
                         onDragEnd = {
                             when {
@@ -117,6 +153,23 @@ internal fun AudioMiniPlayer(
                                 }
                             }
 
+                            if (
+                                dragDistanceX <
+                                dismissThresholdPx
+                            ) {
+                                coroutineScope.launch {
+                                    dragOffsetX.animateTo(
+                                        0f,
+                                        spring(
+                                            dampingRatio =
+                                                Spring.DampingRatioMediumBouncy,
+                                            stiffness =
+                                                Spring.StiffnessMedium,
+                                        ),
+                                    )
+                                }
+                            }
+
                             dragDistanceX = 0f
                             dragDistanceY = 0f
                         },
@@ -127,6 +180,14 @@ internal fun AudioMiniPlayer(
                                 dragAmount.x
                             dragDistanceY +=
                                 dragAmount.y
+
+                            if (dragDistanceX > 0f) {
+                                coroutineScope.launch {
+                                    dragOffsetX.snapTo(
+                                        dragDistanceX,
+                                    )
+                                }
+                            }
                         },
                     )
                 }
@@ -135,20 +196,28 @@ internal fun AudioMiniPlayer(
                 ),
         shape = MaterialTheme.shapes.large,
         color =
-            MaterialTheme
-                .colorScheme
-                .background,
+            if (bare) {
+                androidx.compose.ui.graphics.Color.Transparent
+            } else {
+                MaterialTheme
+                    .colorScheme
+                    .background
+            },
         border =
-            BorderStroke(
-                width = 2.dp,
-                color =
-                    MaterialTheme
-                        .colorScheme
-                        .outlineVariant
-                        .copy(
-                            alpha = 0.70f,
-                        ),
-            ),
+            if (bare) {
+                null
+            } else {
+                BorderStroke(
+                    width = 2.dp,
+                    color =
+                        MaterialTheme
+                            .colorScheme
+                            .outlineVariant
+                            .copy(
+                                alpha = 0.70f,
+                            ),
+                )
+            },
         tonalElevation = 0.dp,
         shadowElevation = 0.dp,
     ) {

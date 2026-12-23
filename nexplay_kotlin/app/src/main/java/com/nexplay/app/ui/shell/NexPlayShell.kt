@@ -345,9 +345,10 @@ internal fun NexPlayShell(
             modifier = Modifier.fillMaxSize(),
         )
 
-        NexPlayBottomBarLayer(
-
-            visible = isBottomBarVisible,
+        NexPlayDock(
+            showMiniPlayer =
+                isAudioMiniPlayerVisible,
+            showTabs = isBottomBarVisible,
             currentTab = rootTab,
             onHomeSelected = {
                 onSelectRootTab(
@@ -368,58 +369,6 @@ internal fun NexPlayShell(
                 Modifier.align(
                     Alignment.BottomCenter,
                 ),
-        )
-
-        AnimatedVisibility(
-            visible =
-                isAudioMiniPlayerVisible,
-            modifier =
-                Modifier
-                    .align(
-                        Alignment.BottomCenter,
-                    )
-                    .padding(
-                        start =
-                            NexPlaySpacing
-                                .screenPaddingX,
-                        end =
-                            NexPlaySpacing
-                                .screenPaddingX,
-                        bottom =
-                            audioMiniPlayerBottomPadding,
-                    ),
-            enter =
-                slideInVertically(
-                    animationSpec =
-                        tween(
-                            NexPlayBottomBarMotionDurationMillis,
-                        ),
-                    initialOffsetY = {
-                        it / 2
-                    },
-                ) +
-                        fadeIn(
-                            animationSpec =
-                                tween(
-                                    NexPlayBottomBarMotionDurationMillis,
-                                ),
-                        ),
-            exit =
-                slideOutVertically(
-                    animationSpec =
-                        tween(
-                            NexPlayBottomBarMotionDurationMillis,
-                        ),
-                    targetOffsetY = {
-                        it / 2
-                    },
-                ) +
-                        fadeOut(
-                            animationSpec =
-                                tween(
-                                    NexPlayBottomBarMotionDurationMillis,
-                                ),
-                        ),
         ) {
             AudioMiniPlayer(
                 queueState = queueState,
@@ -431,6 +380,7 @@ internal fun NexPlayShell(
                     onTogglePlayerPlayPause,
                 onStop =
                     onStopAudio,
+                bare = true,
             )
         }
     }

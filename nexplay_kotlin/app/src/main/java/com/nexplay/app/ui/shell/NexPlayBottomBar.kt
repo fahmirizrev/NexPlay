@@ -1,6 +1,13 @@
 package com.nexplay.app.ui.shell
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
@@ -122,10 +129,7 @@ internal fun NexPlayBottomBar(
             Row(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(horizontal = 8.dp)
                     .selectableGroup(),
-                horizontalArrangement =
-                    Arrangement.SpaceBetween,
                 verticalAlignment =
                     Alignment.CenterVertically,
             ) {
@@ -136,6 +140,7 @@ internal fun NexPlayBottomBar(
                     selected =
                         currentTab ==
                                 NexPlayRootTab.HOME,
+                    modifier = Modifier.weight(1f),
                     onClick = onHomeSelected,
                 )
 
@@ -146,6 +151,7 @@ internal fun NexPlayBottomBar(
                     selected =
                         currentTab ==
                                 NexPlayRootTab.FOLDERS,
+                    modifier = Modifier.weight(1f),
                     onClick = onFoldersSelected,
                 )
 
@@ -158,6 +164,7 @@ internal fun NexPlayBottomBar(
                     selected =
                         currentTab ==
                                 NexPlayRootTab.PLAYHUB,
+                    modifier = Modifier.weight(1f),
                     onClick = onPlayhubSelected,
                 )
             }
@@ -250,6 +257,159 @@ internal fun NexPlayBottomBarItem(
                             .labelSmall,
                     color = color,
                 )
+            }
+        }
+    }
+}
+
+@Composable
+internal fun NexPlayDock(
+    showMiniPlayer: Boolean,
+    showTabs: Boolean,
+    currentTab: NexPlayRootTab,
+    onHomeSelected: () -> Unit,
+    onFoldersSelected: () -> Unit,
+    onPlayhubSelected: () -> Unit,
+    modifier: Modifier = Modifier,
+    miniPlayer: @Composable () -> Unit,
+) {
+    AnimatedVisibility(
+        visible = showMiniPlayer || showTabs,
+        modifier = modifier,
+        enter =
+            slideInVertically(
+                animationSpec =
+                    tween(
+                        NexPlayBottomBarMotionDurationMillis,
+                    ),
+                initialOffsetY = { it },
+            ) + fadeIn(),
+        exit =
+            slideOutVertically(
+                animationSpec =
+                    tween(
+                        NexPlayBottomBarMotionDurationMillis,
+                    ),
+                targetOffsetY = { it },
+            ) + fadeOut(),
+    ) {
+        Surface(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(
+                        horizontal =
+                            NexPlaySpacing.screenPaddingX,
+                        vertical = 8.dp,
+                    ),
+            shape = MaterialTheme.shapes.large,
+            color =
+                MaterialTheme.colorScheme.background,
+            border =
+                BorderStroke(
+                    width = 2.dp,
+                    color =
+                        MaterialTheme.colorScheme
+                            .outlineVariant
+                            .copy(alpha = 0.70f),
+                ),
+            tonalElevation = 0.dp,
+            shadowElevation = 0.dp,
+        ) {
+            Column(
+                modifier =
+                    Modifier.animateContentSize(
+                        animationSpec =
+                            spring(
+                                dampingRatio =
+                                    Spring.DampingRatioLowBouncy,
+                                stiffness =
+                                    Spring.StiffnessMediumLow,
+                            ),
+                    ),
+            ) {
+                AnimatedVisibility(
+                    visible = showMiniPlayer,
+                    enter =
+                        expandVertically(
+                            animationSpec =
+                                spring(
+                                    dampingRatio =
+                                        Spring.DampingRatioLowBouncy,
+                                    stiffness =
+                                        Spring.StiffnessMediumLow,
+                                ),
+                        ) + fadeIn(),
+                    exit =
+                        shrinkVertically(
+                            animationSpec =
+                                spring(
+                                    dampingRatio =
+                                        Spring.DampingRatioNoBouncy,
+                                    stiffness =
+                                        Spring.StiffnessMedium,
+                                ),
+                        ) + fadeOut(),
+                ) {
+                    miniPlayer()
+                }
+
+                AnimatedVisibility(
+                    visible = showTabs,
+                    enter =
+                        expandVertically() + fadeIn(),
+                    exit =
+                        shrinkVertically() + fadeOut(),
+                ) {
+                    Row(
+                        modifier =
+                            Modifier
+                                .fillMaxWidth()
+                                .height(
+                                    NexPlayBottomBarSurfaceHeight,
+                                )
+                                .selectableGroup(),
+                        verticalAlignment =
+                            Alignment.CenterVertically,
+                    ) {
+                        NexPlayBottomBarItem(
+                            label = "Home",
+                            icon = Icons.Outlined.Home,
+                            selectedIcon = Icons.Filled.Home,
+                            selected =
+                                currentTab ==
+                                        NexPlayRootTab.HOME,
+                            modifier = Modifier.weight(1f),
+                            onClick = onHomeSelected,
+                        )
+
+                        NexPlayBottomBarItem(
+                            label = "Folders",
+                            icon = Icons.Outlined.Folder,
+                            selectedIcon = Icons.Filled.Folder,
+                            selected =
+                                currentTab ==
+                                        NexPlayRootTab.FOLDERS,
+                            modifier = Modifier.weight(1f),
+                            onClick = onFoldersSelected,
+                        )
+
+                        NexPlayBottomBarItem(
+                            label = "Playhub",
+                            icon =
+                                Icons.AutoMirrored
+                                    .Outlined.QueueMusic,
+                            selectedIcon =
+                                Icons.AutoMirrored
+                                    .Filled.QueueMusic,
+                            selected =
+                                currentTab ==
+                                        NexPlayRootTab.PLAYHUB,
+                            modifier = Modifier.weight(1f),
+                            onClick = onPlayhubSelected,
+                        )
+                    }
+                }
             }
         }
     }
