@@ -12,6 +12,8 @@ internal enum class NexPlayNestedLayer {
     FOLDER_DETAIL,
     PLAYLIST_DETAIL,
     QUEUE,
+    VIDEO_LIBRARY,
+    AUDIO_LIBRARY,
 }
 
 internal enum class NexPlayOverlayLayer {

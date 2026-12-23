@@ -132,9 +132,68 @@ internal fun NexPlayApp(
             observer,
         )
 
+        val contentObserver =
+            object :
+                android.database.ContentObserver(
+                    android.os.Handler(
+                        android.os.Looper.getMainLooper(),
+                    ),
+                ) {
+                override fun onChange(
+                    selfChange: Boolean,
+                ) {
+                    android.media.MediaScannerConnection
+                        .scanFile(
+                            application,
+                            arrayOf(
+                                android.os.Environment
+                                    .getExternalStoragePublicDirectory(
+                                        android.os.Environment
+                                            .DIRECTORY_DOWNLOADS,
+                                    ).absolutePath,
+                            ),
+                            null,
+                        ) { _, _ ->
+                            scope.launch(
+                                Dispatchers.IO,
+                            ) {
+                                mediaLibraryRepository
+                                    .refresh()
+                            }
+                        }
+                }
+            }
+
+        val resolver =
+            application.contentResolver
+
+        resolver.registerContentObserver(
+            android.provider.MediaStore.Audio.Media
+                .EXTERNAL_CONTENT_URI,
+            true,
+            contentObserver,
+        )
+
+        resolver.registerContentObserver(
+            android.provider.MediaStore.Video.Media
+                .EXTERNAL_CONTENT_URI,
+            true,
+            contentObserver,
+        )
+
+        resolver.registerContentObserver(
+            android.provider.MediaStore.Files
+                .getContentUri("external"),
+            true,
+            contentObserver,
+        )
+
         onDispose {
             lifecycle?.removeObserver(
                 observer,
+            )
+            resolver.unregisterContentObserver(
+                contentObserver,
             )
         }
     }
@@ -536,6 +595,19 @@ internal fun NexPlayApp(
                     resetExitPrompt()
                 },
                 onCloseFolder = {
+                    nestedLayer = null
+                },
+                onOpenVideos = {
+                    nestedLayer =
+                        NexPlayNestedLayer.VIDEO_LIBRARY
+                    resetExitPrompt()
+                },
+                onOpenAudio = {
+                    nestedLayer =
+                        NexPlayNestedLayer.AUDIO_LIBRARY
+                    resetExitPrompt()
+                },
+                onCloseLibrary = {
                     nestedLayer = null
                 },
                 onOpenSearch = {

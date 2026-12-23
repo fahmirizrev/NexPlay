@@ -56,6 +56,8 @@ internal fun HomeScreen(
     repository: MediaLibraryRepository,
     recentPlayed: List<MediaItem>,
     onOpenSearch: () -> Unit,
+    onOpenVideos: () -> Unit = {},
+    onOpenAudio: () -> Unit = {},
     onPlayAudio: (
         AudioItem,
         List<MediaItem>,
@@ -68,11 +70,28 @@ internal fun HomeScreen(
 ) {
     val state by repository.state.collectAsState()
 
+    val launchSeed =
+        remember {
+            System.nanoTime()
+        }
+
     val videos =
-        state.items.filterIsInstance<VideoItem>()
+        remember(state.items, launchSeed) {
+            state.items
+                .filterIsInstance<VideoItem>()
+                .shuffled(
+                    kotlin.random.Random(launchSeed),
+                )
+        }
 
     val audios =
-        state.items.filterIsInstance<AudioItem>()
+        remember(state.items, launchSeed) {
+            state.items
+                .filterIsInstance<AudioItem>()
+                .shuffled(
+                    kotlin.random.Random(launchSeed + 1),
+                )
+        }
 
     Column(
         modifier = modifier.fillMaxSize(),
@@ -170,6 +189,7 @@ internal fun HomeScreen(
                 HomeCarousel(
                     title = "Videos",
                     items = videos,
+                    onOpenAll = onOpenVideos,
                     onPlayAudio = onPlayAudio,
                     onPlayVideo = onPlayVideo,
                 )
@@ -179,6 +199,7 @@ internal fun HomeScreen(
                 HomeCarousel(
                     title = "Audio",
                     items = audios,
+                    onOpenAll = onOpenAudio,
                     onPlayAudio = onPlayAudio,
                     onPlayVideo = onPlayVideo,
                 )
@@ -191,6 +212,7 @@ internal fun HomeScreen(
 private fun HomeCarousel(
     title: String,
     items: List<MediaItem>,
+    onOpenAll: () -> Unit = {},
     onPlayAudio: (
         AudioItem,
         List<MediaItem>,
@@ -203,10 +225,14 @@ private fun HomeCarousel(
     Column {
         Row(
             modifier =
-                Modifier.padding(
-                    horizontal =
-                        NexPlaySpacing.screenPaddingX,
-                ),
+                Modifier
+                    .fillMaxWidth()
+                    .clickable(onClick = onOpenAll)
+                    .padding(
+                        horizontal =
+                            NexPlaySpacing.screenPaddingX,
+                        vertical = 4.dp,
+                    ),
             verticalAlignment = Alignment.CenterVertically,
         ) {
         Text(
@@ -225,6 +251,18 @@ private fun HomeCarousel(
             text = items.size.toString(),
             style =
                 MaterialTheme.typography.labelMedium,
+            color =
+                MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+
+        Spacer(
+            modifier = Modifier.weight(1f),
+        )
+
+        Text(
+            text = "›",
+            style =
+                MaterialTheme.typography.titleLarge,
             color =
                 MaterialTheme.colorScheme.onSurfaceVariant,
         )

@@ -59,6 +59,9 @@ internal fun NexPlayShell(
     onSelectRootTab: (NexPlayRootTab) -> Unit,
     onOpenFolder: (FolderInfo) -> Unit,
     onCloseFolder: () -> Unit,
+    onOpenVideos: () -> Unit = {},
+    onOpenAudio: () -> Unit = {},
+    onCloseLibrary: () -> Unit = {},
     onOpenSearch: () -> Unit,
     onCloseSearch: () -> Unit,
     onPlaySearchResult: (MediaItem) -> Unit,
@@ -167,6 +170,10 @@ internal fun NexPlayShell(
                         NexPlayNestedLayer.PLAYLIST_DETAIL ||
                         nestedLayer ==
                         NexPlayNestedLayer.QUEUE ||
+                        nestedLayer ==
+                        NexPlayNestedLayer.VIDEO_LIBRARY ||
+                        nestedLayer ==
+                        NexPlayNestedLayer.AUDIO_LIBRARY ||
                         nestedLayer == null
                 )
 
@@ -215,6 +222,8 @@ internal fun NexPlayShell(
                 onThemeModeSelected =
                     onThemeModeSelected,
                 onOpenFolder = onOpenFolder,
+                onOpenVideos = onOpenVideos,
+                onOpenAudio = onOpenAudio,
                 onOpenSearch = onOpenSearch,
                 onOpenQueue = onOpenQueue,
                 onOpenCurrentPlayer =
@@ -283,6 +292,32 @@ internal fun NexPlayShell(
             onBack = onCloseQueue,
             onPlayItem =
                 onQueueItemSelected,
+            modifier = Modifier.fillMaxSize(),
+        )
+
+        NexPlayLibraryLayer(
+            visible =
+                nestedLayer ==
+                        NexPlayNestedLayer.VIDEO_LIBRARY,
+            title = "Videos",
+            videosOnly = true,
+            repository = mediaLibraryRepository,
+            onBack = onCloseLibrary,
+            onPlayAudio = onPlayAudio,
+            onPlayVideo = onPlayVideo,
+            modifier = Modifier.fillMaxSize(),
+        )
+
+        NexPlayLibraryLayer(
+            visible =
+                nestedLayer ==
+                        NexPlayNestedLayer.AUDIO_LIBRARY,
+            title = "Audio",
+            videosOnly = false,
+            repository = mediaLibraryRepository,
+            onBack = onCloseLibrary,
+            onPlayAudio = onPlayAudio,
+            onPlayVideo = onPlayVideo,
             modifier = Modifier.fillMaxSize(),
         )
 

@@ -34,6 +34,7 @@ import com.nexplay.app.ui.audioplayer.AudioPlayerScreen
 import com.nexplay.app.ui.folders.FolderDetailScreen
 import com.nexplay.app.ui.folders.FoldersScreen
 import com.nexplay.app.ui.home.HomeScreen
+import com.nexplay.app.ui.home.LibraryScreen
 import com.nexplay.app.ui.playhub.PlayHubQueueScreen
 import com.nexplay.app.ui.playhub.PlayHubScreen
 import com.nexplay.app.ui.playlist.PlaylistDetailScreen
@@ -53,6 +54,8 @@ internal fun NexPlayRootLayer(
     onThemeModeSelected:
         (NexPlayThemeMode) -> Unit,
     onOpenFolder: (FolderInfo) -> Unit,
+    onOpenVideos: () -> Unit = {},
+    onOpenAudio: () -> Unit = {},
     onOpenSearch: () -> Unit,
     onOpenQueue: () -> Unit,
     onOpenCurrentPlayer: () -> Unit,
@@ -89,6 +92,8 @@ internal fun NexPlayRootLayer(
                 repository = mediaLibraryRepository,
                 recentPlayed = recentPlayed,
                 onOpenSearch = onOpenSearch,
+                onOpenVideos = onOpenVideos,
+                onOpenAudio = onOpenAudio,
                 onPlayAudio = onPlayAudio,
                 onPlayVideo = onPlayVideo,
             )
@@ -541,4 +546,47 @@ internal fun NexPlayLayerSurface(
         shadowElevation = 0.dp,
         content = content,
     )
+}
+
+@Composable
+internal fun NexPlayLibraryLayer(
+    visible: Boolean,
+    title: String,
+    videosOnly: Boolean,
+    repository: MediaLibraryRepository,
+    onBack: () -> Unit,
+    onPlayAudio: (AudioItem, List<MediaItem>) -> Unit,
+    onPlayVideo: (VideoItem, List<MediaItem>) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    AnimatedVisibility(
+        visible = visible,
+        modifier = modifier,
+        enter =
+            slideInHorizontally(
+                animationSpec =
+                    tween(
+                        NexPlayFolderDetailMotionDurationMillis,
+                    ),
+                initialOffsetX = { it },
+            ) + fadeIn(),
+        exit =
+            slideOutHorizontally(
+                animationSpec =
+                    tween(
+                        NexPlayFolderDetailMotionDurationMillis,
+                    ),
+                targetOffsetX = { it },
+            ) + fadeOut(),
+    ) {
+        LibraryScreen(
+            title = title,
+            videosOnly = videosOnly,
+            repository = repository,
+            onBack = onBack,
+            onPlayAudio = onPlayAudio,
+            onPlayVideo = onPlayVideo,
+            modifier = Modifier.fillMaxSize(),
+        )
+    }
 }
