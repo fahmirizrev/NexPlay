@@ -167,11 +167,7 @@ internal fun NexPlayShell(
                         NexPlayNestedLayer.PLAYLIST_DETAIL ||
                         nestedLayer ==
                         NexPlayNestedLayer.QUEUE ||
-                        (
-                            nestedLayer == null &&
-                                rootTab ==
-                                NexPlayRootTab.FOLDERS
-                        )
+                        nestedLayer == null
                 )
 
     val audioMiniPlayerBottomPadding =

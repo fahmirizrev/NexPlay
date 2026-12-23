@@ -133,10 +133,7 @@ internal fun AudioMiniPlayer(
                 .clickable(
                     onClick = onExpand,
                 ),
-        shape =
-            RoundedCornerShape(
-                16.dp,
-            ),
+        shape = MaterialTheme.shapes.large,
         color =
             MaterialTheme
                 .colorScheme
@@ -158,17 +155,16 @@ internal fun AudioMiniPlayer(
         Row(
             modifier =
                 Modifier.padding(
-                    horizontal = 10.dp,
-                    vertical = 8.dp,
+                    8.dp,
                 ),
             verticalAlignment =
                 Alignment.CenterVertically,
         ) {
             MediaVisualBox(
                 item = item,
-                size = 40.dp,
+                size = 48.dp,
                 cornerRadius =
-                    12.dp,
+                    16.dp,
                 fallback = {
                     AudioMiniArtworkFallback()
                 },
@@ -255,7 +251,7 @@ internal fun AudioMiniPlayer(
                 enabled = !isBusy,
                 modifier =
                     Modifier.size(
-                        40.dp,
+                        48.dp,
                     ),
             ) {
                 Icon(

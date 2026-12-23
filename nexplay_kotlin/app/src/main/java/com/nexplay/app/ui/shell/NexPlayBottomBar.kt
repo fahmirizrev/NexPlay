@@ -122,7 +122,12 @@ internal fun NexPlayBottomBar(
             Row(
                 modifier = Modifier
                     .fillMaxSize()
+                    .padding(horizontal = 8.dp)
                     .selectableGroup(),
+                horizontalArrangement =
+                    Arrangement.SpaceBetween,
+                verticalAlignment =
+                    Alignment.CenterVertically,
             ) {
                 NexPlayBottomBarItem(
                     label = "Home",
@@ -131,7 +136,6 @@ internal fun NexPlayBottomBar(
                     selected =
                         currentTab ==
                                 NexPlayRootTab.HOME,
-                    modifier = Modifier.weight(1f),
                     onClick = onHomeSelected,
                 )
 
@@ -142,7 +146,6 @@ internal fun NexPlayBottomBar(
                     selected =
                         currentTab ==
                                 NexPlayRootTab.FOLDERS,
-                    modifier = Modifier.weight(1f),
                     onClick = onFoldersSelected,
                 )
 
@@ -155,7 +158,6 @@ internal fun NexPlayBottomBar(
                     selected =
                         currentTab ==
                                 NexPlayRootTab.PLAYHUB,
-                    modifier = Modifier.weight(1f),
                     onClick = onPlayhubSelected,
                 )
             }
@@ -213,32 +215,42 @@ internal fun NexPlayBottomBarItem(
         Box(
             modifier =
                 Modifier
-                    .width(56.dp)
-                    .height(32.dp)
-                    .clip(RoundedCornerShape(50))
+                    .width(48.dp)
+                    .height(48.dp)
+                    .clip(RoundedCornerShape(16.dp))
                     .background(indicatorColor),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(
-                imageVector =
-                    if (selected) {
-                        selectedIcon
-                    } else {
-                        icon
-                    },
-                contentDescription = null,
-                modifier = Modifier.size(22.dp),
-                tint = color,
-            )
+            Column(
+                horizontalAlignment =
+                    Alignment.CenterHorizontally,
+            ) {
+                Icon(
+                    imageVector =
+                        if (selected) {
+                            selectedIcon
+                        } else {
+                            icon
+                        },
+                    contentDescription = null,
+                    modifier = Modifier.size(22.dp),
+                    tint = color,
+                )
+
+                Spacer(
+                    modifier =
+                        Modifier.height(1.dp),
+                )
+
+                Text(
+                    text = label,
+                    style =
+                        MaterialTheme
+                            .typography
+                            .labelSmall,
+                    color = color,
+                )
+            }
         }
-
-        Spacer(modifier = Modifier.height(1.dp))
-
-        Text(
-            text = label,
-            style =
-                MaterialTheme.typography.labelSmall,
-            color = color,
-        )
     }
 }
