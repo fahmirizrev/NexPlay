@@ -256,175 +256,12 @@ internal fun VideoPlayerScreen(
         }
     }
 
-    DisposableEffect(
-        activity,
-        isFullscreen,
-    ) {
-        val window =
-            activity?.window
-
-        val insetsController =
-            window?.let { activityWindow ->
-                WindowCompat.getInsetsController(
-                    activityWindow,
-                    activityWindow.decorView,
-                )
-            }
-
-        val previousLightStatusBars =
-            insetsController
-                ?.isAppearanceLightStatusBars
-
-        val previousLightNavigationBars =
-            insetsController
-                ?.isAppearanceLightNavigationBars
-
-        val previousStatusBarColor =
-            window?.statusBarColor
-
-        val previousNavigationBarColor =
-            window?.navigationBarColor
-
-        window?.statusBarColor =
-            AndroidColor.BLACK
-
-        window?.navigationBarColor =
-            AndroidColor.BLACK
-
-        insetsController
-            ?.isAppearanceLightStatusBars =
-            false
-
-        insetsController
-            ?.isAppearanceLightNavigationBars =
-            false
-
-        if (
-            activity != null &&
-            isFullscreen
-        ) {
-            activity.requestedOrientation =
-                ActivityInfo
-                    .SCREEN_ORIENTATION_SENSOR_LANDSCAPE
-
-            insetsController
-                ?.systemBarsBehavior =
-                WindowInsetsControllerCompat
-                    .BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
-
-            insetsController?.hide(
-                WindowInsetsCompat
-                    .Type
-                    .systemBars(),
-            )
-        } else {
-            insetsController?.show(
-                WindowInsetsCompat
-                    .Type
-                    .systemBars(),
-            )
-
-            activity?.requestedOrientation =
-                ActivityInfo
-                    .SCREEN_ORIENTATION_UNSPECIFIED
-        }
-
-        onDispose {
-            insetsController?.show(
-                WindowInsetsCompat
-                    .Type
-                    .systemBars(),
-            )
-
-            previousStatusBarColor
-                ?.let { color ->
-                    window.statusBarColor =
-                        color
-                }
-
-            previousNavigationBarColor
-                ?.let { color ->
-                    window.navigationBarColor =
-                        color
-                }
-
-            previousLightStatusBars
-                ?.let { wasLight ->
-                    insetsController
-                        ?.isAppearanceLightStatusBars =
-                        wasLight
-                }
-
-            previousLightNavigationBars
-                ?.let { wasLight ->
-                    insetsController
-                        ?.isAppearanceLightNavigationBars =
-                        wasLight
-                }
-
-            activity?.requestedOrientation =
-                ActivityInfo
-                    .SCREEN_ORIENTATION_UNSPECIFIED
-        }
-    }
-
-    LaunchedEffect(
-        activity,
-        isFullscreen,
-        areControlsVisible,
-        isControlsLocked,
-    ) {
-        val window =
-            activity?.window
-                ?: return@LaunchedEffect
-
-        val insetsController =
-            WindowCompat.getInsetsController(
-                window,
-                window.decorView,
-            )
-
-        when {
-            isFullscreen -> {
-                return@LaunchedEffect
-            }
-
-            isControlsLocked -> {
-                insetsController
-                    .systemBarsBehavior =
-                    WindowInsetsControllerCompat
-                        .BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
-
-                insetsController.hide(
-                    WindowInsetsCompat
-                        .Type
-                        .systemBars(),
-                )
-            }
-
-            else -> {
-                insetsController.show(
-                    WindowInsetsCompat
-                        .Type
-                        .navigationBars(),
-                )
-
-                if (areControlsVisible) {
-                    insetsController.show(
-                        WindowInsetsCompat
-                            .Type
-                            .statusBars(),
-                    )
-                } else {
-                    insetsController.hide(
-                        WindowInsetsCompat
-                            .Type
-                            .statusBars(),
-                    )
-                }
-            }
-        }
-    }
+    VideoPlayerSystemBarsEffect(
+        activity = activity,
+        isFullscreen = isFullscreen,
+        areControlsVisible = areControlsVisible,
+        isControlsLocked = isControlsLocked,
+    )
 
     val playerView =
         remember(context) {
@@ -606,290 +443,58 @@ internal fun VideoPlayerScreen(
                     },
         )
 
-        if (isControlsLocked) {
-            Box(
-                modifier =
-                    Modifier
-                        .align(
-                            Alignment.CenterStart,
-                        )
-                        .padding(
-                            start = 12.dp,
-                        )
-                        .background(
-                            color =
-                                Color.Black.copy(
-                                    alpha = 0.62f,
-                                ),
-                            shape =
-                                RoundedCornerShape(
-                                    16.dp,
-                                ),
-                        )
-                        .size(
-                            48.dp,
-                        )
-                        .pointerInput(
-                            isControlsLocked,
-                        ) {
-                            detectTapGestures(
-                                onPress = {
-                                    val releasedBeforeTimeout =
-                                        withTimeoutOrNull(
-                                            ChildLockUnlockHoldMillis,
-                                        ) {
-                                            tryAwaitRelease()
-                                        }
+        VideoPlayerChildLockOverlay(
+            isControlsLocked = isControlsLocked,
+            onHoldUnlock = ::openChildLockPatternVerification,
+        )
 
-                                    if (
-                                        releasedBeforeTimeout ==
-                                        null &&
-                                        isControlsLocked
-                                    ) {
-                                        hapticFeedback
-                                            .performHapticFeedback(
-                                                HapticFeedbackType
-                                                    .LongPress,
-                                            )
+        VideoPlayerTopBar(
+            areControlsVisible = areControlsVisible,
+            isFullscreen = isFullscreen,
+            currentVideo = currentVideo,
+            isMoreMenuOpen = isMoreMenuOpen,
+            onBackOrExitFullscreen = {
+                if (isFullscreen) {
+                    isFullscreen = false
+                } else {
+                    onBack()
+                }
+            },
+            onSwitchToAudioOnly = onSwitchToAudioOnly,
+            onToggleFullscreen = {
+                isFullscreen = !isFullscreen
+            },
+            onMoreMenuOpenChange = { open ->
+                isMoreMenuOpen = open
+            },
+            onShare = {
+                isMoreMenuOpen = false
 
-                                        openChildLockPatternVerification()
-                                    }
-                                },
-                            )
-                        },
-                contentAlignment =
-                    Alignment.Center,
-            ) {
-                Icon(
-                    imageVector =
-                        Icons.Filled.Lock,
-                    contentDescription =
-                        "Hold to unlock child lock",
-                    tint = Color.White,
-                )
-            }
-        }
-
-        if (areControlsVisible) {
-            Row(
-                modifier =
-                    Modifier
-                        .align(
-                            Alignment.TopCenter,
-                        )
-                        .fillMaxWidth()
-                        .background(
-                            Color.Black.copy(
-                                alpha = 0.52f,
-                            ),
-                        )
-                        .padding(
-                            horizontal = 8.dp,
-                            vertical = 6.dp,
-                        ),
-                verticalAlignment =
-                    Alignment.CenterVertically,
-            ) {
-                IconButton(
-                    onClick = {
-                        if (isFullscreen) {
-                            isFullscreen = false
-                        } else {
-                            onBack()
-                        }
-                    },
-                ) {
-                    Icon(
-                        imageVector =
-                            Icons.Filled.ArrowBack,
-                        contentDescription =
-                            if (isFullscreen) {
-                                "Exit fullscreen"
-                            } else {
-                                "Back"
-                            },
-                        tint = Color.White,
+                currentVideo?.let { video ->
+                    shareMedia(
+                        context = context,
+                        item = video,
                     )
                 }
+            },
+            onDetails = {
+                isMoreMenuOpen = false
+                isDetailsDialogOpen = true
+            },
+            onChildLock = {
+                isMoreMenuOpen = false
 
-                Text(
-                    text =
-                        currentVideo
-                            ?.title
-                            ?.takeIf {
-                                it.isNotBlank()
-                            }
-                            ?: currentVideo
-                                ?.displayName
-                            ?: "Video",
-                    modifier =
-                        Modifier
-                            .weight(1f)
-                            .padding(
-                                horizontal = 8.dp,
-                            )
-                            .basicMarquee(
-                                iterations =
-                                    Int.MAX_VALUE,
-                            ),
-                    style =
-                        MaterialTheme
-                            .typography
-                            .titleMedium,
-                    color = Color.White,
-                    maxLines = 1,
-                    overflow =
-                        TextOverflow.Clip,
-                )
-
-                IconButton(
-                    onClick =
-                        onSwitchToAudioOnly,
+                if (
+                    childLockPatternStore
+                        .hasPattern()
                 ) {
-                    Icon(
-                        imageVector =
-                            Icons.Filled.MusicNote,
-                        contentDescription =
-                            "Switch to audio only",
-                        tint = Color.White,
-                    )
+                    activateChildLock()
+                } else {
+                    isSetChildLockPatternDialogOpen =
+                        true
                 }
-
-                IconButton(
-                    onClick = {
-                        isFullscreen =
-                            !isFullscreen
-                    },
-                ) {
-                    Icon(
-                        imageVector =
-                            if (isFullscreen) {
-                                Icons.Filled
-                                    .FullscreenExit
-                            } else {
-                                Icons.Filled
-                                    .Fullscreen
-                            },
-                        contentDescription =
-                            if (isFullscreen) {
-                                "Exit fullscreen"
-                            } else {
-                                "Fullscreen"
-                            },
-                        tint = Color.White,
-                    )
-                }
-
-                Box {
-                    IconButton(
-                        onClick = {
-                            isMoreMenuOpen =
-                                !isMoreMenuOpen
-                        },
-                    ) {
-                        Icon(
-                            imageVector =
-                                Icons.Filled.MoreVert,
-                            contentDescription =
-                                "More",
-                            tint = Color.White,
-                        )
-                    }
-
-                    DropdownMenu(
-                        expanded =
-                            isMoreMenuOpen,
-                        onDismissRequest = {
-                            isMoreMenuOpen = false
-                        },
-                    ) {
-                        DropdownMenuItem(
-                            text = {
-                                Text(
-                                    text = "Share",
-                                )
-                            },
-                            leadingIcon = {
-                                Icon(
-                                    imageVector =
-                                        Icons.Filled.Share,
-                                    contentDescription =
-                                        null,
-                                )
-                            },
-                            enabled =
-                                currentVideo != null,
-                            onClick = {
-                                isMoreMenuOpen = false
-
-                                currentVideo
-                                    ?.let { video ->
-                                        shareMedia(
-                                            context = context,
-                                            item = video,
-                                        )
-                                    }
-                            },
-                        )
-
-                        DropdownMenuItem(
-                            text = {
-                                Text(
-                                    text = "Details",
-                                )
-                            },
-                            leadingIcon = {
-                                Icon(
-                                    imageVector =
-                                        Icons.Filled.Info,
-                                    contentDescription =
-                                        null,
-                                )
-                            },
-                            enabled =
-                                currentVideo != null,
-                            onClick = {
-                                isMoreMenuOpen = false
-                                isDetailsDialogOpen =
-                                    true
-                            },
-                        )
-
-                        if (isFullscreen) {
-                            DropdownMenuItem(
-                                text = {
-                                    Text(
-                                        text =
-                                            "Child lock",
-                                    )
-                                },
-                                leadingIcon = {
-                                    Icon(
-                                        imageVector =
-                                            Icons.Filled.Lock,
-                                        contentDescription =
-                                            null,
-                                    )
-                                },
-                                onClick = {
-                                    isMoreMenuOpen = false
-
-                                    if (
-                                        childLockPatternStore
-                                            .hasPattern()
-                                    ) {
-                                        activateChildLock()
-                                    } else {
-                                        isSetChildLockPatternDialogOpen =
-                                            true
-                                    }
-                                },
-                            )
-                        }
-                    }
-                }
-            }
-        }
+            },
+        )
 
         if (
             playbackState.status ==
@@ -965,219 +570,35 @@ internal fun VideoPlayerScreen(
             }
         }
 
-        if (areControlsVisible) {
-            Column(
-                modifier =
-                    Modifier
-                        .align(
-                            Alignment.BottomCenter,
-                        )
-                        .fillMaxWidth()
-                        .background(
-                            Color.Black.copy(
-                                alpha = 0.58f,
-                            ),
-                        )
-                        .padding(
-                            start = 16.dp,
-                            end = 16.dp,
-                            top = 8.dp,
-                            bottom = 10.dp,
-                        ),
-            ) {
-                Slider(
-                    value =
-                        displayedPositionMs
-                            .toFloat(),
-                    onValueChange = { value ->
-                        if (durationMs > 0L) {
-                            pendingSeekPositionMs =
-                                value
-                                    .toLong()
-                                    .coerceIn(
-                                        0L,
-                                        durationMs,
-                                    )
-                        }
-                    },
-                    onValueChangeFinished = {
-                        pendingSeekPositionMs
-                            ?.let { position ->
-                                onSeek(position)
-                            }
-
-                        pendingSeekPositionMs =
-                            null
-                    },
-                    valueRange =
-                        0f..
-                                durationMs
-                                    .coerceAtLeast(
-                                        1L,
-                                    )
-                                    .toFloat(),
-                    enabled =
-                        durationMs > 0L &&
-                                playbackState
-                                    .status !=
-                                PlaybackStatus.ERROR,
-                )
-
-                Row(
-                    modifier =
-                        Modifier.fillMaxWidth(),
-                    verticalAlignment =
-                        Alignment.CenterVertically,
-                ) {
-                    Text(
-                        text =
-                            formatVideoPlayerTime(
-                                displayedPositionMs,
-                            ),
-                        style =
-                            MaterialTheme
-                                .typography
-                                .labelMedium,
-                        color =
-                            Color.White.copy(
-                                alpha = 0.82f,
-                            ),
-                    )
-
-                    Spacer(
-                        modifier =
-                            Modifier.weight(1f),
-                    )
-
-                    Text(
-                        text =
-                            formatVideoPlayerTime(
-                                durationMs,
-                            ),
-                        style =
-                            MaterialTheme
-                                .typography
-                                .labelMedium,
-                        color =
-                            Color.White.copy(
-                                alpha = 0.82f,
-                            ),
-                    )
-                }
-
-                if (
-                    playbackState.status !=
-                    PlaybackStatus.ERROR
-                ) {
-                    Row(
-                        modifier =
-                            Modifier
-                                .fillMaxWidth()
-                                .padding(
-                                    top = 2.dp,
-                                ),
-                        horizontalArrangement =
-                            Arrangement.SpaceBetween,
-                        verticalAlignment =
-                            Alignment.CenterVertically,
-                    ) {
-                        VideoPlayerControlButton(
-                            enabled = canPrevious,
-                            icon =
-                                Icons.Filled
-                                    .SkipPrevious,
-                            contentDescription =
-                                "Previous video",
-                            onClick = onPrevious,
-                        )
-
-                        VideoPlayerControlButton(
-                            enabled =
-                                currentVideo != null,
-                            icon =
-                                Icons.Filled
-                                    .FastRewind,
-                            contentDescription =
-                                "Seek backward 10 seconds",
-                            onClick = {
-                                onSeek(
-                                    (
-                                            safeRuntimePositionMs -
-                                                    10_000L
-                                            )
-                                        .coerceAtLeast(
-                                            0L,
-                                        ),
-                                )
-                            },
-                        )
-
-                        VideoPlayerControlButton(
-                            enabled =
-                                currentVideo != null,
-                            icon =
-                                if (
-                                    playbackState
-                                        .isPlaying
-                                ) {
-                                    Icons.Filled.Pause
-                                } else {
-                                    Icons.Filled
-                                        .PlayArrow
-                                },
-                            contentDescription =
-                                if (
-                                    playbackState
-                                        .isPlaying
-                                ) {
-                                    "Pause"
-                                } else {
-                                    "Play"
-                                },
-                            onClick =
-                                onTogglePlayPause,
-                            prominent = true,
-                        )
-
-                        VideoPlayerControlButton(
-                            enabled =
-                                currentVideo != null,
-                            icon =
-                                Icons.Filled
-                                    .FastForward,
-                            contentDescription =
-                                "Seek forward 10 seconds",
-                            onClick = {
-                                val requestedPosition =
-                                    safeRuntimePositionMs +
-                                            10_000L
-
-                                onSeek(
-                                    if (durationMs > 0L) {
-                                        requestedPosition
-                                            .coerceAtMost(
-                                                durationMs,
-                                            )
-                                    } else {
-                                        requestedPosition
-                                    },
-                                )
-                            },
-                        )
-
-                        VideoPlayerControlButton(
-                            enabled = canNext,
-                            icon =
-                                Icons.Filled
-                                    .SkipNext,
-                            contentDescription =
-                                "Next video",
-                            onClick = onNext,
-                        )
+        VideoPlayerBottomControls(
+            areControlsVisible = areControlsVisible,
+            displayedPositionMs = displayedPositionMs,
+            durationMs = durationMs,
+            safeRuntimePositionMs =
+                safeRuntimePositionMs,
+            isError =
+                playbackState.status ==
+                    PlaybackStatus.ERROR,
+            isPlaying = playbackState.isPlaying,
+            hasCurrentVideo = currentVideo != null,
+            canPrevious = canPrevious,
+            canNext = canNext,
+            onPendingSeekChange = { position ->
+                pendingSeekPositionMs = position
+            },
+            onSeekFinished = {
+                pendingSeekPositionMs
+                    ?.let { position ->
+                        onSeek(position)
                     }
-                }
-            }
-        }
+
+                pendingSeekPositionMs = null
+            },
+            onSeek = onSeek,
+            onPrevious = onPrevious,
+            onNext = onNext,
+            onTogglePlayPause = onTogglePlayPause,
+        )
     }
 
     if (isSetChildLockPatternDialogOpen) {
