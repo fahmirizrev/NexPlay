@@ -5,7 +5,12 @@ import com.nexplay.app.domain.model.AudioItem
 import com.nexplay.app.domain.model.FolderInfo
 import com.nexplay.app.domain.model.MediaItem
 import com.nexplay.app.domain.model.VideoItem
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import com.nexplay.app.domain.model.folderKey
@@ -54,21 +59,34 @@ class MediaLibraryRepository internal constructor(
     )
 
     private val _state =
-        MutableStateFlow(
-            loadSnapshot().let { snapshot ->
-                if (snapshot.isEmpty()) {
-                    MediaLibraryState()
-                } else {
-                    MediaLibraryState(
-                        items = snapshot,
-                        audioStatus =
-                            MediaLibrarySourceStatus.READY,
-                        videoStatus =
-                            MediaLibrarySourceStatus.READY,
-                    )
+        MutableStateFlow(MediaLibraryState())
+
+    init {
+        CoroutineScope(
+            SupervisorJob() + Dispatchers.IO,
+        ).launch {
+            val snapshot = loadSnapshot()
+
+            if (snapshot.isNotEmpty()) {
+                _state.update { current ->
+                    if (
+                        current.items.isEmpty() &&
+                        !current.isRefreshing
+                    ) {
+                        MediaLibraryState(
+                            items = snapshot,
+                            audioStatus =
+                                MediaLibrarySourceStatus.READY,
+                            videoStatus =
+                                MediaLibrarySourceStatus.READY,
+                        )
+                    } else {
+                        current
+                    }
                 }
-            },
-        )
+            }
+        }
+    }
 
     val state: StateFlow<MediaLibraryState> = _state.asStateFlow()
 
