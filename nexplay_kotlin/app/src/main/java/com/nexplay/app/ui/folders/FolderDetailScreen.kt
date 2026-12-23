@@ -60,7 +60,7 @@ import com.nexplay.app.ui.components.NexPlayLoadingState
 import com.nexplay.app.ui.components.NexPlayScrollbar
 import com.nexplay.app.ui.components.NexPlaySpacing
 import com.nexplay.app.ui.folders.buildFolderListItems
-import com.nexplay.app.ui.folders.folderKey
+import com.nexplay.app.domain.model.folderKey
 import com.nexplay.app.ui.playlist.AddToPlaylistSheet
 import com.nexplay.app.ui.folders.resolveMediaSortConfig
 import com.nexplay.app.ui.folders.sortMediaItems

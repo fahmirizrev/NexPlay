@@ -49,7 +49,7 @@ import com.nexplay.app.ui.components.NexPlayLoadingState
 import com.nexplay.app.ui.components.NexPlayScrollbar
 import com.nexplay.app.ui.components.NexPlaySpacing
 import com.nexplay.app.ui.folders.buildFolderListItems
-import com.nexplay.app.ui.folders.folderKey
+import com.nexplay.app.domain.model.folderKey
 import com.nexplay.app.ui.folders.resolveFolderSortConfig
 import com.nexplay.app.ui.folders.sortFolderItems
 import com.nexplay.app.ui.theme.NexPlayThemeMode

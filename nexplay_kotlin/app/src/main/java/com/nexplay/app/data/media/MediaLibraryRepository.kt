@@ -8,7 +8,7 @@ import com.nexplay.app.domain.model.VideoItem
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import com.nexplay.app.ui.folders.folderKey
+import com.nexplay.app.domain.model.folderKey
 
 enum class MediaLibrarySourceStatus {
     NOT_SCANNED,
@@ -216,13 +216,6 @@ class MediaLibraryRepository internal constructor(
         return first.uri.compareTo(second.uri)
     }
 
-    private fun folderKey(
-        folder: FolderInfo,
-    ): String {
-        return folder.path?.let {
-            "path:$it"
-        } ?: "name:${folder.name}"
-    }
 
     private fun AudioMediaScanResult.toLibraryStatus():
             MediaLibrarySourceStatus {

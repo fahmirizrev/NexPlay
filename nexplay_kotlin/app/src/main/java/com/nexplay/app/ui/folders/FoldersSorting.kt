@@ -5,6 +5,7 @@ import com.nexplay.app.domain.model.AudioItem
 import com.nexplay.app.domain.model.FolderInfo
 import com.nexplay.app.domain.model.MediaItem
 import com.nexplay.app.domain.model.VideoItem
+import com.nexplay.app.domain.model.folderKey
 
 internal enum class SortDirection {
     ASCENDING,
@@ -294,13 +295,6 @@ internal fun mediaSortLabel(
     }
 }
 
-internal fun folderKey(
-    folder: FolderInfo,
-): String {
-    return folder.path?.let { path ->
-        "path:$path"
-    } ?: "name:${folder.name}"
-}
 
 private fun compareText(
     first: String,
