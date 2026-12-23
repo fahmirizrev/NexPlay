@@ -125,20 +125,11 @@ internal fun NexPlayRootLayer(
                 },
         ) {
             PlayHubScreen(
-                queueState = queueState,
-                playbackState = playbackState,
                 playlistRepository =
                     playlistRepository,
                 onOpenSearch = onOpenSearch,
-                onOpenQueue = onOpenQueue,
-                onOpenCurrentPlayer =
-                    onOpenCurrentPlayer,
                 onOpenPlaylist =
                     onOpenPlaylist,
-                onTogglePlayPause =
-                    onTogglePlayPause,
-                onPrevious = onPrevious,
-                onNext = onNext,
             )
         }
     }

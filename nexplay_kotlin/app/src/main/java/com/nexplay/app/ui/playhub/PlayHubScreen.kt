@@ -39,8 +39,6 @@ import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import com.nexplay.app.data.playlist.PlaylistRepository
 import com.nexplay.app.data.playlist.PlaylistSummary
-import com.nexplay.app.domain.queue.QueueState
-import com.nexplay.app.playback.PlaybackState
 import com.nexplay.app.ui.components.NexPlayAppHeader
 import com.nexplay.app.ui.shell.NexPlayBottomBarHeight
 import com.nexplay.app.ui.components.NexPlayHeaderActionButton
@@ -49,18 +47,11 @@ import com.nexplay.app.ui.components.NexPlaySpacing
 
 @Composable
 internal fun PlayHubScreen(
-    queueState: QueueState,
-    playbackState: PlaybackState,
     playlistRepository:
         PlaylistRepository,
     onOpenSearch: () -> Unit,
-    onOpenQueue: () -> Unit,
-    onOpenCurrentPlayer: () -> Unit,
     onOpenPlaylist:
         (String) -> Unit,
-    onTogglePlayPause: () -> Unit,
-    onPrevious: () -> Unit,
-    onNext: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val playlists by
@@ -76,22 +67,13 @@ internal fun PlayHubScreen(
         }
 
     PlayHubRootContent(
-        queueState = queueState,
-        playbackState = playbackState,
         playlists = playlists,
         onOpenSearch = onOpenSearch,
         onOpenAbout = {
             showAboutDialog = true
         },
-        onOpenQueue = onOpenQueue,
-        onOpenCurrentPlayer =
-            onOpenCurrentPlayer,
         onOpenPlaylist =
             onOpenPlaylist,
-        onTogglePlayPause =
-            onTogglePlayPause,
-        onPrevious = onPrevious,
-        onNext = onNext,
         modifier = modifier,
     )
 
@@ -106,19 +88,12 @@ internal fun PlayHubScreen(
 
 @Composable
 internal fun PlayHubRootContent(
-    queueState: QueueState,
-    playbackState: PlaybackState,
     playlists:
         List<PlaylistSummary>,
     onOpenSearch: () -> Unit,
     onOpenAbout: () -> Unit,
-    onOpenQueue: () -> Unit,
-    onOpenCurrentPlayer: () -> Unit,
     onOpenPlaylist:
         (String) -> Unit,
-    onTogglePlayPause: () -> Unit,
-    onPrevious: () -> Unit,
-    onNext: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val playlistListState =
@@ -148,35 +123,6 @@ internal fun PlayHubRootContent(
                             NexPlaySpacing.contentPaddingTop,
                     ),
         ) {
-            Box(
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(
-                            horizontal =
-                                NexPlaySpacing.screenPaddingX,
-                        ),
-            ) {
-                PlayHubQueueCard(
-                    queueState = queueState,
-                    playbackState = playbackState,
-                    onOpenQueue = onOpenQueue,
-                    onOpenCurrentPlayer =
-                        onOpenCurrentPlayer,
-                    onTogglePlayPause =
-                        onTogglePlayPause,
-                    onPrevious = onPrevious,
-                    onNext = onNext,
-                )
-            }
-
-            Spacer(
-                modifier =
-                    Modifier.height(
-                        NexPlaySpacing.sectionGap,
-                    ),
-            )
-
             Box(
                 modifier =
                     Modifier
