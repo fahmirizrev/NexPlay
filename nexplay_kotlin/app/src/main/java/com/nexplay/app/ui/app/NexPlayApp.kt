@@ -69,11 +69,20 @@ internal fun NexPlayApp(
     val activity =
         context as? ComponentActivity
 
+    val application =
+        remember(
+            context.applicationContext,
+        ) {
+            context.applicationContext
+                as NexPlayApplication
+        }
+
     val mediaLibraryRepository =
-        remember(context.applicationContext) {
-            MediaLibraryRepository(
-                context.applicationContext,
-            )
+        remember(
+            application,
+        ) {
+            application
+                .mediaLibraryRepository
         }
 
     val scope =
@@ -129,14 +138,6 @@ internal fun NexPlayApp(
             )
         }
     }
-
-    val application =
-        remember(
-            context.applicationContext,
-        ) {
-            context.applicationContext
-                as NexPlayApplication
-        }
 
     val playbackCoordinator =
         remember(

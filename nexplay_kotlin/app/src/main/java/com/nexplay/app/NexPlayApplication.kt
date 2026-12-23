@@ -1,6 +1,7 @@
 package com.nexplay.app
 
 import android.app.Application
+import com.nexplay.app.data.media.MediaLibraryRepository
 import com.nexplay.app.data.playlist.NexPlayDatabase
 import com.nexplay.app.data.playlist.PlaylistRepository
 import com.nexplay.app.data.preferences.NexPlayPreferencesRepository
@@ -10,6 +11,13 @@ class NexPlayApplication : Application() {
     val playbackCoordinator:
             QueuePlaybackCoordinator by lazy {
         QueuePlaybackCoordinator(
+            applicationContext,
+        )
+    }
+
+    val mediaLibraryRepository:
+            MediaLibraryRepository by lazy {
+        MediaLibraryRepository(
             applicationContext,
         )
     }
