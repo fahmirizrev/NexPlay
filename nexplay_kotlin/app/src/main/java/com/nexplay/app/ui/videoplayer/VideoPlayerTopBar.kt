@@ -1,6 +1,8 @@
 package com.nexplay.app.ui.videoplayer
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.border
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Box
@@ -165,6 +167,14 @@ internal fun BoxScope.VideoPlayerTopBar(
 
                 DropdownMenu(
                     shape = RoundedCornerShape(16.dp),
+                    border =
+                        BorderStroke(
+                            width = 2.dp,
+                            color =
+                                MaterialTheme.colorScheme
+                                    .outlineVariant
+                                    .copy(alpha = 0.70f),
+                        ),
                     expanded =
                         isMoreMenuOpen,
                     onDismissRequest = {

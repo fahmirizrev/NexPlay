@@ -1,6 +1,8 @@
 package com.nexplay.app.ui.playlist
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -345,6 +347,14 @@ internal fun PlaylistMediaRow(
 
             DropdownMenu(
                 shape = RoundedCornerShape(16.dp),
+                border =
+                    BorderStroke(
+                        width = 2.dp,
+                        color =
+                            MaterialTheme.colorScheme
+                                .outlineVariant
+                                .copy(alpha = 0.70f),
+                    ),
                 expanded = showRowMenu,
                 onDismissRequest = {
                     showRowMenu =

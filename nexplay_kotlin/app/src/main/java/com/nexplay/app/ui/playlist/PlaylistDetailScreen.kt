@@ -2,6 +2,8 @@ package com.nexplay.app.ui.playlist
 
 import android.os.SystemClock
 import androidx.compose.foundation.gestures.scrollBy
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.border
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -26,6 +28,7 @@ import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Shuffle
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenu
@@ -755,6 +758,14 @@ internal fun PlaylistDetailScreen(
 
                     DropdownMenu(
                         shape = RoundedCornerShape(16.dp),
+                        border =
+                            BorderStroke(
+                                width = 2.dp,
+                                color =
+                                    MaterialTheme.colorScheme
+                                        .outlineVariant
+                                        .copy(alpha = 0.70f),
+                            ),
                         expanded = showMenu,
                         onDismissRequest = {
                             showMenu = false

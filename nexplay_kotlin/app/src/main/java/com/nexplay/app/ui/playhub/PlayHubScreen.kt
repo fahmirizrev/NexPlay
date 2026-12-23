@@ -1,6 +1,8 @@
 package com.nexplay.app.ui.playhub
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
@@ -288,6 +290,14 @@ internal fun PlayHubMoreMenu(
 
         DropdownMenu(
             shape = RoundedCornerShape(16.dp),
+            border =
+                BorderStroke(
+                    width = 2.dp,
+                    color =
+                        MaterialTheme.colorScheme
+                            .outlineVariant
+                            .copy(alpha = 0.70f),
+                ),
             expanded = expanded,
             onDismissRequest = {
                 expanded = false
@@ -310,7 +320,7 @@ internal fun PlayHubMoreMenu(
             containerColor =
                 MaterialTheme
                     .colorScheme
-                    .surface,
+                    .background,
             tonalElevation = 0.dp,
             shadowElevation = 0.dp,
         ) {

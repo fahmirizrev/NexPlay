@@ -1,6 +1,8 @@
 package com.nexplay.app.ui.folders
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -77,6 +79,14 @@ internal fun FolderMoreMenu(
 
         DropdownMenu(
             shape = RoundedCornerShape(16.dp),
+            border =
+                BorderStroke(
+                    width = 2.dp,
+                    color =
+                        MaterialTheme.colorScheme
+                            .outlineVariant
+                            .copy(alpha = 0.70f),
+                ),
             expanded = expanded,
             onDismissRequest = {
                 expanded = false
@@ -99,7 +109,7 @@ internal fun FolderMoreMenu(
             containerColor =
                 MaterialTheme
                     .colorScheme
-                    .surface,
+                    .background,
             tonalElevation = 0.dp,
             shadowElevation = 0.dp,
         ) {
@@ -128,12 +138,6 @@ internal fun FolderMoreMenu(
                 )
             }
 
-            Spacer(
-                modifier =
-                    Modifier.height(
-                        4.dp,
-                    ),
-            )
 
             val themeOptions =
                 listOf(
@@ -159,7 +163,19 @@ internal fun FolderMoreMenu(
                     Modifier
                         .fillMaxWidth()
                         .padding(
-                            horizontal = 18.dp,
+                            horizontal = 8.dp,
+                            vertical = 3.dp,
+                        )
+                        .clip(
+                            RoundedCornerShape(16.dp),
+                        )
+                        .background(
+                            MaterialTheme
+                                .colorScheme
+                                .surfaceContainer,
+                        )
+                        .padding(
+                            horizontal = 10.dp,
                             vertical = 6.dp,
                         ),
                 horizontalArrangement =
@@ -222,12 +238,6 @@ internal fun FolderMoreMenu(
                 }
             }
 
-            Spacer(
-                modifier =
-                    Modifier.height(
-                        4.dp,
-                    ),
-            )
 
             DropdownMenuItem(
                 text = {
@@ -249,13 +259,22 @@ internal fun FolderMoreMenu(
                 },
                 modifier =
                     Modifier
+                        .padding(
+                            horizontal = 8.dp,
+                            vertical = 3.dp,
+                        )
                         .height(
-                            52.dp,
+                            48.dp,
                         )
                         .clip(
                             RoundedCornerShape(
                                 16.dp,
                             ),
+                        )
+                        .background(
+                            MaterialTheme
+                                .colorScheme
+                                .surfaceContainer,
                         ),
                 contentPadding =
                     PaddingValues(
@@ -298,6 +317,14 @@ internal fun MediaSortMenu(
 
         DropdownMenu(
             shape = RoundedCornerShape(16.dp),
+            border =
+                BorderStroke(
+                    width = 2.dp,
+                    color =
+                        MaterialTheme.colorScheme
+                            .outlineVariant
+                            .copy(alpha = 0.70f),
+                ),
             expanded = expanded,
             onDismissRequest = {
                 expanded = false
@@ -312,7 +339,7 @@ internal fun MediaSortMenu(
                 y = (-8).dp,
             ),
             containerColor =
-                MaterialTheme.colorScheme.surface,
+                MaterialTheme.colorScheme.background,
             tonalElevation = 0.dp,
             shadowElevation = 4.dp,
         ) {
@@ -389,7 +416,7 @@ internal fun SortMenuItem(
                 } else {
                     MaterialTheme
                         .colorScheme
-                        .surfaceContainerHighest
+                        .surfaceContainer
                 },
             ),
         contentPadding =
