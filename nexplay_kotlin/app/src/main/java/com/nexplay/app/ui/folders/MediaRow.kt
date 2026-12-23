@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.outlined.RadioButtonUnchecked
 import androidx.compose.material.icons.rounded.PlayArrow
@@ -167,7 +166,9 @@ internal fun MediaRow(
 
         Box(
             modifier =
-                Modifier.width(36.dp),
+                Modifier
+                    .width(36.dp)
+                    .offset(x = (-6).dp),
             contentAlignment = Alignment.CenterEnd,
         ) {
             Text(
@@ -189,39 +190,31 @@ internal fun MediaRow(
             )
         }
 
-        Box(
-            modifier =
-                Modifier.size(
-                    NexPlaySpacing
-                        .trailingIconBoxSize,
-                ),
-            contentAlignment =
-                Alignment.Center,
-        ) {
-            Icon(
-                imageVector =
-                    if (isSelectionMode) {
+        if (isSelectionMode) {
+            Box(
+                modifier =
+                    Modifier.size(
+                        NexPlaySpacing
+                            .trailingIconBoxSize,
+                    ),
+                contentAlignment =
+                    Alignment.Center,
+            ) {
+                Icon(
+                    imageVector =
                         if (isSelected) {
                             Icons.Filled
                                 .CheckCircle
                         } else {
                             Icons.Outlined
                                 .RadioButtonUnchecked
-                        }
-                    } else {
-                        Icons.Filled
-                            .MoreVert
-                    },
-                contentDescription =
-                    if (isSelectionMode) {
+                        },
+                    contentDescription =
                         if (isSelected) {
                             "Selected"
                         } else {
                             "Not selected"
-                        }
-                    } else {
-                        null
-                    },
+                        },
                 modifier =
                     Modifier
                         .size(
@@ -241,12 +234,13 @@ internal fun MediaRow(
                         MaterialTheme
                             .colorScheme
                             .primary
-                    } else {
-                        MaterialTheme
-                            .colorScheme
-                            .onBackground
-                    },
-            )
+                        } else {
+                            MaterialTheme
+                                .colorScheme
+                                .onBackground
+                        },
+                )
+            }
         }
     }
 }

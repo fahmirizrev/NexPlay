@@ -266,7 +266,7 @@ internal fun PlayHubMoreMenu(
             containerColor =
                 MaterialTheme
                     .colorScheme
-                    .background,
+                    .surface,
             tonalElevation = 0.dp,
             shadowElevation = 0.dp,
         ) {

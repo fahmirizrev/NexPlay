@@ -18,7 +18,14 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDownward
 import androidx.compose.material.icons.filled.ArrowUpward
+import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.rounded.Storage
+import androidx.compose.material.icons.rounded.CalendarMonth
+import androidx.compose.material.icons.rounded.Timer
+import androidx.compose.material.icons.rounded.QueueMusic
+import androidx.compose.material.icons.rounded.Album
+import androidx.compose.material.icons.rounded.SortByAlpha
 import androidx.compose.material.icons.outlined.BrightnessAuto
 import androidx.compose.material.icons.outlined.DarkMode
 import androidx.compose.material.icons.outlined.Info
@@ -109,7 +116,7 @@ internal fun FolderMoreMenu(
             containerColor =
                 MaterialTheme
                     .colorScheme
-                    .background,
+                    .surface,
             tonalElevation = 0.dp,
             shadowElevation = 0.dp,
         ) {
@@ -138,6 +145,60 @@ internal fun FolderMoreMenu(
                 )
             }
 
+
+            DropdownMenuItem(
+                text = {
+                    Text(
+                        text = "About NexPlay",
+                    )
+                },
+                leadingIcon = {
+                    Icon(
+                        imageVector =
+                            Icons.Outlined.Info,
+                        contentDescription =
+                            null,
+                    )
+                },
+                onClick = {
+                    expanded = false
+                    onOpenAbout()
+                },
+                modifier =
+                    Modifier
+                        .padding(
+                            horizontal = 8.dp,
+                            vertical = 3.dp,
+                        )
+                        .height(
+                            48.dp,
+                        )
+                        .clip(
+                            RoundedCornerShape(
+                                16.dp,
+                            ),
+                        )
+                        .background(
+                            Color.Transparent,
+                        ),
+                contentPadding =
+                    PaddingValues(
+                        horizontal = 18.dp,
+                    ),
+            )
+
+            androidx.compose.material3.HorizontalDivider(
+                modifier =
+                    Modifier.padding(
+                        horizontal = 16.dp,
+                        vertical = 4.dp,
+                    ),
+                color =
+                    MaterialTheme
+                        .colorScheme
+                        .outlineVariant
+                        .copy(alpha = 0.85f),
+            )
 
             val themeOptions =
                 listOf(
@@ -170,9 +231,7 @@ internal fun FolderMoreMenu(
                             RoundedCornerShape(16.dp),
                         )
                         .background(
-                            MaterialTheme
-                                .colorScheme
-                                .surfaceContainer,
+                            Color.Transparent,
                         )
                         .padding(
                             horizontal = 10.dp,
@@ -239,49 +298,6 @@ internal fun FolderMoreMenu(
             }
 
 
-            DropdownMenuItem(
-                text = {
-                    Text(
-                        text = "About NexPlay",
-                    )
-                },
-                leadingIcon = {
-                    Icon(
-                        imageVector =
-                            Icons.Outlined.Info,
-                        contentDescription =
-                            null,
-                    )
-                },
-                onClick = {
-                    expanded = false
-                    onOpenAbout()
-                },
-                modifier =
-                    Modifier
-                        .padding(
-                            horizontal = 8.dp,
-                            vertical = 3.dp,
-                        )
-                        .height(
-                            48.dp,
-                        )
-                        .clip(
-                            RoundedCornerShape(
-                                16.dp,
-                            ),
-                        )
-                        .background(
-                            MaterialTheme
-                                .colorScheme
-                                .surfaceContainer,
-                        ),
-                contentPadding =
-                    PaddingValues(
-                        horizontal = 18.dp,
-                    ),
-            )
-
             Spacer(
                 modifier =
                     Modifier.height(
@@ -339,7 +355,7 @@ internal fun MediaSortMenu(
                 y = (-8).dp,
             ),
             containerColor =
-                MaterialTheme.colorScheme.background,
+                MaterialTheme.colorScheme.surface,
             tonalElevation = 0.dp,
             shadowElevation = 4.dp,
         ) {
@@ -372,6 +388,29 @@ internal fun SortMenuItem(
     onClick: () -> Unit,
 ) {
     DropdownMenuItem(
+        leadingIcon = {
+            Icon(
+                imageVector =
+                    when (label) {
+                        "Title", "Folder name" ->
+                            Icons.Rounded.SortByAlpha
+                        "Album" ->
+                            Icons.Rounded.Album
+                        "Track" ->
+                            Icons.Rounded.QueueMusic
+                        "Duration" ->
+                            Icons.Rounded.Timer
+                        "Date Modified",
+                        "Date modified" ->
+                            Icons.Rounded.CalendarMonth
+                        "Media count" ->
+                            Icons.Rounded.Storage
+                        else ->
+                            Icons.Rounded.Folder
+                    },
+                contentDescription = null,
+            )
+        },
         text = {
             Text(
                 text = label,
@@ -409,15 +448,7 @@ internal fun SortMenuItem(
                 RoundedCornerShape(16.dp),
             )
             .background(
-                if (isActive) {
-                    MaterialTheme
-                        .colorScheme
-                        .primaryContainer
-                } else {
-                    MaterialTheme
-                        .colorScheme
-                        .surfaceContainer
-                },
+                Color.Transparent,
             ),
         contentPadding =
             PaddingValues(
