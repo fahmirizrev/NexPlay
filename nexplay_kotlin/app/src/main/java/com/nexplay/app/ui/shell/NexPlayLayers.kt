@@ -29,7 +29,7 @@ import com.nexplay.app.domain.model.VideoItem
 import com.nexplay.app.domain.queue.QueueState
 import com.nexplay.app.playback.PlaybackState
 import com.nexplay.app.ui.SearchScreen
-import com.nexplay.app.ui.VideoPlayerScreen
+import com.nexplay.app.ui.videoplayer.VideoPlayerScreen
 import com.nexplay.app.ui.audioplayer.AudioPlayerScreen
 import com.nexplay.app.ui.folders.FolderDetailScreen
 import com.nexplay.app.ui.folders.FoldersScreen

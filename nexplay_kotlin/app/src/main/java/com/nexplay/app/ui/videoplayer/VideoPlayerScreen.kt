@@ -1,9 +1,5 @@
-package com.nexplay.app.ui
+package com.nexplay.app.ui.videoplayer
 
-import android.app.Activity
-import android.app.ActivityManager
-import android.content.Context
-import android.content.ContextWrapper
 import android.content.pm.ActivityInfo
 import android.graphics.Color as AndroidColor
 import androidx.activity.compose.BackHandler
@@ -43,7 +39,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -73,6 +68,11 @@ import com.nexplay.app.domain.queue.QueueState
 import com.nexplay.app.domain.queue.RepeatMode
 import com.nexplay.app.playback.PlaybackState
 import com.nexplay.app.playback.PlaybackStatus
+import com.nexplay.app.ui.ChildLockPatternPreferenceStore
+import com.nexplay.app.ui.MediaDetailsDialog
+import com.nexplay.app.ui.SetChildLockPatternDialog
+import com.nexplay.app.ui.VerifyChildLockPatternDialog
+import com.nexplay.app.ui.shareMedia
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withTimeoutOrNull
 
@@ -1229,118 +1229,5 @@ internal fun VideoPlayerScreen(
                     false
             },
         )
-    }
-}
-
-@Composable
-private fun VideoPlayerControlButton(
-    enabled: Boolean,
-    icon:
-    androidx.compose.ui.graphics.vector.ImageVector,
-    contentDescription: String,
-    onClick: () -> Unit,
-    prominent: Boolean = false,
-) {
-    IconButton(
-        onClick = onClick,
-        enabled = enabled,
-        modifier =
-            Modifier.size(
-                if (prominent) {
-                    60.dp
-                } else {
-                    50.dp
-                },
-            ),
-    ) {
-        Icon(
-            imageVector = icon,
-            contentDescription =
-                contentDescription,
-            modifier =
-                Modifier.size(
-                    if (prominent) {
-                        40.dp
-                    } else {
-                        30.dp
-                    },
-                ),
-            tint =
-                if (enabled) {
-                    Color.White
-                } else {
-                    Color.White.copy(
-                        alpha = 0.34f,
-                    )
-                },
-        )
-    }
-}
-
-private const val VideoControlsAutoHideMillis =
-    3_000L
-
-private const val ChildLockUnlockHoldMillis =
-    2_000L
-
-private fun Activity.stopLockTaskIfActive() {
-    val activityManager =
-        getSystemService(
-            ActivityManager::class.java,
-        )
-
-    if (
-        activityManager
-            .lockTaskModeState !=
-        ActivityManager.LOCK_TASK_MODE_NONE
-    ) {
-        stopLockTask()
-    }
-}
-
-private fun formatVideoPlayerTime(
-    positionMs: Long,
-): String {
-    val totalSeconds =
-        positionMs
-            .coerceAtLeast(0L) /
-                1_000L
-
-    val hours =
-        totalSeconds / 3_600L
-
-    val minutes =
-        (totalSeconds % 3_600L) /
-                60L
-
-    val seconds =
-        totalSeconds % 60L
-
-    return if (hours > 0L) {
-        "%d:%02d:%02d".format(
-            hours,
-            minutes,
-            seconds,
-        )
-    } else {
-        "%02d:%02d".format(
-            minutes,
-            seconds,
-        )
-    }
-}
-
-private tailrec fun Context.findVideoPlayerActivity():
-        Activity? {
-    return when (this) {
-        is Activity ->
-            this
-
-        is ContextWrapper ->
-            baseContext
-                .findVideoPlayerActivity()
-
-        else ->
-            null
     }
 }
