@@ -75,7 +75,7 @@ internal fun FolderRow(
                 tint =
                     MaterialTheme
                         .colorScheme
-                        .onSurfaceVariant,
+                        .primary,
             )
         }
 
