@@ -248,6 +248,7 @@ internal fun NexPlayDock(
     onPlayhubSelected: () -> Unit,
     modifier: Modifier = Modifier,
     onDockDrag: (Float?) -> Unit = {},
+    onDockRelease: (Float) -> Unit = {},
     miniPlayer: @Composable () -> Unit,
 ) {
     AnimatedVisibility(
@@ -280,44 +281,63 @@ internal fun NexPlayDock(
                         vertical = 8.dp,
                     )
                     .pointerInput(currentTab) {
-                        var dragX = 0f
-                        detectHorizontalDragGestures(
-                            onDragStart = {
-                                dragX = 0f
-                            },
-                            onDragCancel = {
-                                onDockDrag(null)
-                                dragX = 0f
-                            },
-                            onDragEnd = {
-                                onDockDrag(null)
-                                when {
-                                    dragX > 72f -> {
-                                        when (currentTab) {
-                                            NexPlayRootTab.HOME ->
-                                                onFoldersSelected()
-                                            NexPlayRootTab.FOLDERS ->
-                                                onPlayhubSelected()
-                                            NexPlayRootTab.PLAYHUB ->
-                                                Unit
+                        awaitPointerEventScope {
+                            while (true) {
+                                val down =
+                                    awaitPointerEvent()
+                                        .changes
+                                        .firstOrNull {
+                                            it.pressed
                                         }
+                                if (down == null) {
+                                    continue
+                                }
+                                val width =
+                                    size.width.toFloat()
+                                fun progress(
+                                    x: Float,
+                                ): Float =
+                                    ((x / width) * 3f - 0.5f)
+                                        .coerceIn(0f, 2f)
+                                var last =
+                                    progress(
+                                        down.position.x,
+                                    )
+                                var moved = false
+                                while (true) {
+                                    val event =
+                                        awaitPointerEvent()
+                                    val change =
+                                        event.changes
+                                            .firstOrNull()
+                                            ?: break
+                                    if (!change.pressed) {
+                                        if (moved) {
+                                            onDockRelease(
+                                                last,
+                                            )
+                                        }
+                                        onDockDrag(null)
+                                        break
                                     }
-                                    dragX < -72f -> {
-                                        when (currentTab) {
-                                            NexPlayRootTab.PLAYHUB ->
-                                                onFoldersSelected()
-                                            NexPlayRootTab.FOLDERS ->
-                                                onHomeSelected()
-                                            NexPlayRootTab.HOME ->
-                                                Unit
-                                        }
+                                    val next =
+                                        progress(
+                                            change.position.x,
+                                        )
+                                    if (
+                                        kotlin.math.abs(
+                                            next - last,
+                                        ) > 0.01f
+                                    ) {
+                                        moved = true
+                                    }
+                                    last = next
+                                    if (moved) {
+                                        change.consume()
+                                        onDockDrag(last)
                                     }
                                 }
-                                dragX = 0f
-                            },
-                        ) { _, amount ->
-                            dragX += amount
-                            onDockDrag(dragX)
+                            }
                         }
                     },
             shape = MaterialTheme.shapes.large,

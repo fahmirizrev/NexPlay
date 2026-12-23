@@ -15,6 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import kotlinx.coroutines.launch
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -123,22 +124,24 @@ internal fun NexPlayShell(
     val rootProgressAnimated by animateFloatAsState(
         targetValue = rootTarget,
         animationSpec =
-            androidx.compose.animation.core.spring(
-                dampingRatio =
-                    androidx.compose.animation.core.Spring
-                        .DampingRatioMediumBouncy,
-                stiffness =
-                    androidx.compose.animation.core.Spring
-                        .StiffnessMediumLow,
+            tween(
+                NexPlayRootTabMotionDurationMillis,
             ),
         label = "root-tab-progress",
     )
 
+    var releaseProgress by remember {
+        mutableStateOf<Float?>(null)
+    }
+
+    val scope =
+        androidx.compose.runtime
+            .rememberCoroutineScope()
+
     val rootProgress =
-        dockDragX?.let { drag ->
-            (rootTarget + drag / 300f)
-                .coerceIn(0f, 2f)
-        } ?: rootProgressAnimated
+        dockDragX
+            ?: releaseProgress
+            ?: rootProgressAnimated
 
     val detailProgress by animateFloatAsState(
         targetValue =
@@ -423,6 +426,52 @@ internal fun NexPlayShell(
                 ),
             onDockDrag = { drag ->
                 dockDragX = drag
+            },
+            onDockRelease = { progress ->
+                releaseProgress = progress
+                scope.launch {
+                    val anim =
+                        androidx.compose.animation.core
+                            .Animatable(progress)
+                    anim.animateTo(
+                        targetValue =
+                            kotlin.math
+                                .round(progress),
+                        animationSpec =
+                            androidx.compose.animation.core
+                                .spring(
+                                    dampingRatio =
+                                        androidx.compose.animation.core
+                                            .Spring
+                                            .DampingRatioMediumBouncy,
+                                    stiffness =
+                                        androidx.compose.animation.core
+                                            .Spring
+                                            .StiffnessMediumLow,
+                                ),
+                    ) {
+                        releaseProgress = value
+                    }
+                    kotlinx.coroutines.delay(250L)
+                    releaseProgress = null
+                }
+                when (
+                    kotlin.math.round(progress)
+                        .toInt()
+                ) {
+                    0 ->
+                        onSelectRootTab(
+                            NexPlayRootTab.HOME,
+                        )
+                    1 ->
+                        onSelectRootTab(
+                            NexPlayRootTab.FOLDERS,
+                        )
+                    else ->
+                        onSelectRootTab(
+                            NexPlayRootTab.PLAYHUB,
+                        )
+                }
             },
         ) {
             AudioMiniPlayer(
