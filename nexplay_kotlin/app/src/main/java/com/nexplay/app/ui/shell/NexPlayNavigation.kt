@@ -31,5 +31,5 @@ internal const val NexPlayPlaylistDetailMotionDurationMillis = 320
 internal const val NexPlaySearchMotionDurationMillis = 220
 internal const val NexPlayBottomBarMotionDurationMillis = 190
 
-internal val NexPlayBottomBarHeight = 80.dp
-internal val NexPlayBottomBarSurfaceHeight = 64.dp
+internal val NexPlayBottomBarHeight = 72.dp
+internal val NexPlayBottomBarSurfaceHeight = 56.dp

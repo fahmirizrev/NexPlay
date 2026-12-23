@@ -25,7 +25,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.QueueMusic
 import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.filled.Shuffle
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
@@ -867,7 +867,7 @@ internal fun PlaylistDetailScreen(
             ) {
                 Icon(
                     imageVector =
-                        Icons.Filled
+                        Icons.Rounded
                             .PlayArrow,
                     contentDescription =
                         null,

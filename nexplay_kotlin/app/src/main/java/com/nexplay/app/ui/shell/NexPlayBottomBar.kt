@@ -50,8 +50,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.nexplay.app.ui.components.NexPlaySpacing
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.rounded.Home
 
 @Composable
 internal fun NexPlayBottomBarLayer(
@@ -135,8 +134,8 @@ internal fun NexPlayBottomBar(
             ) {
                 NexPlayBottomBarItem(
                     label = "Home",
-                    icon = Icons.Outlined.Home,
-                    selectedIcon = Icons.Filled.Home,
+                    icon = Icons.Rounded.Home,
+                    selectedIcon = Icons.Rounded.Home,
                     selected =
                         currentTab ==
                                 NexPlayRootTab.HOME,
@@ -228,23 +227,10 @@ internal fun NexPlayBottomBarItem(
                             icon
                         },
                     contentDescription = null,
-                    modifier = Modifier.size(22.dp),
+                    modifier = Modifier.size(28.dp),
                     tint = color,
                 )
 
-                Spacer(
-                    modifier =
-                        Modifier.height(1.dp),
-                )
-
-                Text(
-                    text = label,
-                    style =
-                        MaterialTheme
-                            .typography
-                            .labelSmall,
-                    color = color,
-                )
             }
         }
     }
@@ -362,8 +348,8 @@ internal fun NexPlayDock(
                     ) {
                         NexPlayBottomBarItem(
                             label = "Home",
-                            icon = Icons.Outlined.Home,
-                            selectedIcon = Icons.Filled.Home,
+                            icon = Icons.Rounded.Home,
+                            selectedIcon = Icons.Rounded.Home,
                             selected =
                                 currentTab ==
                                         NexPlayRootTab.HOME,

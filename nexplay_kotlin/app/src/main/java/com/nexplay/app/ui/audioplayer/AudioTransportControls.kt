@@ -13,8 +13,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Forward10
-import androidx.compose.material.icons.filled.Pause
-import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.rounded.Pause
+import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.filled.PlaylistAdd
 import androidx.compose.material.icons.filled.Repeat
 import androidx.compose.material.icons.filled.RepeatOne
@@ -565,9 +565,9 @@ internal fun AudioPrimaryTransportButton(
             Icon(
                 imageVector =
                     if (isPlaying) {
-                        Icons.Filled.Pause
+                        Icons.Rounded.Pause
                     } else {
-                        Icons.Filled
+                        Icons.Rounded
                             .PlayArrow
                     },
                 contentDescription =

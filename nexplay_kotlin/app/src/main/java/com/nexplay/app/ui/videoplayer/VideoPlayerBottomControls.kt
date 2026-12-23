@@ -11,8 +11,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.FastForward
 import androidx.compose.material.icons.filled.FastRewind
-import androidx.compose.material.icons.filled.Pause
-import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.rounded.Pause
+import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.filled.SkipNext
 import androidx.compose.material.icons.filled.SkipPrevious
 import androidx.compose.material3.MaterialTheme
@@ -184,9 +184,9 @@ internal fun BoxScope.VideoPlayerBottomControls(
                             if (
                                 isPlaying
                             ) {
-                                Icons.Filled.Pause
+                                Icons.Rounded.Pause
                             } else {
-                                Icons.Filled
+                                Icons.Rounded
                                     .PlayArrow
                             },
                         contentDescription =

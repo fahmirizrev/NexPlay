@@ -4,7 +4,7 @@ import androidx.compose.ui.graphics.Color
 
 // Tokyo Night (dark) and Tokyo Night Day (light) palettes.
 val NexPlayLightPrimary = Color(0xFF7C8DFF)
-val NexPlayDarkPrimary = Color(0xFF7C8DFF)
+val NexPlayDarkPrimary = Color(0xFF93A5FF)
 
 val NexPlayLightBackground = Color(0xFFE1E2E7)
 val NexPlayLightForeground = Color(0xFF3760BF)

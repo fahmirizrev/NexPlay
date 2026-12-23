@@ -19,8 +19,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.systemGestureExclusion
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Pause
-import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.rounded.Pause
+import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -329,9 +329,9 @@ internal fun AudioMiniPlayer(
                             playbackState
                                 .isPlaying
                         ) {
-                            Icons.Filled.Pause
+                            Icons.Rounded.Pause
                         } else {
-                            Icons.Filled
+                            Icons.Rounded
                                 .PlayArrow
                         },
                     contentDescription =
@@ -343,6 +343,8 @@ internal fun AudioMiniPlayer(
                         } else {
                             "Play"
                         },
+                    modifier =
+                        Modifier.size(28.dp),
                     tint =
                         if (isBusy) {
                             MaterialTheme

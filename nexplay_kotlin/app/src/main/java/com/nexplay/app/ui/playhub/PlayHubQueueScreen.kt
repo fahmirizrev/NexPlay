@@ -20,7 +20,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.QueueMusic
-import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -282,7 +282,7 @@ internal fun PlayHubQueueRow(
         if (isCurrent) {
             Icon(
                 imageVector =
-                    Icons.Filled.PlayArrow,
+                    Icons.Rounded.PlayArrow,
                 contentDescription =
                     "Currently playing",
                 modifier =
