@@ -109,13 +109,19 @@ internal fun NexPlayShell(
             mutableStateOf(false)
         }
 
-    val rootProgress by animateFloatAsState(
-        targetValue =
-            when (rootTab) {
-                NexPlayRootTab.HOME -> 0f
-                NexPlayRootTab.FOLDERS -> 1f
-                NexPlayRootTab.PLAYHUB -> 2f
-            },
+    var dockDragX by remember {
+        mutableStateOf<Float?>(null)
+    }
+
+    val rootTarget =
+        when (rootTab) {
+            NexPlayRootTab.HOME -> 0f
+            NexPlayRootTab.FOLDERS -> 1f
+            NexPlayRootTab.PLAYHUB -> 2f
+        }
+
+    val rootProgressAnimated by animateFloatAsState(
+        targetValue = rootTarget,
         animationSpec =
             androidx.compose.animation.core.spring(
                 dampingRatio =
@@ -127,6 +133,12 @@ internal fun NexPlayShell(
             ),
         label = "root-tab-progress",
     )
+
+    val rootProgress =
+        dockDragX?.let { drag ->
+            (rootTarget - drag / 600f)
+                .coerceIn(0f, 2f)
+        } ?: rootProgressAnimated
 
     val detailProgress by animateFloatAsState(
         targetValue =
@@ -409,6 +421,9 @@ internal fun NexPlayShell(
                 Modifier.align(
                     Alignment.BottomCenter,
                 ),
+            onDockDrag = { drag ->
+                dockDragX = drag
+            },
         ) {
             AudioMiniPlayer(
                 queueState = queueState,

@@ -247,6 +247,7 @@ internal fun NexPlayDock(
     onFoldersSelected: () -> Unit,
     onPlayhubSelected: () -> Unit,
     modifier: Modifier = Modifier,
+    onDockDrag: (Float?) -> Unit = {},
     miniPlayer: @Composable () -> Unit,
 ) {
     AnimatedVisibility(
@@ -284,7 +285,12 @@ internal fun NexPlayDock(
                             onDragStart = {
                                 dragX = 0f
                             },
+                            onDragCancel = {
+                                onDockDrag(null)
+                                dragX = 0f
+                            },
                             onDragEnd = {
+                                onDockDrag(null)
                                 when {
                                     dragX < -72f -> {
                                         when (currentTab) {
@@ -311,6 +317,7 @@ internal fun NexPlayDock(
                             },
                         ) { _, amount ->
                             dragX += amount
+                            onDockDrag(dragX)
                         }
                     },
             shape = MaterialTheme.shapes.large,
