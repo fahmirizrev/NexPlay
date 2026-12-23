@@ -55,6 +55,7 @@ import com.nexplay.app.domain.model.VideoItem
 import com.nexplay.app.domain.queue.QueueState
 import com.nexplay.app.playback.PlaybackState
 import com.nexplay.app.ui.theme.NexPlayThemeMode
+import com.nexplay.app.ui.playlist.PlaylistDetailScreen
 
 
 internal enum class NexPlayRootTab {
