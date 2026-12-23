@@ -76,6 +76,7 @@ val Typography =
                 fontFamily = Manrope,
                 fontWeight = FontWeight.ExtraBold,
                 fontSize = 32.sp,
+                lineHeight = 36.sp,
                 letterSpacing = 0.sp,
             ),
         headlineLarge =
@@ -132,38 +133,38 @@ val Typography =
             TextStyle(
                 fontFamily = Manrope,
                 fontWeight = FontWeight.Normal,
-                fontSize = 12.5.sp,
-                lineHeight = 16.25.sp,
+                fontSize = 14.sp,
+                lineHeight = 19.sp,
                 letterSpacing = 0.sp,
             ),
         bodySmall =
             TextStyle(
                 fontFamily = Manrope,
                 fontWeight = FontWeight.Normal,
-                fontSize = 11.5.sp,
-                lineHeight = 14.95.sp,
+                fontSize = 13.sp,
+                lineHeight = 17.sp,
                 letterSpacing = 0.sp,
             ),
         labelLarge =
             TextStyle(
                 fontFamily = Manrope,
                 fontWeight = FontWeight.Medium,
-                fontSize = 12.sp,
+                fontSize = 13.sp,
                 letterSpacing = 0.sp,
             ),
         labelMedium =
             TextStyle(
                 fontFamily = Manrope,
                 fontWeight = FontWeight.Medium,
-                fontSize = 11.5.sp,
+                fontSize = 12.5.sp,
                 letterSpacing = 0.sp,
             ),
         labelSmall =
             TextStyle(
                 fontFamily = Manrope,
                 fontWeight = FontWeight.Medium,
-                fontSize = 11.sp,
-                lineHeight = 12.1.sp,
+                fontSize = 12.sp,
+                lineHeight = 14.sp,
                 letterSpacing = 0.sp,
             ),
     )

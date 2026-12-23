@@ -107,7 +107,7 @@ internal fun NexPlayAppHeader(
             )
 
             if (subtitle != null) {
-                Spacer(modifier = Modifier.height(2.dp))
+                Spacer(modifier = Modifier.height(0.dp))
 
                 Text(
                     text = subtitle,
