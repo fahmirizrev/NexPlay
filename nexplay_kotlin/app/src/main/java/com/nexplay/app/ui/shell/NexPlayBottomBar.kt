@@ -13,6 +13,8 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -275,7 +277,42 @@ internal fun NexPlayDock(
                         horizontal =
                             NexPlaySpacing.screenPaddingX,
                         vertical = 8.dp,
-                    ),
+                    )
+                    .pointerInput(currentTab) {
+                        var dragX = 0f
+                        detectHorizontalDragGestures(
+                            onDragStart = {
+                                dragX = 0f
+                            },
+                            onDragEnd = {
+                                when {
+                                    dragX < -72f -> {
+                                        when (currentTab) {
+                                            NexPlayRootTab.HOME ->
+                                                onFoldersSelected()
+                                            NexPlayRootTab.FOLDERS ->
+                                                onPlayhubSelected()
+                                            NexPlayRootTab.PLAYHUB ->
+                                                Unit
+                                        }
+                                    }
+                                    dragX > 72f -> {
+                                        when (currentTab) {
+                                            NexPlayRootTab.PLAYHUB ->
+                                                onFoldersSelected()
+                                            NexPlayRootTab.FOLDERS ->
+                                                onHomeSelected()
+                                            NexPlayRootTab.HOME ->
+                                                Unit
+                                        }
+                                    }
+                                }
+                                dragX = 0f
+                            },
+                        ) { _, amount ->
+                            dragX += amount
+                        }
+                    },
             shape = MaterialTheme.shapes.large,
             color =
                 MaterialTheme.colorScheme.background,

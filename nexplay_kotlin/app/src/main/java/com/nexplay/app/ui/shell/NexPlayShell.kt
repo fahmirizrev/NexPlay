@@ -117,8 +117,13 @@ internal fun NexPlayShell(
                 NexPlayRootTab.PLAYHUB -> 2f
             },
         animationSpec =
-            tween(
-                NexPlayRootTabMotionDurationMillis,
+            androidx.compose.animation.core.spring(
+                dampingRatio =
+                    androidx.compose.animation.core.Spring
+                        .DampingRatioMediumBouncy,
+                stiffness =
+                    androidx.compose.animation.core.Spring
+                        .StiffnessMediumLow,
             ),
         label = "root-tab-progress",
     )
