@@ -41,9 +41,9 @@ import com.nexplay.app.domain.model.MediaItem
 import com.nexplay.app.domain.model.VideoItem
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
-import com.nexplay.app.ui.MediaThumbnailBox
-import com.nexplay.app.ui.NexPlayHeaderActionButton
-import com.nexplay.app.ui.NexPlaySpacing
+import com.nexplay.app.ui.components.MediaThumbnailBox
+import com.nexplay.app.ui.components.NexPlayHeaderActionButton
+import com.nexplay.app.ui.components.NexPlaySpacing
 
 @Composable
 internal fun PlaylistMediaRow(

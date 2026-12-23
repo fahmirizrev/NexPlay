@@ -47,12 +47,12 @@ import com.nexplay.app.domain.queue.QueueState
 import com.nexplay.app.domain.queue.RepeatMode
 import com.nexplay.app.playback.PlaybackState
 import com.nexplay.app.playback.PlaybackStatus
-import com.nexplay.app.ui.MediaDetailsDialog
-import com.nexplay.app.ui.MediaVisualBox
-import com.nexplay.app.ui.NexPlayEmptyState
-import com.nexplay.app.ui.NexPlayHeaderActionButton
+import com.nexplay.app.ui.components.MediaDetailsDialog
+import com.nexplay.app.ui.components.MediaVisualBox
+import com.nexplay.app.ui.components.NexPlayEmptyState
+import com.nexplay.app.ui.components.NexPlayHeaderActionButton
 import com.nexplay.app.ui.playlist.AddToPlaylistSheet
-import com.nexplay.app.ui.shareMedia
+import com.nexplay.app.ui.components.shareMedia
 import kotlin.math.abs
 
 @Composable

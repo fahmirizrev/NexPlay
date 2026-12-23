@@ -33,10 +33,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.nexplay.app.domain.model.MediaItem
 import com.nexplay.app.domain.queue.QueueState
-import com.nexplay.app.ui.NexPlayAppHeader
-import com.nexplay.app.ui.NexPlayEmptyState
-import com.nexplay.app.ui.NexPlayScrollbar
-import com.nexplay.app.ui.NexPlaySpacing
+import com.nexplay.app.ui.components.NexPlayAppHeader
+import com.nexplay.app.ui.components.NexPlayEmptyState
+import com.nexplay.app.ui.components.NexPlayScrollbar
+import com.nexplay.app.ui.components.NexPlaySpacing
 
 @Composable
 internal fun PlayHubQueueScreen(

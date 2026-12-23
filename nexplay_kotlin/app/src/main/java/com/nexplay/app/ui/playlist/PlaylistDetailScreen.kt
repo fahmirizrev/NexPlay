@@ -56,12 +56,12 @@ import kotlin.math.abs
 import kotlinx.coroutines.launch
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
-import com.nexplay.app.ui.NexPlayAppHeader
-import com.nexplay.app.ui.NexPlayEmptyState
-import com.nexplay.app.ui.NexPlayHeaderActionButton
-import com.nexplay.app.ui.NexPlayLoadingState
-import com.nexplay.app.ui.NexPlayScrollbar
-import com.nexplay.app.ui.NexPlaySpacing
+import com.nexplay.app.ui.components.NexPlayAppHeader
+import com.nexplay.app.ui.components.NexPlayEmptyState
+import com.nexplay.app.ui.components.NexPlayHeaderActionButton
+import com.nexplay.app.ui.components.NexPlayLoadingState
+import com.nexplay.app.ui.components.NexPlayScrollbar
+import com.nexplay.app.ui.components.NexPlaySpacing
 
 @Composable
 internal fun PlaylistDetailScreen(

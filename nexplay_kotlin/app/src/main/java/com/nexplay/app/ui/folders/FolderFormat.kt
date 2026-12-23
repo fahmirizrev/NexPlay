@@ -6,7 +6,7 @@ import com.nexplay.app.data.media.MediaLibraryState
 import com.nexplay.app.domain.model.AudioItem
 import com.nexplay.app.domain.model.MediaItem
 import com.nexplay.app.domain.model.VideoItem
-import com.nexplay.app.ui.FolderListItem
+import com.nexplay.app.ui.folders.FolderListItem
 
 internal fun hasPermissionDenied(
     state: MediaLibraryState,

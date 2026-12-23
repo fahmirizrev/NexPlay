@@ -7,6 +7,7 @@ import com.nexplay.app.domain.model.VideoItem
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import com.nexplay.app.ui.search.filterSearchResults
 
 class SearchScreenTest {
     @Test

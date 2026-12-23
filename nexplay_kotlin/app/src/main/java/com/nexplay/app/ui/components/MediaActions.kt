@@ -1,4 +1,4 @@
-package com.nexplay.app.ui
+package com.nexplay.app.ui.components
 
 import android.content.ClipData
 import android.content.ContentResolver

@@ -1,4 +1,4 @@
-package com.nexplay.app.ui
+package com.nexplay.app.ui.app
 
 import android.content.Intent
 import android.os.SystemClock

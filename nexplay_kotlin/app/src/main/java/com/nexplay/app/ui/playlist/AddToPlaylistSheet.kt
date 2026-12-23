@@ -35,7 +35,7 @@ import com.nexplay.app.ui.playhub.PlayHubPlaylistSummaryRow
 import kotlinx.coroutines.launch
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
-import com.nexplay.app.ui.NexPlayScrollbar
+import com.nexplay.app.ui.components.NexPlayScrollbar
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

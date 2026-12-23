@@ -37,7 +37,7 @@ import com.nexplay.app.domain.model.VideoItem
 import com.nexplay.app.domain.queue.QueueState
 import com.nexplay.app.playback.PlaybackState
 import com.nexplay.app.playback.PlaybackStatus
-import com.nexplay.app.ui.MediaVisualBox
+import com.nexplay.app.ui.components.MediaVisualBox
 import kotlin.math.abs
 
 @Composable

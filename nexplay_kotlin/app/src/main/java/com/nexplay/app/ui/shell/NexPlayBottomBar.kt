@@ -33,7 +33,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
-import com.nexplay.app.ui.NexPlaySpacing
+import com.nexplay.app.ui.components.NexPlaySpacing
 
 @Composable
 internal fun NexPlayBottomBarLayer(

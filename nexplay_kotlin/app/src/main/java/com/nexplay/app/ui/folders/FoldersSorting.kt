@@ -1,4 +1,4 @@
-package com.nexplay.app.ui
+package com.nexplay.app.ui.folders
 
 import com.nexplay.app.data.preferences.NexPlayPreferences
 import com.nexplay.app.domain.model.AudioItem

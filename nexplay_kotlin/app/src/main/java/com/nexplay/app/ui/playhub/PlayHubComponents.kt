@@ -28,8 +28,8 @@ import androidx.compose.ui.unit.dp
 import com.nexplay.app.domain.model.AudioItem
 import com.nexplay.app.domain.model.MediaItem
 import com.nexplay.app.domain.model.VideoItem
-import com.nexplay.app.ui.MediaThumbnailBox
-import com.nexplay.app.ui.NexPlaySpacing
+import com.nexplay.app.ui.components.MediaThumbnailBox
+import com.nexplay.app.ui.components.NexPlaySpacing
 
 @Composable
 internal fun PlayHubMediaPreview(

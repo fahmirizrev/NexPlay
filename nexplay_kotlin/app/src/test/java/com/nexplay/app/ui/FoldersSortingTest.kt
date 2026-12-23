@@ -7,6 +7,17 @@ import com.nexplay.app.domain.model.MediaItem
 import com.nexplay.app.domain.model.VideoItem
 import org.junit.Assert.assertEquals
 import org.junit.Test
+import com.nexplay.app.ui.folders.FolderListItem
+import com.nexplay.app.ui.folders.FolderSortField
+import com.nexplay.app.ui.folders.MediaSortField
+import com.nexplay.app.ui.folders.SortConfig
+import com.nexplay.app.ui.folders.SortDirection
+import com.nexplay.app.ui.folders.buildFolderListItems
+import com.nexplay.app.ui.folders.defaultFolderSort
+import com.nexplay.app.ui.folders.defaultMediaSort
+import com.nexplay.app.ui.folders.resolveMediaSortConfig
+import com.nexplay.app.ui.folders.sortFolderItems
+import com.nexplay.app.ui.folders.sortMediaItems
 
 class FoldersSortingTest {
     @Test

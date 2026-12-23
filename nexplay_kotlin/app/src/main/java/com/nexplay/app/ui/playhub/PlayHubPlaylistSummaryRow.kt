@@ -25,7 +25,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.nexplay.app.data.playlist.PlaylistSummary
-import com.nexplay.app.ui.NexPlaySpacing
+import com.nexplay.app.ui.components.NexPlaySpacing
 
 @Composable
 internal fun PlayHubPlaylistSummaryRow(

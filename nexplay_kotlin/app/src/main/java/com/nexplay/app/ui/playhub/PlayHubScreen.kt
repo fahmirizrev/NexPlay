@@ -39,11 +39,11 @@ import com.nexplay.app.data.playlist.PlaylistRepository
 import com.nexplay.app.data.playlist.PlaylistSummary
 import com.nexplay.app.domain.queue.QueueState
 import com.nexplay.app.playback.PlaybackState
-import com.nexplay.app.ui.NexPlayAppHeader
+import com.nexplay.app.ui.components.NexPlayAppHeader
 import com.nexplay.app.ui.shell.NexPlayBottomBarHeight
-import com.nexplay.app.ui.NexPlayHeaderActionButton
-import com.nexplay.app.ui.NexPlayScrollbar
-import com.nexplay.app.ui.NexPlaySpacing
+import com.nexplay.app.ui.components.NexPlayHeaderActionButton
+import com.nexplay.app.ui.components.NexPlayScrollbar
+import com.nexplay.app.ui.components.NexPlaySpacing
 
 @Composable
 internal fun PlayHubScreen(

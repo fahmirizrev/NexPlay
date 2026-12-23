@@ -30,7 +30,7 @@ import com.nexplay.app.domain.model.MediaItem
 import com.nexplay.app.domain.model.VideoItem
 import com.nexplay.app.domain.queue.QueueState
 import com.nexplay.app.playback.PlaybackState
-import com.nexplay.app.ui.NexPlaySpacing
+import com.nexplay.app.ui.components.NexPlaySpacing
 import com.nexplay.app.ui.audioplayer.AudioMiniPlayer
 import com.nexplay.app.ui.folders.FolderDetailSelectionActionBarHeight
 import com.nexplay.app.ui.theme.NexPlayThemeMode

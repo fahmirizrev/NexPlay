@@ -1,4 +1,4 @@
-package com.nexplay.app.ui
+package com.nexplay.app.ui.components
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box

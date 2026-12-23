@@ -1,4 +1,4 @@
-package com.nexplay.app.ui
+package com.nexplay.app.ui.childlock
 
 import android.content.Context
 import androidx.compose.foundation.Canvas

@@ -5,6 +5,9 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import com.nexplay.app.ui.childlock.decodeChildLockPattern
+import com.nexplay.app.ui.childlock.encodeChildLockPattern
+import com.nexplay.app.ui.childlock.isValidChildLockPattern
 
 class ChildLockPatternTest {
     @Test

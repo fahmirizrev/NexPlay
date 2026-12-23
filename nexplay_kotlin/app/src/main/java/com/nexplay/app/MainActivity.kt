@@ -19,7 +19,7 @@ import com.nexplay.app.domain.model.AudioItem
 import com.nexplay.app.domain.model.MediaItem
 import com.nexplay.app.domain.model.MediaType
 import com.nexplay.app.domain.model.VideoItem
-import com.nexplay.app.ui.NexPlayApp
+import com.nexplay.app.ui.app.NexPlayApp
 import com.nexplay.app.ui.theme.NexPlayDarkBackground
 import com.nexplay.app.ui.theme.NexPlayLightBackground
 import com.nexplay.app.ui.theme.NexPlayTheme

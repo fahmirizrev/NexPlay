@@ -68,11 +68,11 @@ import com.nexplay.app.domain.queue.QueueState
 import com.nexplay.app.domain.queue.RepeatMode
 import com.nexplay.app.playback.PlaybackState
 import com.nexplay.app.playback.PlaybackStatus
-import com.nexplay.app.ui.ChildLockPatternPreferenceStore
-import com.nexplay.app.ui.MediaDetailsDialog
-import com.nexplay.app.ui.SetChildLockPatternDialog
-import com.nexplay.app.ui.VerifyChildLockPatternDialog
-import com.nexplay.app.ui.shareMedia
+import com.nexplay.app.ui.childlock.ChildLockPatternPreferenceStore
+import com.nexplay.app.ui.components.MediaDetailsDialog
+import com.nexplay.app.ui.childlock.SetChildLockPatternDialog
+import com.nexplay.app.ui.childlock.VerifyChildLockPatternDialog
+import com.nexplay.app.ui.components.shareMedia
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withTimeoutOrNull
 

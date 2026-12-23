@@ -53,22 +53,22 @@ import com.nexplay.app.domain.model.AudioItem
 import com.nexplay.app.domain.model.FolderInfo
 import com.nexplay.app.domain.model.MediaItem
 import com.nexplay.app.domain.model.VideoItem
-import com.nexplay.app.ui.NexPlayAppHeader
-import com.nexplay.app.ui.NexPlayEmptyState
-import com.nexplay.app.ui.NexPlayHeaderActionButton
-import com.nexplay.app.ui.NexPlayLoadingState
-import com.nexplay.app.ui.NexPlayScrollbar
-import com.nexplay.app.ui.NexPlaySpacing
-import com.nexplay.app.ui.buildFolderListItems
-import com.nexplay.app.ui.folderKey
+import com.nexplay.app.ui.components.NexPlayAppHeader
+import com.nexplay.app.ui.components.NexPlayEmptyState
+import com.nexplay.app.ui.components.NexPlayHeaderActionButton
+import com.nexplay.app.ui.components.NexPlayLoadingState
+import com.nexplay.app.ui.components.NexPlayScrollbar
+import com.nexplay.app.ui.components.NexPlaySpacing
+import com.nexplay.app.ui.folders.buildFolderListItems
+import com.nexplay.app.ui.folders.folderKey
 import com.nexplay.app.ui.playlist.AddToPlaylistSheet
-import com.nexplay.app.ui.resolveMediaSortConfig
-import com.nexplay.app.ui.sortMediaItems
+import com.nexplay.app.ui.folders.resolveMediaSortConfig
+import com.nexplay.app.ui.folders.sortMediaItems
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import com.nexplay.app.ui.FolderListItem
-import com.nexplay.app.ui.MediaSortField
+import com.nexplay.app.ui.folders.FolderListItem
+import com.nexplay.app.ui.folders.MediaSortField
 
 internal val FolderDetailSelectionActionBarHeight =
     64.dp

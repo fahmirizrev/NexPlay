@@ -27,8 +27,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.nexplay.app.ui.NexPlaySpacing
-import com.nexplay.app.ui.FolderListItem
+import com.nexplay.app.ui.components.NexPlaySpacing
+import com.nexplay.app.ui.folders.FolderListItem
 
 @Composable
 internal fun FolderRow(

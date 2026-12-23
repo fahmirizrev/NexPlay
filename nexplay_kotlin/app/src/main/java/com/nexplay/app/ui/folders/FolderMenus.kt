@@ -37,15 +37,15 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
-import com.nexplay.app.ui.NexPlayHeaderActionButton
-import com.nexplay.app.ui.NexPlaySpacing
-import com.nexplay.app.ui.folderSortLabel
-import com.nexplay.app.ui.mediaSortLabel
+import com.nexplay.app.ui.components.NexPlayHeaderActionButton
+import com.nexplay.app.ui.components.NexPlaySpacing
+import com.nexplay.app.ui.folders.folderSortLabel
+import com.nexplay.app.ui.folders.mediaSortLabel
 import com.nexplay.app.ui.theme.NexPlayThemeMode
-import com.nexplay.app.ui.FolderSortField
-import com.nexplay.app.ui.MediaSortField
-import com.nexplay.app.ui.SortConfig
-import com.nexplay.app.ui.SortDirection
+import com.nexplay.app.ui.folders.FolderSortField
+import com.nexplay.app.ui.folders.MediaSortField
+import com.nexplay.app.ui.folders.SortConfig
+import com.nexplay.app.ui.folders.SortDirection
 
 @Composable
 internal fun FolderMoreMenu(
