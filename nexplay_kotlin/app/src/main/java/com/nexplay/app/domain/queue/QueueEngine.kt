@@ -531,6 +531,15 @@ class QueueEngine internal constructor(
     }
 
     @Synchronized
+    fun setShuffleEnabled(
+        enabled: Boolean,
+    ) {
+        if (_state.value.shuffleEnabled != enabled) {
+            toggleShuffle()
+        }
+    }
+
+    @Synchronized
     fun setRepeat(
         repeatMode: RepeatMode,
     ) {

@@ -15,10 +15,10 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.Surface
+import androidx.compose.ui.window.Dialog
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.mutableStateOf
@@ -60,11 +60,6 @@ internal fun AddToPlaylistSheet(
     val scope =
         rememberCoroutineScope()
 
-    val sheetState =
-        rememberModalBottomSheetState(
-            skipPartiallyExpanded =
-                true,
-        )
 
     val listState =
         rememberLazyListState()
@@ -76,24 +71,34 @@ internal fun AddToPlaylistSheet(
             )
         }
 
-    ModalBottomSheet(
-        onDismissRequest =
-            onDismiss,
-        sheetState =
-            sheetState,
-        containerColor =
-            MaterialTheme
-                .colorScheme
-                .surface,
-        tonalElevation = 0.dp,
-        dragHandle = null,
+    Dialog(
+        onDismissRequest = onDismiss,
     ) {
+        Surface(
+            shape =
+                androidx.compose.foundation.shape
+                    .RoundedCornerShape(24.dp),
+            color =
+                MaterialTheme
+                    .colorScheme
+                    .background,
+            border =
+                androidx.compose.foundation
+                    .BorderStroke(
+                        width = 2.dp,
+                        color =
+                            MaterialTheme
+                                .colorScheme
+                                .outlineVariant
+                                .copy(alpha = 0.70f),
+                    ),
+        ) {
         Column(
             modifier =
                 Modifier
                     .fillMaxWidth()
                     .fillMaxHeight(
-                        0.9f,
+                        0.8f,
                     )
                     .padding(
                         start = 20.dp,
@@ -303,3 +308,4 @@ internal fun AddToPlaylistSheet(
         }
     }
 }
+        }

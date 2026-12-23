@@ -227,6 +227,22 @@ internal fun NexPlayApp(
             .queueState
             .collectAsState()
 
+    LaunchedEffect(preferencesRepository) {
+        preferencesRepository.preferences
+            .collect { preferences ->
+                playbackCoordinator.setShuffleEnabled(
+                    preferences.shuffleEnabled,
+                )
+                playbackCoordinator.setRepeat(
+                    runCatching {
+                        RepeatMode.valueOf(
+                            preferences.repeatModeName,
+                        )
+                    }.getOrDefault(RepeatMode.OFF),
+                )
+            }
+    }
+
     val playbackState by
         playbackCoordinator
             .playbackState
@@ -965,6 +981,15 @@ internal fun NexPlayApp(
                 onTogglePlayerShuffle = {
                     playbackCoordinator
                         .toggleShuffle()
+                    scope.launch {
+                        preferencesRepository
+                            .setShuffleEnabled(
+                                playbackCoordinator
+                                    .queueState
+                                    .value
+                                    .shuffleEnabled,
+                            )
+                    }
                 },
                 onCyclePlayerRepeat = {
                     val nextRepeatMode =
@@ -972,18 +997,24 @@ internal fun NexPlayApp(
                             queueState.repeatMode
                         ) {
                             RepeatMode.OFF ->
-                                RepeatMode.ONE
-
-                            RepeatMode.ONE ->
                                 RepeatMode.ALL
 
                             RepeatMode.ALL ->
+                                RepeatMode.ONE
+
+                            RepeatMode.ONE ->
                                 RepeatMode.OFF
                         }
 
                     playbackCoordinator.setRepeat(
                         nextRepeatMode,
                     )
+                    scope.launch {
+                        preferencesRepository
+                            .setRepeatMode(
+                                nextRepeatMode.name,
+                            )
+                    }
                 },
                 onTogglePlayerAbRepeat = {
                     playbackCoordinator

@@ -250,6 +250,16 @@ class QueuePlaybackCoordinator(
         syncCurrentItem()
     }
 
+    fun setShuffleEnabled(
+        enabled: Boolean,
+    ) {
+        if (isReleased) {
+            return
+        }
+        queueEngine.setShuffleEnabled(enabled)
+        syncCurrentItem()
+    }
+
     fun setRepeat(
         repeatMode: RepeatMode,
     ) {

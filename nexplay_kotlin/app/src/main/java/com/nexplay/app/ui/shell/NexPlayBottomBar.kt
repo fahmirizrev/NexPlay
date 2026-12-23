@@ -292,7 +292,7 @@ internal fun NexPlayDock(
                             onDragEnd = {
                                 onDockDrag(null)
                                 when {
-                                    dragX < -72f -> {
+                                    dragX > 72f -> {
                                         when (currentTab) {
                                             NexPlayRootTab.HOME ->
                                                 onFoldersSelected()
@@ -302,7 +302,7 @@ internal fun NexPlayDock(
                                                 Unit
                                         }
                                     }
-                                    dragX > 72f -> {
+                                    dragX < -72f -> {
                                         when (currentTab) {
                                             NexPlayRootTab.PLAYHUB ->
                                                 onFoldersSelected()

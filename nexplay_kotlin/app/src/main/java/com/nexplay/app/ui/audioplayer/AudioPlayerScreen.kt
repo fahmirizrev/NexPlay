@@ -41,6 +41,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.nexplay.app.data.playlist.PlaylistRepository
@@ -580,6 +581,11 @@ internal fun AudioPlayerHeader(
                     isMoreMenuOpen,
                 onDismissRequest =
                     onDismissMore,
+                offset =
+                    DpOffset(
+                        x = (-148).dp,
+                        y = (-8).dp,
+                    ),
             ) {
                 DropdownMenuItem(
                     text = {

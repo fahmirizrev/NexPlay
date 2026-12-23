@@ -30,6 +30,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import com.nexplay.app.domain.model.VideoItem
 
@@ -180,6 +181,11 @@ internal fun BoxScope.VideoPlayerTopBar(
                     onDismissRequest = {
                         onMoreMenuOpenChange(false)
                     },
+                    offset =
+                        DpOffset(
+                            x = (-92).dp,
+                            y = (-8).dp,
+                        ),
                 ) {
                     DropdownMenuItem(
                         text = {

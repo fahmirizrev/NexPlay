@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.datastore.preferences.SharedPreferencesMigration
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import java.io.IOException
@@ -22,6 +23,8 @@ data class NexPlayPreferences(
         DefaultMediaSortFieldName,
     val mediaSortDirectionName: String =
         DefaultSortDirectionName,
+    val shuffleEnabled: Boolean = false,
+    val repeatModeName: String = "OFF",
 )
 
 private val Context.nexPlayPreferencesDataStore by
@@ -83,6 +86,14 @@ class NexPlayPreferencesRepository(
                         preferences[
                             MediaSortDirectionKey
                         ] ?: DefaultSortDirectionName,
+                    shuffleEnabled =
+                        preferences[
+                            ShuffleEnabledKey
+                        ] ?: false,
+                    repeatModeName =
+                        preferences[
+                            RepeatModeKey
+                        ] ?: "OFF",
                 )
             }
 
@@ -126,7 +137,33 @@ class NexPlayPreferencesRepository(
         }
     }
 
+    suspend fun setShuffleEnabled(
+        enabled: Boolean,
+    ) {
+        dataStore.edit { preferences ->
+            preferences[ShuffleEnabledKey] = enabled
+        }
+    }
+
+    suspend fun setRepeatMode(
+        modeName: String,
+    ) {
+        dataStore.edit { preferences ->
+            preferences[RepeatModeKey] = modeName
+        }
+    }
+
     private companion object {
+        val ShuffleEnabledKey =
+            booleanPreferencesKey(
+                "shuffle_enabled",
+            )
+
+        val RepeatModeKey =
+            stringPreferencesKey(
+                "repeat_mode",
+            )
+
         val ThemeModeKey =
             stringPreferencesKey(
                 ThemeModeKeyName,
