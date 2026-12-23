@@ -45,6 +45,12 @@ import com.nexplay.app.ui.theme.NexPlayThemeMode
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import com.nexplay.app.ui.shell.NexPlayBottomBarHeight
+import com.nexplay.app.ui.shell.NexPlayShell
+import com.nexplay.app.ui.shell.NexPlayNestedLayer
+import com.nexplay.app.ui.shell.NexPlayOverlayLayer
+import com.nexplay.app.ui.shell.NexPlayRootTab
+import com.nexplay.app.ui.shell.NexPlayVerticalLayer
 
 private const val NexPlayBackExitWindowMillis = 2_000L
 private const val NexPlayBackExitDebounceMillis = 700L

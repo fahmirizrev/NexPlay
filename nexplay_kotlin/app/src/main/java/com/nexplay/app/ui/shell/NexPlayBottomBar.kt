@@ -1,0 +1,190 @@
+package com.nexplay.app.ui.shell
+
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.QueueMusic
+import androidx.compose.material.icons.automirrored.outlined.QueueMusic
+import androidx.compose.material.icons.filled.Folder
+import androidx.compose.material.icons.outlined.Folder
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.dp
+import com.nexplay.app.ui.NexPlaySpacing
+
+@Composable
+internal fun NexPlayBottomBarLayer(
+    visible: Boolean,
+    currentTab: NexPlayRootTab,
+    onFoldersSelected: () -> Unit,
+    onPlayhubSelected: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    AnimatedVisibility(
+        visible = visible,
+        modifier = modifier,
+        enter =
+            slideInVertically(
+                animationSpec =
+                    tween(
+                        NexPlayBottomBarMotionDurationMillis,
+                    ),
+                initialOffsetY = { it },
+            ),
+        exit =
+            slideOutVertically(
+                animationSpec =
+                    tween(
+                        NexPlayBottomBarMotionDurationMillis,
+                    ),
+                targetOffsetY = { it },
+            ),
+    ) {
+        NexPlayBottomBar(
+            currentTab = currentTab,
+            onFoldersSelected = onFoldersSelected,
+            onPlayhubSelected = onPlayhubSelected,
+        )
+    }
+}
+
+@Composable
+internal fun NexPlayBottomBar(
+    currentTab: NexPlayRootTab,
+    onFoldersSelected: () -> Unit,
+    onPlayhubSelected: () -> Unit,
+) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(NexPlayBottomBarHeight)
+            .padding(
+                horizontal =
+                    NexPlaySpacing.screenPaddingX,
+                vertical = 8.dp,
+            ),
+    ) {
+        Surface(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(NexPlayBottomBarSurfaceHeight),
+            shape = MaterialTheme.shapes.large,
+            color =
+                MaterialTheme.colorScheme.background,
+            border =
+                BorderStroke(
+                    width = 2.dp,
+                    color =
+                        MaterialTheme.colorScheme.outlineVariant.copy(
+                            alpha = 0.70f,
+                        ),
+                ),
+            tonalElevation = 0.dp,
+            shadowElevation = 0.dp,
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .selectableGroup(),
+            ) {
+                NexPlayBottomBarItem(
+                    label = "Folders",
+                    icon = Icons.Outlined.Folder,
+                    selectedIcon = Icons.Filled.Folder,
+                    selected =
+                        currentTab ==
+                                NexPlayRootTab.FOLDERS,
+                    modifier = Modifier.weight(1f),
+                    onClick = onFoldersSelected,
+                )
+
+                NexPlayBottomBarItem(
+                    label = "Playhub",
+                    icon =
+                        Icons.AutoMirrored.Outlined.QueueMusic,
+                    selectedIcon =
+                        Icons.AutoMirrored.Filled.QueueMusic,
+                    selected =
+                        currentTab ==
+                                NexPlayRootTab.PLAYHUB,
+                    modifier = Modifier.weight(1f),
+                    onClick = onPlayhubSelected,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+internal fun NexPlayBottomBarItem(
+    label: String,
+    icon: ImageVector,
+    selectedIcon: ImageVector,
+    selected: Boolean,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
+) {
+    val color =
+        if (selected) {
+            MaterialTheme.colorScheme.primary
+        } else {
+            MaterialTheme.colorScheme.onSurfaceVariant
+        }
+
+    Column(
+        modifier = modifier
+            .fillMaxHeight()
+            .selectable(
+                selected = selected,
+                onClick = onClick,
+                role = Role.Tab,
+            ),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment =
+            Alignment.CenterHorizontally,
+    ) {
+        Icon(
+            imageVector =
+                if (selected) {
+                    selectedIcon
+                } else {
+                    icon
+                },
+            contentDescription = null,
+            modifier = Modifier.size(22.dp),
+            tint = color,
+        )
+
+        Spacer(modifier = Modifier.height(1.dp))
+
+        Text(
+            text = label,
+            style =
+                MaterialTheme.typography.labelSmall,
+            color = color,
+        )
+    }
+}

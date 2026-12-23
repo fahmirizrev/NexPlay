@@ -40,7 +40,7 @@ import com.nexplay.app.data.playlist.PlaylistSummary
 import com.nexplay.app.domain.queue.QueueState
 import com.nexplay.app.playback.PlaybackState
 import com.nexplay.app.ui.NexPlayAppHeader
-import com.nexplay.app.ui.NexPlayBottomBarHeight
+import com.nexplay.app.ui.shell.NexPlayBottomBarHeight
 import com.nexplay.app.ui.NexPlayHeaderActionButton
 import com.nexplay.app.ui.NexPlayScrollbar
 import com.nexplay.app.ui.NexPlaySpacing

@@ -58,7 +58,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import com.nexplay.app.ui.FolderSortField
 import com.nexplay.app.ui.playhub.NexPlayAboutDialog
-import com.nexplay.app.ui.NexPlayBottomBarHeight
+import com.nexplay.app.ui.shell.NexPlayBottomBarHeight
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
