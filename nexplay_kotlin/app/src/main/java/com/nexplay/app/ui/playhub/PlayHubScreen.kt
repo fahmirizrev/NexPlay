@@ -287,6 +287,7 @@ internal fun PlayHubMoreMenu(
         )
 
         DropdownMenu(
+            shape = RoundedCornerShape(16.dp),
             expanded = expanded,
             onDismissRequest = {
                 expanded = false
@@ -303,8 +304,8 @@ internal fun PlayHubMoreMenu(
                     ),
             offset =
                 DpOffset(
-                    x = (-40).dp,
-                    y = 0.dp,
+                    x = (-188).dp,
+                    y = (-8).dp,
                 ),
             containerColor =
                 MaterialTheme

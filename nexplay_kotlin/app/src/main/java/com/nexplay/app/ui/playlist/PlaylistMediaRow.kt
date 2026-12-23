@@ -344,6 +344,7 @@ internal fun PlaylistMediaRow(
             )
 
             DropdownMenu(
+                shape = RoundedCornerShape(16.dp),
                 expanded = showRowMenu,
                 onDismissRequest = {
                     showRowMenu =
@@ -361,8 +362,8 @@ internal fun PlaylistMediaRow(
                         ),
                 offset =
                     DpOffset(
-                        x = (-40).dp,
-                        y = 0.dp,
+                        x = (-204).dp,
+                        y = (-8).dp,
                     ),
                 containerColor =
                     MaterialTheme

@@ -2,6 +2,7 @@ package com.nexplay.app.ui.playlist
 
 import android.os.SystemClock
 import androidx.compose.foundation.gestures.scrollBy
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -753,6 +754,7 @@ internal fun PlaylistDetailScreen(
                     )
 
                     DropdownMenu(
+                        shape = RoundedCornerShape(16.dp),
                         expanded = showMenu,
                         onDismissRequest = {
                             showMenu = false

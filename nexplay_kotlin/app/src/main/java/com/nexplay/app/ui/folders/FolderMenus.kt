@@ -1,5 +1,6 @@
 package com.nexplay.app.ui.folders
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -75,6 +76,7 @@ internal fun FolderMoreMenu(
         )
 
         DropdownMenu(
+            shape = RoundedCornerShape(16.dp),
             expanded = expanded,
             onDismissRequest = {
                 expanded = false
@@ -86,13 +88,13 @@ internal fun FolderMoreMenu(
                     )
                     .clip(
                         RoundedCornerShape(
-                            18.dp,
+                            16.dp,
                         ),
                     ),
             offset =
                 DpOffset(
-                    x = (-40).dp,
-                    y = 0.dp,
+                    x = (-204).dp,
+                    y = (-8).dp,
                 ),
             containerColor =
                 MaterialTheme
@@ -179,7 +181,7 @@ internal fun FolderMoreMenu(
                             ),
                         shape =
                             RoundedCornerShape(
-                                12.dp,
+                                16.dp,
                             ),
                         color =
                             if (isSelected) {
@@ -252,7 +254,7 @@ internal fun FolderMoreMenu(
                         )
                         .clip(
                             RoundedCornerShape(
-                                12.dp,
+                                16.dp,
                             ),
                         ),
                 contentPadding =
@@ -295,6 +297,7 @@ internal fun MediaSortMenu(
         )
 
         DropdownMenu(
+            shape = RoundedCornerShape(16.dp),
             expanded = expanded,
             onDismissRequest = {
                 expanded = false
@@ -302,11 +305,11 @@ internal fun MediaSortMenu(
             modifier = Modifier
                 .width(208.dp)
                 .clip(
-                    RoundedCornerShape(18.dp),
+                    RoundedCornerShape(16.dp),
                 ),
             offset = DpOffset(
-                x = (-40).dp,
-                y = 0.dp,
+                x = (-188).dp,
+                y = (-8).dp,
             ),
             containerColor =
                 MaterialTheme.colorScheme.surface,
@@ -370,9 +373,24 @@ internal fun SortMenuItem(
         },
         onClick = onClick,
         modifier = Modifier
-            .height(52.dp)
+            .padding(
+                horizontal = 8.dp,
+                vertical = 3.dp,
+            )
+            .height(48.dp)
             .clip(
-                RoundedCornerShape(12.dp),
+                RoundedCornerShape(16.dp),
+            )
+            .background(
+                if (isActive) {
+                    MaterialTheme
+                        .colorScheme
+                        .primaryContainer
+                } else {
+                    MaterialTheme
+                        .colorScheme
+                        .surfaceContainerHighest
+                },
             ),
         contentPadding =
             PaddingValues(
