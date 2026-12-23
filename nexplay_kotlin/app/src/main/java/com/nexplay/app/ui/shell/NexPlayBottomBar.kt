@@ -4,7 +4,10 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,6 +19,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material.icons.Icons
@@ -28,8 +33,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
@@ -163,12 +172,26 @@ internal fun NexPlayBottomBarItem(
     modifier: Modifier = Modifier,
     onClick: () -> Unit,
 ) {
-    val color =
-        if (selected) {
-            MaterialTheme.colorScheme.primary
-        } else {
-            MaterialTheme.colorScheme.onSurfaceVariant
-        }
+    val color by animateColorAsState(
+        targetValue =
+            if (selected) {
+                Color.White
+            } else {
+                MaterialTheme.colorScheme.onSurfaceVariant
+            },
+        label = "bottom-bar-item-color",
+    )
+
+    val indicatorColor by animateColorAsState(
+        targetValue =
+            if (selected) {
+                MaterialTheme.colorScheme.primary
+            } else {
+                MaterialTheme.colorScheme.surface
+                    .copy(alpha = 0f)
+            },
+        label = "bottom-bar-indicator",
+    )
 
     Column(
         modifier = modifier
@@ -177,22 +200,37 @@ internal fun NexPlayBottomBarItem(
                 selected = selected,
                 onClick = onClick,
                 role = Role.Tab,
+                interactionSource =
+                    remember {
+                        MutableInteractionSource()
+                    },
+                indication = null,
             ),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment =
             Alignment.CenterHorizontally,
     ) {
-        Icon(
-            imageVector =
-                if (selected) {
-                    selectedIcon
-                } else {
-                    icon
-                },
-            contentDescription = null,
-            modifier = Modifier.size(22.dp),
-            tint = color,
-        )
+        Box(
+            modifier =
+                Modifier
+                    .width(56.dp)
+                    .height(32.dp)
+                    .clip(RoundedCornerShape(50))
+                    .background(indicatorColor),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                imageVector =
+                    if (selected) {
+                        selectedIcon
+                    } else {
+                        icon
+                    },
+                contentDescription = null,
+                modifier = Modifier.size(22.dp),
+                tint = color,
+            )
+        }
 
         Spacer(modifier = Modifier.height(1.dp))
 

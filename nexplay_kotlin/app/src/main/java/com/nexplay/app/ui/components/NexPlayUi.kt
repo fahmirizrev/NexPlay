@@ -92,13 +92,18 @@ internal fun NexPlayAppHeader(
                 overflow = TextOverflow.Ellipsis,
                 style =
                     if (isPrimaryScreen) {
-                        MaterialTheme.typography.headlineLarge.copy(
+                        MaterialTheme.typography.displaySmall.copy(
                             fontWeight = FontWeight.ExtraBold,
                         )
                     } else {
                         MaterialTheme.typography.headlineSmall
                     },
-                color = MaterialTheme.colorScheme.onBackground,
+                color =
+                    if (isPrimaryScreen) {
+                        MaterialTheme.colorScheme.primary
+                    } else {
+                        MaterialTheme.colorScheme.onBackground
+                    },
             )
 
             if (subtitle != null) {
