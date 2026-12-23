@@ -3,6 +3,7 @@ package com.nexplay.app.ui.playhub
 import com.nexplay.app.domain.model.AudioItem
 import com.nexplay.app.domain.model.MediaItem
 import com.nexplay.app.domain.model.VideoItem
+import com.nexplay.app.ui.components.formatDurationMs
 
 internal fun clampPlayHubPosition(
     positionMs: Long,
@@ -97,39 +98,5 @@ internal fun playHubAlbumOrSourceLabel(
 internal fun formatPlayHubDuration(
     durationMs: Long,
 ): String {
-    val totalSeconds =
-        durationMs
-            .coerceAtLeast(0L) /
-            1_000L
-
-    val hours =
-        totalSeconds /
-            3_600L
-
-    val minutes =
-        (
-            totalSeconds %
-                3_600L
-        ) /
-            60L
-
-    val seconds =
-        totalSeconds %
-            60L
-
-    return if (hours > 0L) {
-        "$hours:" +
-            minutes
-                .toString()
-                .padStart(2, '0') +
-            ":" +
-            seconds
-                .toString()
-                .padStart(2, '0')
-    } else {
-        "$minutes:" +
-            seconds
-                .toString()
-                .padStart(2, '0')
-    }
+    return formatDurationMs(durationMs)
 }

@@ -32,7 +32,6 @@ import com.nexplay.app.domain.model.MediaItem
 import com.nexplay.app.domain.model.VideoItem
 import java.text.DateFormat
 import java.util.Date
-import java.util.Locale
 
 internal fun shareMedia(
     context: Context,
@@ -331,41 +330,7 @@ private fun formatMediaDetailDuration(
             }
             ?: return "Unknown"
 
-    val totalSeconds =
-        resolvedDuration /
-                1_000L
-
-    val hours =
-        totalSeconds /
-                3_600L
-
-    val minutes =
-        (
-                totalSeconds %
-                        3_600L
-                ) /
-                60L
-
-    val seconds =
-        totalSeconds %
-                60L
-
-    return if (hours > 0L) {
-        String.format(
-            Locale.US,
-            "%d:%02d:%02d",
-            hours,
-            minutes,
-            seconds,
-        )
-    } else {
-        String.format(
-            Locale.US,
-            "%d:%02d",
-            minutes,
-            seconds,
-        )
-    }
+    return formatDurationMs(resolvedDuration)
 }
 
 private fun formatMediaDetailDate(

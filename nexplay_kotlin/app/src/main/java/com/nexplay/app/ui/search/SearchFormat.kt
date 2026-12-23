@@ -4,6 +4,8 @@ import androidx.compose.foundation.lazy.items
 import com.nexplay.app.domain.model.AudioItem
 import com.nexplay.app.domain.model.MediaItem
 import com.nexplay.app.domain.model.VideoItem
+import com.nexplay.app.ui.components.formatDurationMs
+import com.nexplay.app.ui.components.formatNullableDurationMs
 
 internal fun filterSearchResults(
     items: List<MediaItem>,
@@ -73,38 +75,5 @@ internal fun searchResultSubtitle(
 internal fun formatSearchResultDuration(
     durationMs: Long?,
 ): String? {
-    val resolvedDuration =
-        durationMs
-            ?.takeIf { duration ->
-                duration > 0L
-            }
-            ?: return null
-
-    val totalSeconds =
-        resolvedDuration / 1_000L
-
-    val hours =
-        totalSeconds / 3_600L
-
-    val minutes =
-        (totalSeconds % 3_600L) / 60L
-
-    val seconds =
-        totalSeconds % 60L
-
-    return if (hours > 0L) {
-        "$hours:" +
-                minutes
-                    .toString()
-                    .padStart(2, '0') +
-                ":" +
-                seconds
-                    .toString()
-                    .padStart(2, '0')
-    } else {
-        "$minutes:" +
-                seconds
-                    .toString()
-                    .padStart(2, '0')
-    }
+    return formatNullableDurationMs(durationMs)
 }

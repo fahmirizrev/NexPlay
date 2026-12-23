@@ -3,7 +3,7 @@ package com.nexplay.app.ui.audioplayer
 import com.nexplay.app.domain.model.AudioItem
 import com.nexplay.app.domain.model.MediaItem
 import com.nexplay.app.domain.model.VideoItem
-import java.util.Locale
+import com.nexplay.app.ui.components.formatDurationMs
 
 internal fun playerDisplayTitle(
     item: MediaItem,
@@ -82,40 +82,5 @@ internal fun String?.cleanOrNull():
 internal fun formatPlaybackTime(
     milliseconds: Long,
 ): String {
-    val totalSeconds =
-        milliseconds
-            .coerceAtLeast(0L) /
-                1_000L
-
-    val hours =
-        totalSeconds /
-                3_600L
-
-    val minutes =
-        (
-                totalSeconds %
-                        3_600L
-                ) /
-                60L
-
-    val seconds =
-        totalSeconds %
-                60L
-
-    return if (hours > 0L) {
-        String.format(
-            Locale.US,
-            "%d:%02d:%02d",
-            hours,
-            minutes,
-            seconds,
-        )
-    } else {
-        String.format(
-            Locale.US,
-            "%d:%02d",
-            minutes,
-            seconds,
-        )
-    }
+    return formatDurationMs(milliseconds)
 }
