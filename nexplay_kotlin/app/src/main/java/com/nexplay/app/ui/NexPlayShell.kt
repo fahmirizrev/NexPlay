@@ -59,6 +59,8 @@ import com.nexplay.app.ui.playlist.PlaylistDetailScreen
 import com.nexplay.app.ui.folders.FolderDetailScreen
 import com.nexplay.app.ui.folders.FoldersScreen
 import com.nexplay.app.ui.folders.FolderDetailSelectionActionBarHeight
+import com.nexplay.app.ui.playhub.PlayHubQueueScreen
+import com.nexplay.app.ui.playhub.PlayHubScreen
 
 
 internal enum class NexPlayRootTab {

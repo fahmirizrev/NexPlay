@@ -1,5 +1,7 @@
 package com.nexplay.app.ui
 
+import com.nexplay.app.ui.playhub.clampPlayHubPosition
+import com.nexplay.app.ui.playhub.playHubProgressRatio
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
