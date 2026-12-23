@@ -184,23 +184,13 @@ internal fun NexPlayBottomBarItem(
     val color by animateColorAsState(
         targetValue =
             if (selected) {
-                Color.White
+                MaterialTheme.colorScheme.primary
             } else {
                 MaterialTheme.colorScheme.onSurfaceVariant
             },
         label = "bottom-bar-item-color",
     )
 
-    val indicatorColor by animateColorAsState(
-        targetValue =
-            if (selected) {
-                MaterialTheme.colorScheme.primary
-            } else {
-                MaterialTheme.colorScheme.surface
-                    .copy(alpha = 0f)
-            },
-        label = "bottom-bar-indicator",
-    )
 
     Column(
         modifier = modifier
@@ -223,9 +213,7 @@ internal fun NexPlayBottomBarItem(
             modifier =
                 Modifier
                     .width(48.dp)
-                    .height(48.dp)
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(indicatorColor),
+                    .height(48.dp),
             contentAlignment = Alignment.Center,
         ) {
             Column(
