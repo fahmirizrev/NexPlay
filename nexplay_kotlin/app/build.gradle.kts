@@ -84,7 +84,7 @@ android {
             }
 
             optimization {
-                enable = false
+                enable = true
             }
         }
     }
