@@ -68,7 +68,7 @@ import com.nexplay.app.domain.queue.QueueState
 import com.nexplay.app.domain.queue.RepeatMode
 import com.nexplay.app.playback.PlaybackState
 import com.nexplay.app.playback.PlaybackStatus
-import com.nexplay.app.ui.childlock.ChildLockPatternPreferenceStore
+import com.nexplay.app.data.preferences.ChildLockPatternPreferenceStore
 import com.nexplay.app.ui.components.MediaDetailsDialog
 import com.nexplay.app.ui.childlock.SetChildLockPatternDialog
 import com.nexplay.app.ui.childlock.VerifyChildLockPatternDialog
