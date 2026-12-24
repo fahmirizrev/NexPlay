@@ -43,6 +43,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.annotation.OptIn
+import androidx.media3.common.util.UnstableApi
 import com.nexplay.app.data.media.MediaLibraryRepository
 import com.nexplay.app.domain.model.AudioItem
 import com.nexplay.app.domain.model.MediaItem
@@ -548,6 +550,7 @@ private fun HomeBanner(
 }
 
 @Composable
+@OptIn(UnstableApi::class)
 private fun BannerVideoPreview(
     item: VideoItem,
     modifier: Modifier = Modifier,

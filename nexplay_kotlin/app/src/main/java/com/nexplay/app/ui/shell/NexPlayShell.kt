@@ -12,13 +12,20 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
 import kotlinx.coroutines.launch
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
 import androidx.media3.common.Player
@@ -212,8 +219,66 @@ internal fun NexPlayShell(
                 0.dp
             }
 
+    val isDockVisibleByScroll =
+        remember {
+            mutableStateOf(true)
+        }
+    val dockScrollAccumulator =
+        remember {
+            mutableFloatStateOf(0f)
+        }
+    val dockScrollThresholdPx =
+        with(LocalDensity.current) {
+            48.dp.toPx()
+        }
+    val dockNestedScrollConnection =
+        remember(dockScrollThresholdPx) {
+            object : NestedScrollConnection {
+                override fun onPostScroll(
+                    consumed: Offset,
+                    available: Offset,
+                    source: NestedScrollSource,
+                ): Offset {
+                    if (consumed.y != 0f) {
+                        dockScrollAccumulator.floatValue +=
+                            consumed.y
+                        when {
+                            dockScrollAccumulator.floatValue <=
+                                -dockScrollThresholdPx -> {
+                                isDockVisibleByScroll.value =
+                                    false
+                                dockScrollAccumulator.floatValue =
+                                    0f
+                            }
+                            dockScrollAccumulator.floatValue >=
+                                dockScrollThresholdPx -> {
+                                isDockVisibleByScroll.value =
+                                    true
+                                dockScrollAccumulator.floatValue =
+                                    0f
+                            }
+                        }
+                    }
+                    return Offset.Zero
+                }
+            }
+        }
+
+    LaunchedEffect(
+        rootTab,
+        nestedLayer,
+        overlayLayer,
+        verticalLayer,
+    ) {
+        isDockVisibleByScroll.value = true
+        dockScrollAccumulator.floatValue = 0f
+    }
+
     Box(
-        modifier = modifier,
+        modifier =
+            modifier.nestedScroll(
+                dockNestedScrollConnection,
+            ),
     ) {
         Box(
             modifier = Modifier
@@ -323,6 +388,7 @@ internal fun NexPlayShell(
             videosOnly = true,
             repository = mediaLibraryRepository,
             onBack = onCloseLibrary,
+            onOpenSearch = onOpenSearch,
             onPlayAudio = onPlayAudio,
             onPlayVideo = onPlayVideo,
             modifier = Modifier.fillMaxSize(),
@@ -336,6 +402,7 @@ internal fun NexPlayShell(
             videosOnly = false,
             repository = mediaLibraryRepository,
             onBack = onCloseLibrary,
+            onOpenSearch = onOpenSearch,
             onPlayAudio = onPlayAudio,
             onPlayVideo = onPlayVideo,
             modifier = Modifier.fillMaxSize(),
@@ -404,6 +471,8 @@ internal fun NexPlayShell(
             showMiniPlayer =
                 isAudioMiniPlayerVisible,
             showTabs = isBottomBarVisible,
+            visibleByScroll =
+                isDockVisibleByScroll.value,
             currentTab = rootTab,
             onHomeSelected = {
                 onSelectRootTab(

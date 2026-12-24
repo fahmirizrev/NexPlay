@@ -242,6 +242,7 @@ internal fun NexPlayBottomBarItem(
 internal fun NexPlayDock(
     showMiniPlayer: Boolean,
     showTabs: Boolean,
+    visibleByScroll: Boolean = true,
     currentTab: NexPlayRootTab,
     onHomeSelected: () -> Unit,
     onFoldersSelected: () -> Unit,
@@ -252,7 +253,9 @@ internal fun NexPlayDock(
     miniPlayer: @Composable () -> Unit,
 ) {
     AnimatedVisibility(
-        visible = showMiniPlayer || showTabs,
+        visible =
+            (showMiniPlayer || showTabs) &&
+                visibleByScroll,
         modifier = modifier,
         enter =
             slideInVertically(
