@@ -2,6 +2,8 @@
 
 [Tools](https://github.com/fahmirizrev/Tools) is the universal USER–AI workflow authority. [GUIDE.md](GUIDE.md) governs NexPlay execution. The USER controls scope, acceptance and publication.
 
+Tools v4.2 governs: its README is the always-active work contract and its working-method skills in `skills/` load on demand. A chat AI has no HOST access and works by manual workflow, with mandatory `.inspect`/`.patch` transport for extensive or complex work; a terminal agent has direct HOST access and works by agent delegation. This document adds project contracts only; it does not copy or override Tools.
+
 ## Required reading
 
 - Follow the canonical reanchor and context-loading contract in [Tools AGENTS.md](https://github.com/fahmirizrev/Tools/blob/main/AGENTS.md).
