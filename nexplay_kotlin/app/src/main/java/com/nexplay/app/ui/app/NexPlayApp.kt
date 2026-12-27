@@ -42,6 +42,7 @@ import com.nexplay.app.domain.queue.RepeatMode
 import com.nexplay.app.domain.queue.SingleItemContext
 import com.nexplay.app.playback.NexPlayPlaybackService
 import com.nexplay.app.ui.theme.NexPlayThemeMode
+import com.nexplay.app.ui.update.UpdateHost
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -568,6 +569,10 @@ internal fun NexPlayApp(
                 .fillMaxSize()
                 .padding(innerPadding),
         ) {
+            UpdateHost(
+                isPlaying = playbackState.isPlaying,
+            )
+
             NexPlayShell(
                 rootTab = rootTab,
                 nestedLayer = nestedLayer,
