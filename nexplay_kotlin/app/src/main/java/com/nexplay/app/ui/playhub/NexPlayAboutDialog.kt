@@ -367,8 +367,8 @@ private fun SupportLinks() {
     Text(
         text =
             "Free and open source. If it helps " +
-                "your listening, a coffee keeps " +
-                "it going.",
+                "your listening, a star or a " +
+                "coffee keeps it going.",
         style =
             MaterialTheme
                 .typography
@@ -387,6 +387,8 @@ private fun SupportLinks() {
     )
 
     listOf(
+        "Star on GitHub" to
+            "https://github.com/fahmirizrev/NexPlay",
         "Saweria" to
             "https://saweria.co/fhmrzrv",
         "Trakteer" to
