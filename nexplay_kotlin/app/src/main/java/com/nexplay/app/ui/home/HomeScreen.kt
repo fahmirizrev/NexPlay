@@ -68,6 +68,7 @@ internal fun HomeScreen(
         VideoItem,
         List<MediaItem>,
     ) -> Unit,
+    isBannerPreviewEnabled: Boolean = true,
     modifier: Modifier = Modifier,
 ) {
     val state by repository.state.collectAsState()
@@ -181,6 +182,8 @@ internal fun HomeScreen(
                             },
                         onPlayAudio = onPlayAudio,
                         onPlayVideo = onPlayVideo,
+                        isBannerPreviewEnabled =
+                            isBannerPreviewEnabled,
                         modifier =
                             Modifier.fillMaxSize(),
                     )
@@ -409,6 +412,7 @@ private fun HomeBanner(
         VideoItem,
         List<MediaItem>,
     ) -> Unit,
+    isBannerPreviewEnabled: Boolean,
 ) {
     Box(
         modifier =
@@ -452,7 +456,7 @@ private fun HomeBanner(
             )
         }
 
-        if (item is VideoItem) {
+        if (item is VideoItem && isBannerPreviewEnabled) {
             BannerVideoPreview(
                 item = item,
                 modifier = Modifier.fillMaxSize(),

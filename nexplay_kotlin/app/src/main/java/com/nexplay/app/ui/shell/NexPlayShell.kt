@@ -322,6 +322,10 @@ internal fun NexPlayShell(
                 recentPlayed = recentPlayed,
                 onPlayAudio = onPlayAudio,
                 onPlayVideo = onPlayVideo,
+                isHomeBannerPreviewEnabled =
+                    nestedLayer == null &&
+                            overlayLayer == null &&
+                            verticalLayer == null,
             )
         }
 

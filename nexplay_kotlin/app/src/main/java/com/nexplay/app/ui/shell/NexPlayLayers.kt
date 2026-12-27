@@ -73,6 +73,7 @@ internal fun NexPlayRootLayer(
         VideoItem,
         List<MediaItem>,
     ) -> Unit,
+    isHomeBannerPreviewEnabled: Boolean,
     modifier: Modifier = Modifier,
 ) {
     Box(
@@ -96,6 +97,8 @@ internal fun NexPlayRootLayer(
                 onOpenAudio = onOpenAudio,
                 onPlayAudio = onPlayAudio,
                 onPlayVideo = onPlayVideo,
+                isBannerPreviewEnabled =
+                    isHomeBannerPreviewEnabled,
             )
         }
 
