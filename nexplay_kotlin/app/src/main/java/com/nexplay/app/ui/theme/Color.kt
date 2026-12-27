@@ -2,18 +2,19 @@ package com.nexplay.app.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Tokyo Night (dark) and Tokyo Night Day (light) palettes.
-val NexPlayLightPrimary = Color(0xFF7C8DFF)
+// Tokyo Night (dark) palette; light is a deeper daytime variant
+// with separated layer luminance so surfaces read as layers.
+val NexPlayLightPrimary = Color(0xFF5B6FE0)
 val NexPlayDarkPrimary = Color(0xFF93A5FF)
 
-val NexPlayLightBackground = Color(0xFFE1E2E7)
-val NexPlayLightForeground = Color(0xFF3760BF)
-val NexPlayLightSurface = Color(0xFFF4F4F8)
-val NexPlayLightSurfaceForeground = Color(0xFF3760BF)
-val NexPlayLightMuted = Color(0xFFD6D8DF)
-val NexPlayLightMutedForeground = Color(0xFF848CB5)
+val NexPlayLightBackground = Color(0xFFD9DEEB)
+val NexPlayLightForeground = Color(0xFF1F2335)
+val NexPlayLightSurface = Color(0xFFFFFFFF)
+val NexPlayLightSurfaceForeground = Color(0xFF1F2335)
+val NexPlayLightMuted = Color(0xFFC9D0E4)
+val NexPlayLightMutedForeground = Color(0xFF5A6285)
 val NexPlayLightAccent = Color(0xFFDCE3F5)
-val NexPlayLightOutline = Color(0xFFC4C8DA)
+val NexPlayLightOutline = Color(0xFFB9C0D8)
 
 val NexPlayDarkBackground = Color(0xFF1A1B26)
 val NexPlayDarkForeground = Color(0xFFFFFFFF)
@@ -36,13 +37,13 @@ val NexPlayDarkSurfaceContainer = Color(0xFF1F2335)
 val NexPlayDarkSurfaceContainerHigh = Color(0xFF24283B)
 val NexPlayDarkSurfaceContainerHighest = Color(0xFF292E42)
 
-val NexPlayLightPrimaryContainer = Color(0xFFDCE3F5)
+val NexPlayLightPrimaryContainer = Color(0xFFD3DBF7)
 val NexPlayLightOnPrimaryContainer = Color(0xFF243B8F)
 val NexPlayLightSecondaryContainer = Color(0xFFD7ECE6)
 val NexPlayLightOnSecondaryContainer = Color(0xFF17453C)
 val NexPlayLightTertiary = Color(0xFF387068)
 val NexPlayLightTertiaryContainer = Color(0xFFD7ECE6)
 val NexPlayLightOnTertiaryContainer = Color(0xFF17453C)
-val NexPlayLightSurfaceContainer = Color(0xFFE9EAF0)
-val NexPlayLightSurfaceContainerHigh = Color(0xFFE1E2E7)
-val NexPlayLightSurfaceContainerHighest = Color(0xFFD6D8DF)
+val NexPlayLightSurfaceContainer = Color(0xFFE9EDF6)
+val NexPlayLightSurfaceContainerHigh = Color(0xFFDFE5F0)
+val NexPlayLightSurfaceContainerHighest = Color(0xFFD3DAEA)
