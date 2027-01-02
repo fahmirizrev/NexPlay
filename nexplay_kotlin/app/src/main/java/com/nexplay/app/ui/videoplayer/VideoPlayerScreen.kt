@@ -323,8 +323,12 @@ internal fun VideoPlayerScreen(
                 ).apply {
                 useController = false
                 setBackgroundColor(
-                    AndroidColor.BLACK,
+                    AndroidColor.TRANSPARENT,
                 )
+                setShutterBackgroundColor(
+                    AndroidColor.TRANSPARENT,
+                )
+                setKeepContentOnPlayerReset(true)
                 keepScreenOn = true
             }
         }
@@ -409,14 +413,6 @@ internal fun VideoPlayerScreen(
                     Color.Black,
                 ),
     ) {
-        AndroidView(
-            factory = {
-                playerView
-            },
-            modifier =
-                Modifier.fillMaxSize(),
-        )
-
         if (
             !(isFirstFrameRendered && isPlaybackReady) &&
             currentVideo != null
@@ -433,6 +429,14 @@ internal fun VideoPlayerScreen(
                 )
             }
         }
+
+        AndroidView(
+            factory = {
+                playerView
+            },
+            modifier =
+                Modifier.fillMaxSize(),
+        )
 
         Box(
             modifier =
