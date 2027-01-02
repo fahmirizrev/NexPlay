@@ -49,6 +49,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.annotation.OptIn
 import androidx.media3.common.util.UnstableApi
+import com.nexplay.app.R
 import com.nexplay.app.data.media.MediaLibraryRepository
 import com.nexplay.app.domain.model.AudioItem
 import com.nexplay.app.domain.model.MediaItem
@@ -624,8 +625,19 @@ private fun BannerVideoPreview(
 
     androidx.compose.ui.viewinterop.AndroidView(
         factory = { ctx ->
-            androidx.media3.ui.PlayerView(ctx).apply {
+            (
+                android.view.LayoutInflater.from(ctx).inflate(
+                    R.layout.nexplay_player_view,
+                    null,
+                ) as androidx.media3.ui.PlayerView
+                ).apply {
                 useController = false
+                setBackgroundColor(
+                    android.graphics.Color.TRANSPARENT,
+                )
+                setShutterBackgroundColor(
+                    android.graphics.Color.TRANSPARENT,
+                )
                 resizeMode =
                     androidx.media3.ui.AspectRatioFrameLayout
                         .RESIZE_MODE_ZOOM
