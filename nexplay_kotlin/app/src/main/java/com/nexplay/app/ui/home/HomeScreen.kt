@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.rounded.PlayArrow
@@ -96,9 +97,131 @@ internal fun HomeScreen(
                 )
         }
 
-    Column(
+    val featuredItems =
+        (
+            recentPlayed + videos + audios
+            ).distinctBy { it.id }
+
+    var featuredIndex by remember {
+        mutableIntStateOf(0)
+    }
+
+    LaunchedEffect(
+        featuredItems.size,
+    ) {
+        if (featuredItems.size > 1) {
+            while (true) {
+                kotlinx.coroutines.delay(
+                    if (
+                        featuredItems[
+                            featuredIndex %
+                                featuredItems.size
+                        ] is VideoItem
+                    ) {
+                        12_000L
+                    } else {
+                        5_000L
+                    },
+                )
+                featuredIndex =
+                    (
+                        featuredIndex + 1
+                        ) % featuredItems.size
+            }
+        }
+    }
+
+    Box(
         modifier = modifier.fillMaxSize(),
     ) {
+        LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            contentPadding =
+                PaddingValues(
+                    bottom = 104.dp,
+                ),
+            verticalArrangement =
+                Arrangement.spacedBy(
+                    NexPlaySpacing.sectionGap,
+                ),
+        ) {
+            if (featuredItems.isNotEmpty()) {
+                item {
+                    val featured =
+                        featuredItems[
+                            featuredIndex %
+                                featuredItems.size
+                        ]
+
+                    Crossfade(
+                        targetState = featured,
+                        label = "home-hero",
+                        modifier =
+                            Modifier
+                                .fillMaxWidth()
+                                .height(620.dp),
+                    ) { current ->
+                        HomeBanner(
+                            item = current,
+                            queue =
+                                when (current) {
+                                    is AudioItem -> audios
+                                    is VideoItem -> videos
+                                },
+                            onPlayAudio = onPlayAudio,
+                            onPlayVideo = onPlayVideo,
+                            isBannerPreviewEnabled =
+                                isBannerPreviewEnabled,
+                            modifier =
+                                Modifier.fillMaxSize(),
+                        )
+                    }
+                }
+            }
+
+            if (videos.isNotEmpty()) {
+                item {
+                    HomeCarousel(
+                        title = "Videos",
+                        items = videos,
+                        onOpenAll = onOpenVideos,
+                        onPlayAudio = onPlayAudio,
+                        onPlayVideo = onPlayVideo,
+                    )
+                }
+            }
+
+            if (audios.isNotEmpty()) {
+                item {
+                    HomeCarousel(
+                        title = "Audio",
+                        items = audios,
+                        onOpenAll = onOpenAudio,
+                        onPlayAudio = onPlayAudio,
+                        onPlayVideo = onPlayVideo,
+                    )
+                }
+            }
+        }
+
+        Box(
+            modifier =
+                Modifier
+                    .align(Alignment.TopCenter)
+                    .fillMaxWidth()
+                    .height(180.dp)
+                    .background(
+                        Brush.verticalGradient(
+                            colors =
+                                listOf(
+                                    MaterialTheme.colorScheme.background
+                                        .copy(alpha = 0.85f),
+                                    Color.Transparent,
+                                ),
+                        ),
+                    ),
+        )
+
         NexPlayAppHeader(
             title = "NexPlay",
             subtitle = "Local-first Media Player",
@@ -114,102 +237,6 @@ internal fun HomeScreen(
                 }
             },
         )
-
-        Column(
-            modifier =
-                Modifier
-                    .fillMaxSize()
-                    .padding(
-                        bottom = 88.dp,
-                    ),
-            verticalArrangement =
-                Arrangement.spacedBy(
-                    NexPlaySpacing.sectionGap,
-                ),
-        ) {
-            val featuredItems =
-                (
-                    recentPlayed + videos + audios
-                    ).distinctBy { it.id }
-
-            if (featuredItems.isNotEmpty()) {
-                var featuredIndex by remember {
-                    mutableIntStateOf(0)
-                }
-
-                LaunchedEffect(
-                    featuredItems.size,
-                ) {
-                    if (featuredItems.size > 1) {
-                        while (true) {
-                            kotlinx.coroutines.delay(
-                                if (
-                                    featuredItems[
-                                        featuredIndex %
-                                            featuredItems.size
-                                    ] is VideoItem
-                                ) {
-                                    12_000L
-                                } else {
-                                    5_000L
-                                },
-                            )
-                            featuredIndex =
-                                (
-                                    featuredIndex + 1
-                                    ) % featuredItems.size
-                        }
-                    }
-                }
-
-                val featured =
-                    featuredItems[
-                        featuredIndex %
-                            featuredItems.size
-                    ]
-
-                Crossfade(
-                    targetState = featured,
-                    label = "home-banner",
-                    modifier = Modifier.weight(1f),
-                ) { current ->
-                    HomeBanner(
-                        item = current,
-                        queue =
-                            when (current) {
-                                is AudioItem -> audios
-                                is VideoItem -> videos
-                            },
-                        onPlayAudio = onPlayAudio,
-                        onPlayVideo = onPlayVideo,
-                        isBannerPreviewEnabled =
-                            isBannerPreviewEnabled,
-                        modifier =
-                            Modifier.fillMaxSize(),
-                    )
-                }
-            }
-
-            if (videos.isNotEmpty()) {
-                HomeCarousel(
-                    title = "Videos",
-                    items = videos,
-                    onOpenAll = onOpenVideos,
-                    onPlayAudio = onPlayAudio,
-                    onPlayVideo = onPlayVideo,
-                )
-            }
-
-            if (audios.isNotEmpty()) {
-                HomeCarousel(
-                    title = "Audio",
-                    items = audios,
-                    onOpenAll = onOpenAudio,
-                    onPlayAudio = onPlayAudio,
-                    onPlayVideo = onPlayVideo,
-                )
-            }
-        }
     }
 }
 
@@ -417,11 +444,6 @@ private fun HomeBanner(
     Box(
         modifier =
             modifier
-                .padding(
-                    horizontal =
-                        NexPlaySpacing.screenPaddingX,
-                )
-                .clip(RoundedCornerShape(24.dp))
                 .background(
                     MaterialTheme.colorScheme.surfaceVariant
                         .copy(alpha = 0.45f),
@@ -443,8 +465,9 @@ private fun HomeBanner(
         ) {
             MediaVisualBox(
                 item = item,
-                size = 420.dp,
+                size = 720.dp,
                 cornerRadius = 0.dp,
+                highQualityAudioArtwork = true,
                 fallback = {
                     Icon(
                         imageVector = Icons.Filled.MusicNote,
@@ -469,25 +492,72 @@ private fun HomeBanner(
                     .fillMaxSize()
                     .background(
                         Brush.verticalGradient(
-                            colors =
-                                listOf(
-                                    Color.Transparent,
-                                    MaterialTheme.colorScheme.background
-                                        .copy(alpha = 0.92f),
+                            colorStops =
+                                arrayOf(
+                                    0.45f to Color.Transparent,
+                                    1f to
+                                        MaterialTheme.colorScheme.background,
                                 ),
                         ),
                     ),
         )
 
-        Row(
+        Column(
             modifier =
                 Modifier
                     .align(Alignment.BottomStart)
                     .fillMaxWidth()
-                    .padding(20.dp),
-            verticalAlignment =
-                Alignment.CenterVertically,
+                    .padding(
+                        start =
+                            NexPlaySpacing.screenPaddingX,
+                        end =
+                            NexPlaySpacing.screenPaddingX,
+                        bottom = 28.dp,
+                    ),
         ) {
+            Text(
+                text =
+                    item.title
+                        .takeIf { it.isNotBlank() }
+                        ?: item.displayName,
+                style =
+                    MaterialTheme.typography.displaySmall.copy(
+                        fontWeight = FontWeight.ExtraBold,
+                    ),
+                color =
+                    MaterialTheme.colorScheme.onBackground,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+
+            Spacer(
+                modifier = Modifier.height(6.dp),
+            )
+
+            Text(
+                text =
+                    when (item) {
+                        is AudioItem ->
+                            item.artist
+                                ?.takeIf { it.isNotBlank() }
+                                ?: item.folder?.name
+                                ?: "Audio"
+
+                        is VideoItem ->
+                            item.folder?.name ?: "Video"
+                    },
+                style =
+                    MaterialTheme.typography.titleMedium,
+                color =
+                    MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+
+            Spacer(
+                modifier = Modifier.height(18.dp),
+            )
+
             Box(
                 modifier =
                     Modifier
@@ -496,57 +566,15 @@ private fun HomeBanner(
                             MaterialTheme.colorScheme.primary,
                         )
                         .padding(
-                            horizontal = 28.dp,
-                            vertical = 12.dp,
+                            horizontal = 36.dp,
+                            vertical = 14.dp,
                         ),
             ) {
                 Text(
                     text = "Play",
                     style =
-                        MaterialTheme.typography.labelLarge,
+                        MaterialTheme.typography.titleMedium,
                     color = Color.White,
-                )
-            }
-
-            Spacer(
-                modifier = Modifier.width(16.dp),
-            )
-
-            Column(
-                modifier = Modifier.weight(1f),
-            ) {
-                Text(
-                    text =
-                        item.title
-                            .takeIf { it.isNotBlank() }
-                            ?: item.displayName,
-                    style =
-                        MaterialTheme.typography.titleLarge,
-                    color =
-                        MaterialTheme.colorScheme.onBackground,
-                    maxLines = 1,
-                    modifier =
-                        Modifier.basicMarquee(),
-                )
-
-                Text(
-                    text =
-                        when (item) {
-                            is AudioItem ->
-                                item.artist
-                                    ?.takeIf { it.isNotBlank() }
-                                    ?: item.folder?.name
-                                    ?: "Audio"
-
-                            is VideoItem ->
-                                item.folder?.name ?: "Video"
-                        },
-                    style =
-                        MaterialTheme.typography.bodyMedium,
-                    color =
-                        MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
                 )
             }
         }
