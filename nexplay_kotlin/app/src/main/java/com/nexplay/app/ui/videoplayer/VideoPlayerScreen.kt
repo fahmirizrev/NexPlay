@@ -4,6 +4,7 @@ import android.content.pm.ActivityInfo
 import android.graphics.Color as AndroidColor
 import android.view.LayoutInflater
 import androidx.activity.compose.BackHandler
+import androidx.annotation.OptIn
 import androidx.compose.foundation.background
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -64,6 +65,7 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.media3.common.Player
+import androidx.media3.common.util.UnstableApi
 import androidx.media3.ui.PlayerView
 import com.nexplay.app.R
 import com.nexplay.app.domain.model.VideoItem
@@ -81,6 +83,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.withTimeoutOrNull
 
 @Composable
+@OptIn(UnstableApi::class)
 internal fun VideoPlayerScreen(
     queueState: QueueState,
     playbackState: PlaybackState,
