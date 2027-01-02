@@ -31,11 +31,11 @@ Version catalog `nexplay_kotlin/gradle/libs.versions.toml`, application Gradle f
 | TS-ENV-01 | Use canonical NexDroid for normal development and emulator-supported runtime verification. | Verify AVD identity, online transport, boot completion, image identity and ABI. |
 | TS-ENV-02 | Preserve shared host configuration, installed applications and persistent guest data. | Target-specific deployment and persistence checks; no unauthorized host or guest changes. |
 | TS-REL-02 | Preserve signing identity, increment versionCode and verify exact signed artifact. | Release gate below. |
-| TS-REL-03 | Keep `main` active; preserve superseded public releases through historical branches at verified release-tag commits. | Compare exact branch and peeled tag commit IDs; verify remote refs after authorized publication. |
+| TS-REL-03 | Follow the Tools 5.1 Git workflow: `main` carries mandated development until the 2.0 release (first readiness), then is the accepted, releasable baseline receiving only PASS work; maintenance and experiments use short-lived branches; superseded shipped lines are preserved on `release/<version>` branches at verified release-tag commits. | Compare exact branch and peeled tag commit IDs; verify remote refs after authorized publication; verify merges carry explicit USER authority. |
 
 ## 3. Open technical decisions
 
-- Backup: source manifest enables `allowBackup`; backup/data extraction XML contains no active exclusions. Actual Android backup behavior is not verified; disclosure and policy require review. Core playback remains local-first. No network permission is declared in the inspected source manifest; merged manifest and actual network behavior are not verified.
+- Backup: source manifest enables `allowBackup`; backup/data extraction XML contains no active exclusions. Actual Android backup behavior is not verified; disclosure and policy require review. Core playback remains local-first. Since 2026-12-27 the source manifest declares `INTERNET`, `REQUEST_INSTALL_PACKAGES`, and `UPDATE_PACKAGES_WITHOUT_USER_ACTION` for the GitHub Releases updater (USER-authorized; mandatory SHA-256 verification, kill switch, no automatic diagnostics); merged manifest and actual network behavior beyond the updater are not verified.
 - Persistence: Room migration readiness and schema export, unified preference ownership and Child Lock migration are TBD. No data reset is authorized.
 - Compatibility: API 23 physical-device behavior, partial video access, Open With and service lifecycle remain unresolved.
 - Signing: release configuration is conditional on four environment variables; absence does not explicitly fail the build. Fail-closed policy is a candidate correction, not implemented.
@@ -310,22 +310,21 @@ NexPlay 2.0 is the next planned public release. Its final release metadata must 
 
 The version in the built artifact, Git tag, changelog, and GitHub Release must agree.
 
-#### Mainline development with historical branches
+#### Git workflow (Tools 5.1)
 
-- `main` is the sole active development branch and remains the default branch across version transitions. Development checkpoints are ordinary commits on `main`; no per-version development branches or merge-back workflow are required.
-- Before development of a subsequent version proceeds, create a historical branch for the superseded public release from the exact commit resolved by its existing public release tag. Do not use the current `main` HEAD unless it is that exact release commit. Verify the local tag and its remote counterpart before creating the branch.
-- Historical branch names use the actual published version without a `v` prefix. Release tags use the `v` prefix. Preserve the original `1.0.0` spelling for both the historical branch and existing `v1.0.0` tag; future versions use MAJOR.MINOR.
-- Historical branches are archival references. Do not routinely commit to, merge into, move, delete or repurpose them. Any exceptional change requires explicit USER authorization. The policy is a governance convention, not a claim of configured GitHub branch protection.
-- Branch creation does not replace tags, GitHub Releases or signed artifacts. Existing release tags and assets remain unchanged. Verify exact ref identity before local branch creation and independently after authorized remote publication. Never overwrite an existing mismatched ref.
-- Branch creation and branch publication require applicable USER authorization. Commit, push, tagging and release acceptance remain separate gates under Tools.
+- Until the 2.0 release (first readiness), mandated development may proceed directly on `main`, which currently carries `2.0-dev`; unaccepted work stays local there. After the accepted `v2.0` tag, `main` is the accepted, releasable baseline and receives only work the USER has validated PASS.
+- Maintenance and experiments after first readiness run on short-lived branches (`feat/`, `fix/`, `refactor/`, `docs/`, `chore/`, `exp/`), one active writer per branch, no permanent develop branch. PATCH covers needed local branch creation and switching; scoped checkpoint commits and pushes on a development branch are permitted before PASS under an active implementation mandate, while READ never commits or pushes.
+- Commits and pushes to `main` require PASS plus USER authority. Every merge requires explicit USER authority (squash by default, merge commit only by USER decision). Explicit CLOSEOUT finalizes and publishes on the working branch only, with no implied merge, release, implementation, or acceptance. Releases are authorized tags on verified accepted commits.
+- Superseded shipped lines are preserved on `release/<version>` branches created from the exact commit resolved by the existing public release tag, never from a later `main` HEAD. Release tags keep the `v` prefix. The 1.0.0 line sits on `release/1.0.0` at the `v1.0.0` commit `dd85d0c7cf21a555d7820e5fe35f368b60932d60` (renamed from `1.0.0` on 2027-01-02); tag, release, and artifacts are unchanged.
+- `release/*` branches are archival references. Do not routinely commit to, merge into, move, delete, or repurpose them; any exceptional change requires explicit USER authorization. The policy is a governance convention, not a claim of configured GitHub branch protection.
+- Branch creation does not replace tags, GitHub Releases, or signed artifacts. Verify exact ref identity before local branch creation and independently after authorized remote publication. Never overwrite an existing mismatched ref.
 
-| Version transition | Historical branch | Existing release tag | Active branch |
+| Version transition | Release branch | Existing release tag | Baseline branch |
 | --- | --- | --- | --- |
-| 1.0.0 to 2.0 | `1.0.0` | `v1.0.0` | `main` |
-| 2.0 to a later release | `2.0` | `v2.0` | `main` |
-| 2.1 to a later release | `2.1` | `v2.1` | `main` |
+| 1.0.0 to 2.0 | `release/1.0.0` | `v1.0.0` | `main` (development until `v2.0`) |
+| 2.0 to a later release | `release/2.0` if the line must be kept | `v2.0` | `main` (accepted baseline) |
 
-The first row is the current planned transition; later rows are illustrative, not existing refs.
+The first row is the current transition; the second is illustrative, not an existing ref.
 
 ### 3. Configure Signing Safely
 

@@ -2,14 +2,14 @@
 
 ## Identity and workflow
 
-Tools v4.2 governs: its README is the always-active work contract and its working-method skills in `skills/` load on demand. A chat AI has no HOST access and works by manual workflow, with mandatory `.inspect`/`.patch` transport for extensive or complex work; a terminal agent has direct HOST access and works by agent delegation. This document adds project contracts only; it does not copy or override Tools.
+Tools 5.1 governs at its actual verified main revision: its `AGENTS.md` is the work contract and its ten `skills/*/SKILL.md` procedures load on demand. The USER chooses the work mode per task: manual workflow by command (`.inspect`/`.patch` transport for extensive or complex work, with one private `.inspect` report per atomic COMMAND patch execution, on success and failure), or direct HOST work by a remote host agent under an explicit mandate. This document adds project contracts only; it does not copy or override Tools.
 
 NexPlay is a released native Android, local-first player for music and video. The active application is `nexplay_kotlin/`, implemented in Kotlin with Jetpack Compose and Android Media3. Resolve and verify the active Git checkout before working. Run project commands from that repository root.
 
 Follow [Tools](https://github.com/fahmirizrev/Tools) for the universal workflow and authorization boundaries.
 
 ```text
-DISCUSS → INSPECT → PATCH → USER VALIDATE → CLOSEOUT
+DISCUSS ↔ INSPECT → PATCH → VALIDATION → CLOSEOUT
 ```
 
 Use the required reading and reanchor rules in [AGENTS.md](AGENTS.md). The USER controls scope, change authorization, acceptance, and publication. Technical verification and USER acceptance are separate decisions. If an authority is unavailable, report the missing evidence and block only the actions that depend on it.
@@ -28,7 +28,7 @@ Existing architecture and technical contracts remain authoritative until their r
 
 ## Sources of truth
 
-Resolve NexPlay product intent and USER authorization according to the Tools v4.2 README work contract. Preserve accepted project decisions outside the changed scope; active project documentation defines its owned product contracts.
+Resolve NexPlay product intent and USER authorization according to the Tools 5.1 `AGENTS.md` work contract at its actual verified main revision. Preserve accepted project decisions outside the changed scope; active project documentation defines its owned product contracts.
 
 For implementation facts, use the current repository and source, current terminal/build/test evidence, current runtime evidence, current screenshots and reports, active documentation assumptions, and historical development material, in that order. Match the evidence to the claim. Effective build and runtime behavior require direct evidence for the specific configuration or scenario. `CURRENT_HANDOFF.md` records publication-safe current continuation. Local notes never override repository or source evidence.
 
@@ -81,7 +81,7 @@ Validate changes affecting runtime behavior on NexDroid when the scenario is sup
 
 ## Branching policy
 
-Use mainline development with historical branches. `main` is the sole active development branch; preserve each superseded public release on a historical branch named after its actual published version, without the `v` prefix. Create the historical branch from the exact verified release-tag commit before proceeding with the next version. Historical branches are archival references, not parallel development branches. Follow the [branching and versioning contract](docs/06_NEXPLAY_TECHNICAL_SPECIFICATION.md#2-verify-versioning) for technical rules and verification. Branch creation, commit, push and release publication remain separately authorized operations under Tools.
+Git workflow follows Tools 5.1. Until the 2.0 release (first readiness), mandated development may proceed directly on `main`, which currently carries `2.0-dev`. After the accepted `v2.0` tag, `main` is the accepted, releasable baseline: it receives only work the USER has validated PASS, and maintenance or experiments run on short-lived branches (`feat/`, `fix/`, `refactor/`, `docs/`, `chore/`, `exp/`), one active writer per branch, no permanent develop branch. Scoped checkpoint commits and pushes on a development branch are permitted before PASS under an active implementation mandate; commits and pushes to `main` require PASS plus USER authority, and every merge requires explicit USER authority (squash by default, merge commit only by USER decision). Explicit CLOSEOUT finalizes and publishes on the working branch only, with no implied merge or release. Releases are authorized tags on verified accepted commits. The superseded 1.0.0 line is preserved on `release/1.0.0` as an archival reference, not a parallel development branch; tag `v1.0.0` is unchanged. Follow the [branching and versioning contract](docs/06_NEXPLAY_TECHNICAL_SPECIFICATION.md#2-verify-versioning) for technical rules and verification.
 
 ## Release and maintenance
 
