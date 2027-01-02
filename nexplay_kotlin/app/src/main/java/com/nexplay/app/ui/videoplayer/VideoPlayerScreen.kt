@@ -2,6 +2,7 @@ package com.nexplay.app.ui.videoplayer
 
 import android.content.pm.ActivityInfo
 import android.graphics.Color as AndroidColor
+import android.view.LayoutInflater
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.basicMarquee
@@ -64,6 +65,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.media3.common.Player
 import androidx.media3.ui.PlayerView
+import com.nexplay.app.R
 import com.nexplay.app.domain.model.VideoItem
 import com.nexplay.app.domain.queue.QueueState
 import com.nexplay.app.domain.queue.RepeatMode
@@ -120,6 +122,11 @@ internal fun VideoPlayerScreen(
         mutableStateOf(false)
     }
 
+    var isPlaybackReady by
+    remember(currentVideo?.id) {
+        mutableStateOf(false)
+    }
+
     DisposableEffect(
         player,
         currentVideo?.id,
@@ -128,6 +135,26 @@ internal fun VideoPlayerScreen(
             object : Player.Listener {
                 override fun onRenderedFirstFrame() {
                     isFirstFrameRendered = true
+                }
+
+                override fun onPlaybackStateChanged(
+                    playbackState: Int,
+                ) {
+                    if (
+                        playbackState ==
+                        Player.STATE_READY
+                    ) {
+                        isPlaybackReady = true
+                    }
+                }
+
+                override fun onMediaItemTransition(
+                    mediaItem:
+                        androidx.media3.common.MediaItem?,
+                    reason: Int,
+                ) {
+                    isFirstFrameRendered = false
+                    isPlaybackReady = false
                 }
             }
         player.addListener(listener)
@@ -288,7 +315,12 @@ internal fun VideoPlayerScreen(
 
     val playerView =
         remember(context) {
-            PlayerView(context).apply {
+            (
+                LayoutInflater.from(context).inflate(
+                    R.layout.nexplay_player_view,
+                    null,
+                ) as PlayerView
+                ).apply {
                 useController = false
                 setBackgroundColor(
                     AndroidColor.BLACK,
@@ -385,7 +417,10 @@ internal fun VideoPlayerScreen(
                 Modifier.fillMaxSize(),
         )
 
-        if (!isFirstFrameRendered && currentVideo != null) {
+        if (
+            !(isFirstFrameRendered && isPlaybackReady) &&
+            currentVideo != null
+        ) {
             BoxWithConstraints(
                 modifier = Modifier.fillMaxSize(),
                 contentAlignment = Alignment.Center,
