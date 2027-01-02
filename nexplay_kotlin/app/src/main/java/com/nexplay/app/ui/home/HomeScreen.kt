@@ -5,6 +5,7 @@ import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.PaddingValues
@@ -42,6 +43,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.annotation.OptIn
@@ -153,13 +155,16 @@ internal fun HomeScreen(
                                 featuredItems.size
                         ]
 
+                    BoxWithConstraints(
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
                     Crossfade(
                         targetState = featured,
                         label = "home-hero",
                         modifier =
                             Modifier
                                 .fillMaxWidth()
-                                .height(620.dp),
+                                .height(maxWidth),
                     ) { current ->
                         HomeBanner(
                             item = current,
@@ -175,6 +180,7 @@ internal fun HomeScreen(
                             modifier =
                                 Modifier.fillMaxSize(),
                         )
+                    }
                     }
                 }
             }
@@ -203,24 +209,6 @@ internal fun HomeScreen(
                 }
             }
         }
-
-        Box(
-            modifier =
-                Modifier
-                    .align(Alignment.TopCenter)
-                    .fillMaxWidth()
-                    .height(180.dp)
-                    .background(
-                        Brush.verticalGradient(
-                            colors =
-                                listOf(
-                                    MaterialTheme.colorScheme.background
-                                        .copy(alpha = 0.85f),
-                                    Color.Transparent,
-                                ),
-                        ),
-                    ),
-        )
 
         NexPlayAppHeader(
             title = "NexPlay",
@@ -441,9 +429,10 @@ private fun HomeBanner(
     ) -> Unit,
     isBannerPreviewEnabled: Boolean,
 ) {
-    Box(
+    BoxWithConstraints(
         modifier =
             modifier
+                .clip(RectangleShape)
                 .background(
                     MaterialTheme.colorScheme.surfaceVariant
                         .copy(alpha = 0.45f),
@@ -458,6 +447,8 @@ private fun HomeBanner(
                     }
                 },
     ) {
+        val heroSize = maxWidth
+
         Box(
             modifier =
                 Modifier
@@ -465,7 +456,7 @@ private fun HomeBanner(
         ) {
             MediaVisualBox(
                 item = item,
-                size = 720.dp,
+                size = heroSize,
                 cornerRadius = 0.dp,
                 highQualityAudioArtwork = true,
                 fallback = {
@@ -492,11 +483,18 @@ private fun HomeBanner(
                     .fillMaxSize()
                     .background(
                         Brush.verticalGradient(
-                            colorStops =
-                                arrayOf(
-                                    0.45f to Color.Transparent,
-                                    1f to
-                                        MaterialTheme.colorScheme.background,
+                            colors =
+                                listOf(
+                                    MaterialTheme.colorScheme.background,
+                                    MaterialTheme.colorScheme.background
+                                        .copy(alpha = 0.6f),
+                                    Color.Transparent,
+                                    Color.Transparent,
+                                    MaterialTheme.colorScheme.background
+                                        .copy(alpha = 0.6f),
+                                    MaterialTheme.colorScheme.background
+                                        .copy(alpha = 0.95f),
+                                    MaterialTheme.colorScheme.background,
                                 ),
                         ),
                     ),
@@ -512,7 +510,7 @@ private fun HomeBanner(
                             NexPlaySpacing.screenPaddingX,
                         end =
                             NexPlaySpacing.screenPaddingX,
-                        bottom = 28.dp,
+                        bottom = 24.dp,
                     ),
         ) {
             Text(
@@ -526,7 +524,7 @@ private fun HomeBanner(
                     ),
                 color =
                     MaterialTheme.colorScheme.onBackground,
-                maxLines = 2,
+                maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
 
@@ -565,9 +563,10 @@ private fun HomeBanner(
                         .background(
                             MaterialTheme.colorScheme.primary,
                         )
+                        .height(56.dp)
                         .padding(
-                            horizontal = 36.dp,
-                            vertical = 14.dp,
+                            horizontal = 32.dp,
+                            vertical = 16.dp,
                         ),
             ) {
                 Text(

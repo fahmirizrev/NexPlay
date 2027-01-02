@@ -433,23 +433,16 @@ class MainActivity : ComponentActivity() {
     private fun configureEdgeToEdge(
         darkTheme: Boolean,
     ) {
-        val backgroundColor =
-            if (darkTheme) {
-                NexPlayDarkBackground.toArgb()
-            } else {
-                NexPlayLightBackground.toArgb()
-            }
-
         val systemBarStyle =
             if (darkTheme) {
                 SystemBarStyle.dark(
-                    backgroundColor,
+                    android.graphics.Color.TRANSPARENT,
                 )
             } else {
                 SystemBarStyle.light(
-                    scrim = backgroundColor,
+                    scrim = android.graphics.Color.TRANSPARENT,
                     darkScrim =
-                        NexPlayDarkBackground.toArgb(),
+                        android.graphics.Color.TRANSPARENT,
                 )
             }
 
