@@ -8,6 +8,7 @@ import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -70,6 +71,7 @@ import com.nexplay.app.playback.PlaybackState
 import com.nexplay.app.playback.PlaybackStatus
 import com.nexplay.app.data.preferences.ChildLockPatternPreferenceStore
 import com.nexplay.app.ui.components.MediaDetailsDialog
+import com.nexplay.app.ui.components.MediaVisualBox
 import com.nexplay.app.ui.childlock.SetChildLockPatternDialog
 import com.nexplay.app.ui.childlock.VerifyChildLockPatternDialog
 import com.nexplay.app.ui.components.shareMedia
@@ -112,6 +114,27 @@ internal fun VideoPlayerScreen(
         queueState.currentItem as? VideoItem
             ?: playbackState.currentMedia
                     as? VideoItem
+
+    var isFirstFrameRendered by
+    remember(currentVideo?.id) {
+        mutableStateOf(false)
+    }
+
+    DisposableEffect(
+        player,
+        currentVideo?.id,
+    ) {
+        val listener =
+            object : Player.Listener {
+                override fun onRenderedFirstFrame() {
+                    isFirstFrameRendered = true
+                }
+            }
+        player.addListener(listener)
+        onDispose {
+            player.removeListener(listener)
+        }
+    }
 
     var isFullscreen by
     rememberSaveable {
@@ -361,6 +384,20 @@ internal fun VideoPlayerScreen(
             modifier =
                 Modifier.fillMaxSize(),
         )
+
+        if (!isFirstFrameRendered && currentVideo != null) {
+            BoxWithConstraints(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center,
+            ) {
+                MediaVisualBox(
+                    item = currentVideo,
+                    size = maxWidth,
+                    cornerRadius = 0.dp,
+                    fallback = {},
+                )
+            }
+        }
 
         Box(
             modifier =
