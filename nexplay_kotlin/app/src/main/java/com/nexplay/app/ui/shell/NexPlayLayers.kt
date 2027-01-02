@@ -506,20 +506,18 @@ internal fun NexPlayVideoPlayerLayer(
         visible = visible,
         modifier = modifier,
         enter =
-            slideInVertically(
+            fadeIn(
                 animationSpec =
                     tween(
                         NexPlayMotionDurationMillis,
                     ),
-                initialOffsetY = { it },
             ),
         exit =
-            slideOutVertically(
+            fadeOut(
                 animationSpec =
                     tween(
                         NexPlayMotionDurationMillis,
                     ),
-                targetOffsetY = { it },
             ),
     ) {
         NexPlayLayerSurface {
