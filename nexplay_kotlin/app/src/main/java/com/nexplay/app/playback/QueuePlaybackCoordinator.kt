@@ -105,6 +105,25 @@ class QueuePlaybackCoordinator(
         )
     }
 
+    fun startPreview(
+        item: MediaItem,
+    ) {
+        if (
+            isReleased ||
+            queueState.value.currentItem != null
+        ) {
+            return
+        }
+
+        playbackEngine.startPreview(
+            item,
+        )
+    }
+
+    fun stopPreview() {
+        playbackEngine.stopPreview()
+    }
+
     fun playAt(
         index: Int,
     ) {

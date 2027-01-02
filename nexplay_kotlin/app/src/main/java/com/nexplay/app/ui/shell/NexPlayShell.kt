@@ -61,6 +61,8 @@ internal fun NexPlayShell(
     playbackState: PlaybackState,
     recentPlayed: List<MediaItem>,
     videoPlayer: Player,
+    onStartPreview: (VideoItem) -> Unit = {},
+    onStopPreview: () -> Unit = {},
     themeMode: NexPlayThemeMode,
     onThemeModeSelected:
         (NexPlayThemeMode) -> Unit,
@@ -325,7 +327,11 @@ internal fun NexPlayShell(
                 isHomeBannerPreviewEnabled =
                     nestedLayer == null &&
                             overlayLayer == null &&
-                            verticalLayer == null,
+                            verticalLayer == null &&
+                            queueState.currentItem == null,
+                previewPlayer = videoPlayer,
+                onStartPreview = onStartPreview,
+                onStopPreview = onStopPreview,
             )
         }
 

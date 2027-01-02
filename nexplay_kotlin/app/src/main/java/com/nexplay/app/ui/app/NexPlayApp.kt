@@ -595,6 +595,14 @@ internal fun NexPlayApp(
                 videoPlayer =
                     playbackCoordinator
                         .videoViewDelegate,
+                onStartPreview = { item ->
+                    playbackCoordinator
+                        .startPreview(item)
+                },
+                onStopPreview = {
+                    playbackCoordinator
+                        .stopPreview()
+                },
                 themeMode = themeMode,
                 onThemeModeSelected =
                     onThemeModeSelected,

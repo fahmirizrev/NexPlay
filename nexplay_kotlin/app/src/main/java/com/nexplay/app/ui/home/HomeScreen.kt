@@ -74,6 +74,9 @@ internal fun HomeScreen(
         List<MediaItem>,
     ) -> Unit,
     isBannerPreviewEnabled: Boolean = true,
+    previewPlayer: androidx.media3.common.Player? = null,
+    onStartPreview: (VideoItem) -> Unit = {},
+    onStopPreview: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val state by repository.state.collectAsState()
@@ -174,6 +177,9 @@ internal fun HomeScreen(
                         onPlayVideo = onPlayVideo,
                         isBannerPreviewEnabled =
                             isBannerPreviewEnabled,
+                        previewPlayer = previewPlayer,
+                        onStartPreview = onStartPreview,
+                        onStopPreview = onStopPreview,
                         modifier =
                             Modifier.fillMaxSize(),
                     )
@@ -420,6 +426,9 @@ private fun HomeBanner(
         List<MediaItem>,
     ) -> Unit,
     isBannerPreviewEnabled: Boolean,
+    previewPlayer: androidx.media3.common.Player? = null,
+    onStartPreview: (VideoItem) -> Unit = {},
+    onStopPreview: () -> Unit = {},
 ) {
     BoxWithConstraints(
         modifier =
@@ -465,6 +474,9 @@ private fun HomeBanner(
         if (item is VideoItem && isBannerPreviewEnabled) {
             BannerVideoPreview(
                 item = item,
+                player = previewPlayer,
+                onStartPreview = onStartPreview,
+                onStopPreview = onStopPreview,
                 modifier = Modifier.fillMaxSize(),
             )
         }
@@ -576,10 +588,14 @@ private fun HomeBanner(
 @OptIn(UnstableApi::class)
 private fun BannerVideoPreview(
     item: VideoItem,
+    player: androidx.media3.common.Player?,
+    onStartPreview: (VideoItem) -> Unit,
+    onStopPreview: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val context =
-        androidx.compose.ui.platform.LocalContext.current
+    if (player == null) {
+        return
+    }
 
     var started by remember(item.id) {
         mutableStateOf(false)
@@ -587,40 +603,18 @@ private fun BannerVideoPreview(
 
     LaunchedEffect(item.id) {
         kotlinx.coroutines.delay(800L)
+        onStartPreview(item)
         started = true
+    }
+
+    androidx.compose.runtime.DisposableEffect(item.id) {
+        onDispose {
+            onStopPreview()
+        }
     }
 
     if (!started) {
         return
-    }
-
-    val player =
-        remember(item.id) {
-            androidx.media3.exoplayer.ExoPlayer
-                .Builder(context)
-                .build()
-                .apply {
-                    volume = 0f
-                    repeatMode =
-                        androidx.media3.common.Player
-                            .REPEAT_MODE_ONE
-                    setMediaItem(
-                        androidx.media3.common.MediaItem
-                            .fromUri(item.uri),
-                    )
-                    prepare()
-                    seekTo(
-                        ((item.durationMs ?: 0L) / 3L)
-                            .coerceAtLeast(0L),
-                    )
-                    playWhenReady = true
-                }
-        }
-
-    androidx.compose.runtime.DisposableEffect(player) {
-        onDispose {
-            player.release()
-        }
     }
 
     androidx.compose.ui.viewinterop.AndroidView(
@@ -642,6 +636,11 @@ private fun BannerVideoPreview(
                     androidx.media3.ui.AspectRatioFrameLayout
                         .RESIZE_MODE_ZOOM
                 this.player = player
+            }
+        },
+        update = { view ->
+            if (view.player !== player) {
+                view.player = player
             }
         },
         modifier = modifier,

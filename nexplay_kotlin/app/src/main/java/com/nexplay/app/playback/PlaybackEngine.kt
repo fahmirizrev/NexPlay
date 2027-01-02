@@ -46,6 +46,8 @@ class PlaybackEngine(
 
     private var isReleased = false
 
+    private var isPreviewing = false
+
     private val _state =
         MutableStateFlow(
             PlaybackState(),
@@ -81,12 +83,83 @@ class PlaybackEngine(
             }
         }
 
+    fun startPreview(
+        media: MediaItem,
+    ) {
+        if (
+            isReleased ||
+            _state.value.currentMedia != null
+        ) {
+            return
+        }
+
+        val sourceUri =
+            resolveSourceUri(
+                media.uri,
+            ) ?: return
+
+        isPreviewing = true
+
+        try {
+            player.volume = 0f
+            player.repeatMode =
+                Player.REPEAT_MODE_ONE
+            player.setAudioAttributes(
+                AudioAttributes.DEFAULT,
+                false,
+            )
+            player.setMediaItem(
+                buildMedia3Item(
+                    media = media,
+                    sourceUri = sourceUri,
+                ),
+                ((media.durationMs ?: 0L) / 3L)
+                    .coerceAtLeast(0L),
+            )
+            player.prepare()
+            player.playWhenReady = true
+        } catch (error: RuntimeException) {
+            isPreviewing = false
+        }
+    }
+
+    fun stopPreview() {
+        if (!isPreviewing) {
+            return
+        }
+
+        isPreviewing = false
+
+        try {
+            player.pause()
+            player.clearMediaItems()
+            restoreFromPreview()
+        } catch (error: RuntimeException) {
+            restoreFromPreview()
+        }
+    }
+
+    private fun restoreFromPreview() {
+        player.volume = 1f
+        player.repeatMode =
+            Player.REPEAT_MODE_OFF
+        player.setAudioAttributes(
+            AudioAttributes.DEFAULT,
+            true,
+        )
+    }
+
     fun prepare(
         media: MediaItem,
         startPositionMs: Long = 0L,
     ) {
         if (isReleased) {
             return
+        }
+
+        if (isPreviewing) {
+            isPreviewing = false
+            restoreFromPreview()
         }
 
         val safeStartPosition =
@@ -363,7 +436,7 @@ class PlaybackEngine(
     override fun onPlaybackStateChanged(
         playbackState: Int,
     ) {
-        if (isReleased) {
+        if (isReleased || isPreviewing) {
             return
         }
 
@@ -389,7 +462,7 @@ class PlaybackEngine(
     override fun onIsPlayingChanged(
         isPlaying: Boolean,
     ) {
-        if (isReleased) {
+        if (isReleased || isPreviewing) {
             return
         }
 
