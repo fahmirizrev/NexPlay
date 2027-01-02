@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
@@ -136,77 +137,66 @@ internal fun HomeScreen(
     Box(
         modifier = modifier.fillMaxSize(),
     ) {
-        LazyColumn(
-            modifier = Modifier.fillMaxSize(),
-            contentPadding =
-                PaddingValues(
-                    bottom = 104.dp,
-                ),
+        Column(
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .padding(bottom = 96.dp),
             verticalArrangement =
                 Arrangement.spacedBy(
                     NexPlaySpacing.sectionGap,
                 ),
         ) {
             if (featuredItems.isNotEmpty()) {
-                item {
-                    val featured =
-                        featuredItems[
-                            featuredIndex %
-                                featuredItems.size
-                        ]
+                val featured =
+                    featuredItems[
+                        featuredIndex %
+                            featuredItems.size
+                    ]
 
-                    BoxWithConstraints(
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                    Crossfade(
-                        targetState = featured,
-                        label = "home-hero",
+                Crossfade(
+                    targetState = featured,
+                    label = "home-hero",
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .weight(1f),
+                ) { current ->
+                    HomeBanner(
+                        item = current,
+                        queue =
+                            when (current) {
+                                is AudioItem -> audios
+                                is VideoItem -> videos
+                            },
+                        onPlayAudio = onPlayAudio,
+                        onPlayVideo = onPlayVideo,
+                        isBannerPreviewEnabled =
+                            isBannerPreviewEnabled,
                         modifier =
-                            Modifier
-                                .fillMaxWidth()
-                                .height(maxWidth),
-                    ) { current ->
-                        HomeBanner(
-                            item = current,
-                            queue =
-                                when (current) {
-                                    is AudioItem -> audios
-                                    is VideoItem -> videos
-                                },
-                            onPlayAudio = onPlayAudio,
-                            onPlayVideo = onPlayVideo,
-                            isBannerPreviewEnabled =
-                                isBannerPreviewEnabled,
-                            modifier =
-                                Modifier.fillMaxSize(),
-                        )
-                    }
-                    }
+                            Modifier.fillMaxSize(),
+                    )
                 }
             }
 
             if (videos.isNotEmpty()) {
-                item {
-                    HomeCarousel(
-                        title = "Videos",
-                        items = videos,
-                        onOpenAll = onOpenVideos,
-                        onPlayAudio = onPlayAudio,
-                        onPlayVideo = onPlayVideo,
-                    )
-                }
+                HomeCarousel(
+                    title = "Videos",
+                    items = videos,
+                    onOpenAll = onOpenVideos,
+                    onPlayAudio = onPlayAudio,
+                    onPlayVideo = onPlayVideo,
+                )
             }
 
             if (audios.isNotEmpty()) {
-                item {
-                    HomeCarousel(
-                        title = "Audio",
-                        items = audios,
-                        onOpenAll = onOpenAudio,
-                        onPlayAudio = onPlayAudio,
-                        onPlayVideo = onPlayVideo,
-                    )
-                }
+                HomeCarousel(
+                    title = "Audio",
+                    items = audios,
+                    onOpenAll = onOpenAudio,
+                    onPlayAudio = onPlayAudio,
+                    onPlayVideo = onPlayVideo,
+                )
             }
         }
 
@@ -330,20 +320,20 @@ private fun HomeMediaCard(
     Column(
         modifier =
             Modifier
-                .width(112.dp)
+                .width(88.dp)
                 .clip(RoundedCornerShape(16.dp))
                 .background(
                     MaterialTheme.colorScheme.surfaceVariant
                         .copy(alpha = 0.45f),
                 )
                 .clickable(onClick = onClick)
-                .padding(10.dp),
+                .padding(8.dp),
     ) {
         Box {
             MediaVisualBox(
                 item = item,
-                size = 92.dp,
-                cornerRadius = 12.dp,
+                size = 72.dp,
+                cornerRadius = 10.dp,
                 fallback = {
                     Icon(
                         imageVector = Icons.Filled.MusicNote,
@@ -358,24 +348,25 @@ private fun HomeMediaCard(
                 modifier =
                     Modifier
                         .align(Alignment.BottomEnd)
-                        .padding(6.dp)
+                        .padding(4.dp)
                         .clip(CircleShape)
                         .background(
                             MaterialTheme.colorScheme.primary,
                         )
-                        .padding(6.dp),
+                        .padding(4.dp),
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
                     imageVector = Icons.Rounded.PlayArrow,
                     contentDescription = "Play",
                     tint = Color.White,
+                    modifier = Modifier.size(18.dp),
                 )
             }
         }
 
         Spacer(
-            modifier = Modifier.height(8.dp),
+            modifier = Modifier.height(6.dp),
         )
 
         Text(
@@ -384,7 +375,7 @@ private fun HomeMediaCard(
                     .takeIf { it.isNotBlank() }
                     ?: item.displayName,
             style =
-                MaterialTheme.typography.bodyMedium,
+                MaterialTheme.typography.bodySmall,
             color =
                 MaterialTheme.colorScheme.onBackground,
             maxLines = 1,
