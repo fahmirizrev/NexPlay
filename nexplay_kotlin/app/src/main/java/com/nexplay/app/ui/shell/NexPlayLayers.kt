@@ -522,6 +522,7 @@ internal fun NexPlayVideoPlayerLayer(
                 targetOffsetY = { it },
             ),
     ) {
+        NexPlayLayerSurface {
         VideoPlayerScreen(
             queueState = queueState,
             playbackState = playbackState,
@@ -535,6 +536,7 @@ internal fun NexPlayVideoPlayerLayer(
             onPrevious = onPrevious,
             onNext = onNext,
         )
+        }
     }
 }
 
